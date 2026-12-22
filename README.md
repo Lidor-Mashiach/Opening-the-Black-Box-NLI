@@ -57,24 +57,11 @@ generation, architecture and model family:
 
 ## 🔀 The Design
 
-```
-Premise : Hypothesis          Premise : Paraphrase
-        |                             |
-        v                             v
-   [ fine-tuned NLI model, every layer recorded ]
-        |                             |
-        +-------------+---------------+
-                      |
-        +-------------+---------------+
-        v                             v
-  Layer Distance                DkNN Credibility
-  WHERE do the two              WHERE does the paraphrase
-  representations split?        land relative to training data?
-        |                             |
-        +-------------+---------------+
-                      v
-     representation / reasoning / classifier problem
-```
+<img src="Research-Pipeline/figures/pipeline.png" alt="Overview of the study" width="560">
+
+**Layer Distance** locates the depth at which a hypothesis and its paraphrase
+separate. **Credibility** measures how strongly training neighbors support each
+prediction. The lines through the layers are schematic.
 
 - **Phase A, the diagnosis.** Every model-dataset combination is fine-tuned, or
   loaded from a published checkpoint, and examined through both lenses.
@@ -82,8 +69,9 @@ Premise : Hypothesis          Premise : Paraphrase
   `classifier`, or `no_problem` when no paraphrase flips).
 - **Phase B, the constructive test.** For every seed whose verdict is
   `generalization`, it asks whether augmenting training with paraphrases of the
-  hypotheses Credibility flagged beats augmenting with the same amount of data
-  chosen at random.
+  hypotheses Credibility flagged (`targeted`) beats augmenting with the same
+  amount of data chosen at random (`random`). A third arm, `oracle`, augments the
+  hypotheses whose paraphrases already flipped, as a reference.
 
 Both phases share the same 21 combinations, the same five seeds, the same
 fine-tuned starting weights per seed, the same evaluation paraphrases and the

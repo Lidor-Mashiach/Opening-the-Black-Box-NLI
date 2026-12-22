@@ -31,7 +31,8 @@ derived from Phase A's diagnoses by
 ## 🧪 The Three Arms
 
 Each arm continues training the seed's Phase A model on added paraphrases of
-the hypotheses it selects, and is measured on Phase A's own test set:
+the hypotheses it selects, and is measured on the same evaluation paraphrases as
+Phase A, which reword training hypotheses:
 
 | Arm | Hypotheses selected | How many | Question it answers |
 |-----|---------------------|----------|---------------------|

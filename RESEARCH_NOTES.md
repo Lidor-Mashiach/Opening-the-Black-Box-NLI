@@ -144,24 +144,15 @@ project uses this lens.
 The two internal-representation measurements built on it are the center of the
 whole study:
 
-```
-Premise : Hypothesis          Premise : Paraphrase
-        |                             |
-        v                             v
-   [ fine-tuned NLI model, every layer recorded ]
-        |                             |
-        +-------------+---------------+
-                      |
-        +-------------+---------------+
-        v                             v
-  Layer Distance                DkNN Credibility
-  WHERE do the two              WHERE does the paraphrase
-  representations split?        land relative to training data?
-        |                             |
-        +-------------+---------------+
-                      v
-     representation / reasoning / classifier problem
-```
+<img src="Research-Pipeline/figures/pipeline.png" alt="Figure 1" width="560">
+
+**Figure 1. Overview of the study.** Phase A runs a hypothesis and its paraphrase
+through the same model and reads every layer. Layer Distance locates the depth at
+which the two representations separate. Credibility measures how strongly
+training neighbors support each prediction. Phase B adds paraphrases of
+hypotheses chosen by the drop in Credibility (`targeted`), at random (`random`),
+or by observed flips (`oracle`, a reference), and compares the arms on the same
+evaluation paraphrases. The lines through the layers are schematic.
 
 Phase A runs both lenses across seven models and three datasets to diagnose
 where and how the inconsistency arises. Phase B takes the diagnosis
@@ -2295,9 +2286,9 @@ accuracies as results would understate every cell. The final accuracies are in
 
 ## 🎨 The Study in One Figure
 
-![Figure 1](Research-Pipeline/figures/study_summary.png)
+![Figure 2](Research-Pipeline/figures/study_summary.png)
 
-**Figure 1. Where inconsistency arises, what predicts it, and what repairs it.**
+**Figure 2. Where inconsistency arises, what predicts it, and what repairs it.**
 Each row is one model fine-tuned on one corpus. Small marks are seeds, and large
 marks are means over five seeds (four for ModernBERT-large x SNLI in a and c).
 

@@ -2639,7 +2639,7 @@ same (0.188 to 0.194 against 0.185 to 0.194).
   hypothesis entail each other, and the banks hold no repeated paraphrase or
   augmentation ([Why the Banks Are Sound and Do Not Bias the
   Study](#-why-the-banks-are-sound-and-do-not-bias-the-study)). A manual check of
-  a few dozen paraphrases found no problem, but a few dozen against 5,268,551
+  a few hundred paraphrases found no problem, but a few hundred against 5,268,551
   evaluation and 5,232,386 augmentation paraphrases cannot bound the error
   rate, and no systematic human annotation was done. Checking them by hand was
   not feasible at this scale. Every model and arm reads the same banks, so an
@@ -2762,7 +2762,7 @@ CUDA 13.0 build. The minimum versions the code requires are in
   paraphrases generated from them.
 - **No human subjects.** No annotators, crowdworkers or study participants took
   part. Every judgment beyond the corpora's own labels comes from the verifier,
-  apart from a manual check of a few dozen paraphrases, the point
+  apart from a manual check of a few hundred paraphrases, the point
   [Limitations](#-limitations) opens with.
 - **Inherited bias.** Crowdsourced NLI corpora carry annotation artifacts that
   let a model guess the label from the hypothesis alone ([Gururangan et al.,

@@ -1,0 +1,10 @@
+{
+  "model": "DeBERTa-xlarge",
+  "dataset": "SNLI",
+  "chosen_k": 75,
+  "correlations_on_validation": {
+    "75": 0.31173063861906397
+  },
+  "n_validation_rows": 495804,
+  "n_total_rows": 2479962
+}

@@ -1,0 +1,10 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "MNLI",
+  "validation_accuracy": 0.9059602649006623,
+  "validation_examples": 9815,
+  "validation_split": "validation_matched",
+  "test_accuracy": 0.9009357200976403,
+  "test_examples": 9832,
+  "test_split": "validation_mismatched"
+}

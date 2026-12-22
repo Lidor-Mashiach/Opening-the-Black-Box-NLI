@@ -1,0 +1,35 @@
+{
+  "dataset": "ANLI",
+  "combo": "BERT-base__ANLI",
+  "phase_a_run": "BERT-base__ANLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "pool_rows": 787440,
+  "pool_hypotheses": 160635,
+  "budgets": {
+    "BERT-base__ANLI": {
+      "rows_per_arm": {
+        "targeted": 305071,
+        "random": 305071,
+        "oracle": 282154
+      },
+      "primary_budget": 305071,
+      "available_rows": {
+        "targeted": 305819,
+        "random": 305071,
+        "oracle": 282154
+      },
+      "hypotheses_per_arm": {
+        "targeted": 62481,
+        "random": 62481,
+        "oracle": 58031
+      },
+      "hypotheses_targeted": 62481,
+      "hypotheses_without_augmentation": {
+        "targeted": 206,
+        "random": 298,
+        "oracle": 280
+      },
+      "oracle_over_primary": 0.924879782083515
+    }
+  }
+}

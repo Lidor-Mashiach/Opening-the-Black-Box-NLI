@@ -1,0 +1,23 @@
+{
+  "combo": "Mistral-7B-v0.3__SNLI",
+  "arm": "targeted",
+  "phase_a_run": "Mistral-7B-v0.3__SNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "arm_seed": 2139901407,
+  "chosen_k": 75,
+  "arm_would_choose_k": 75,
+  "epochs": 1.0,
+  "lr_scale": 0.2,
+  "hypotheses_selected": 187539,
+  "augmentation_rows": 895627,
+  "augmentation_budget": 895627,
+  "budget_is_matched": true,
+  "checkpoint_is_published": false,
+  "hypotheses_still_correct": 0.9955865661064409,
+  "consistent_share": 0.9711828512664449,
+  "tested_rows": 2507847,
+  "train_rows_original": 549367,
+  "train_rows_total": 1444994,
+  "validation_accuracy": 0.9395448079658606,
+  "test_accuracy": 0.9302728013029316
+}

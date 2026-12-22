@@ -1,0 +1,9 @@
+{
+  "model": "BERT-base",
+  "dataset": "ANLI",
+  "n_layers": 12,
+  "crossing_layer": 10,
+  "region": "classifier",
+  "n_consistent": 727747,
+  "n_inconsistent": 58650
+}

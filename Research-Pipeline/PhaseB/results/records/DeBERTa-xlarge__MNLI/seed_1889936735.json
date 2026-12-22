@@ -1,0 +1,11 @@
+{
+  "model": "DeBERTa-xlarge",
+  "dataset": "MNLI",
+  "seed": 1889936735,
+  "phase": "B",
+  "needs_phase_b": false,
+  "credibility_verdict": "classifier",
+  "phase_a_gate_reason": "verdict 'classifier' - augmentation is a data instrument and only 'generalization' says the failure is a data problem",
+  "arms": null,
+  "note": "Phase A did not return 'generalization' on this seed, so the intervention is not indicated here. Recorded rather than left absent, so the seed counts as closed and is never retried."
+}

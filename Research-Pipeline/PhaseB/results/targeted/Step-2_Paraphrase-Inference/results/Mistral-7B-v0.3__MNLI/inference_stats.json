@@ -1,0 +1,10 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "MNLI",
+  "paraphrase_rows": 1904143,
+  "hypotheses": 385447,
+  "consistent_share": 0.9670581463682086,
+  "strict_flip_share": 0.003890989279691704,
+  "k_max": 75,
+  "knn_backend": "cuda"
+}

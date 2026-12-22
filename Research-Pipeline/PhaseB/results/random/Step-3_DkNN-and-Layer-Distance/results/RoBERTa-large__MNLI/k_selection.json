@@ -1,0 +1,10 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "MNLI",
+  "chosen_k": 75,
+  "correlations_on_validation": {
+    "75": 0.1974932302638427
+  },
+  "n_validation_rows": 368968,
+  "n_total_rows": 1848378
+}

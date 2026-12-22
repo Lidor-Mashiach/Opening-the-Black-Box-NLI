@@ -1,0 +1,22 @@
+{
+  "model": "BERT-base",
+  "dataset": "MNLI",
+  "credibility_verdict": "generalization",
+  "credibility_scenario": "generalization",
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+  "n_anomalous_rows": 248032,
+  "layer_distance_region": "classifier",
+  "crossing_layer": 9,
+  "signals_agree": false,
+  "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+  "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+  "credibility_groups": {
+    "low_credibility_threshold": 0.5480583650744865,
+    "share_inconsistent_low_group": 0.2690000353406842,
+    "share_inconsistent_high_group": 0.09754748502757091,
+    "n_rows_low_group": 226368,
+    "n_rows_high_group": 1238443,
+    "low_over_high_ratio": 2.7576316833248318,
+    "measured_on": "held-out test portion"
+  }
+}

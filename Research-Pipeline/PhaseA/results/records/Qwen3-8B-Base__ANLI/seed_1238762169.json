@@ -1,0 +1,102 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "ANLI",
+  "seed": 1238762169,
+  "phase": "A",
+  "report": {
+    "model": "Qwen3-8B-Base",
+    "dataset": "ANLI",
+    "validation_accuracy": 0.730625,
+    "test_accuracy": 0.7075,
+    "relaxed_fooling_rate": 0.19013406092096186,
+    "strict_fooling_rate": 0.1135446900812321,
+    "paraphrastic_consistency": 0.9314019286320511,
+    "pattern_accuracy": 0.8098659390790381,
+    "paraphrase_rows": 790296,
+    "hypotheses": 160897,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.2408793301685085,
+    "credibility_scenario": "generalization",
+    "credibility_verdict": "generalization",
+    "distance_crossing_layer": 23,
+    "distance_region": "reasoning",
+    "signals_agree": false,
+    "low_cred_group_inconsistent_share": 0.12007117211578178,
+    "high_cred_group_inconsistent_share": 0.04943581816121126,
+    "low_over_high_ratio": 2.428829471866474,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "Qwen3-8B-Base",
+    "dataset": "ANLI",
+    "credibility_verdict": "generalization",
+    "credibility_scenario": "generalization",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 89587,
+    "layer_distance_region": "reasoning",
+    "crossing_layer": 23,
+    "signals_agree": false,
+    "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+    "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.6564584654294593,
+      "share_inconsistent_low_group": 0.12007117211578178,
+      "share_inconsistent_high_group": 0.04943581816121126,
+      "n_rows_low_group": 94419,
+      "n_rows_high_group": 538213,
+      "low_over_high_ratio": 2.428829471866474,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "Qwen3-8B-Base",
+    "dataset": "ANLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.23759327443335068
+    },
+    "n_validation_rows": 157664,
+    "n_total_rows": 790296
+  },
+  "credibility": {
+    "model": "Qwen3-8B-Base",
+    "dataset": "ANLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "generalization",
+      "mean_cred_hypothesis": 0.7614510671476589,
+      "std_cred_hypothesis": 0.10499219406463746,
+      "mean_cred_paraphrase": 0.5603458085209054,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 71686
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.7616338494905529,
+      "std_cred_hypothesis": 0.10509569374846678,
+      "mean_cred_paraphrase": 0.742752851814735
+    },
+    "n_anomalous_rows": 89587,
+    "n_anomalous_rows_test": 71686,
+    "anomalous_drop_threshold": 0.13651586661282888,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.012333216621028046,
+    "mean_drop_inconsistent_test": 0.13102214960058098,
+    "share_anomalous_given_inconsistent_test": 0.4649483449293696,
+    "share_anomalous_given_consistent_test": 0.09087790572535515,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.2408793301685085,
+    "n_rows": 790296
+  },
+  "layer_distance": {
+    "model": "Qwen3-8B-Base",
+    "dataset": "ANLI",
+    "n_layers": 36,
+    "crossing_layer": 23,
+    "region": "reasoning",
+    "n_consistent": 742986,
+    "n_inconsistent": 47310
+  },
+  "credibility_verdict": "generalization",
+  "needs_phase_b": true,
+  "phase_b_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

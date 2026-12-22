@@ -1,0 +1,102 @@
+{
+  "model": "DeBERTa-xlarge",
+  "dataset": "SNLI",
+  "seed": 1299843651,
+  "phase": "A",
+  "report": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "SNLI",
+    "validation_accuracy": 0.938935175777281,
+    "test_accuracy": 0.9323086319218241,
+    "relaxed_fooling_rate": 0.1735490475256256,
+    "strict_fooling_rate": 0.1071506962668288,
+    "paraphrastic_consistency": 0.93774743258284,
+    "pattern_accuracy": 0.8264509524743744,
+    "paraphrase_rows": 2486133,
+    "hypotheses": 514817,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.3043030347489451,
+    "credibility_scenario": "generalization",
+    "credibility_verdict": "generalization",
+    "distance_crossing_layer": 36,
+    "distance_region": "classifier",
+    "signals_agree": false,
+    "low_cred_group_inconsistent_share": 0.15002446183953033,
+    "high_cred_group_inconsistent_share": 0.03943734012412188,
+    "low_over_high_ratio": 3.804122219382837,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "SNLI",
+    "credibility_verdict": "generalization",
+    "credibility_scenario": "generalization",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 266425,
+    "layer_distance_region": "classifier",
+    "crossing_layer": 36,
+    "signals_agree": false,
+    "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+    "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.5930558944708612,
+      "share_inconsistent_low_group": 0.15002446183953033,
+      "share_inconsistent_high_group": 0.03943734012412188,
+      "n_rows_low_group": 245280,
+      "n_rows_high_group": 1743931,
+      "low_over_high_ratio": 3.804122219382837,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "SNLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.3031829445666119
+    },
+    "n_validation_rows": 496922,
+    "n_total_rows": 2486133
+  },
+  "credibility": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "SNLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "generalization",
+      "mean_cred_hypothesis": 0.6695601605713327,
+      "std_cred_hypothesis": 0.07650417323694954,
+      "mean_cred_paraphrase": 0.487976553532341,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 213247
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.6695958375068767,
+      "std_cred_hypothesis": 0.07647713093935606,
+      "mean_cred_paraphrase": 0.6394410084970424
+    },
+    "n_anomalous_rows": 266425,
+    "n_anomalous_rows_test": 213247,
+    "anomalous_drop_threshold": 0.10284388665241977,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.02677220702408278,
+    "mean_drop_inconsistent_test": 0.12310273152270235,
+    "share_anomalous_given_inconsistent_test": 0.5588307727281339,
+    "share_anomalous_given_consistent_test": 0.08188892021127213,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.3043030347489451,
+    "n_rows": 2486133
+  },
+  "layer_distance": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "SNLI",
+    "n_layers": 48,
+    "crossing_layer": 36,
+    "region": "classifier",
+    "n_consistent": 2354077,
+    "n_inconsistent": 132056
+  },
+  "credibility_verdict": "generalization",
+  "needs_phase_b": true,
+  "phase_b_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

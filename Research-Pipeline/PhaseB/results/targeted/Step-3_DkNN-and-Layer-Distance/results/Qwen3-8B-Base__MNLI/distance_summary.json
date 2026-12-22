@@ -1,0 +1,9 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "MNLI",
+  "n_layers": 36,
+  "crossing_layer": 22,
+  "region": "reasoning",
+  "n_consistent": 1810453,
+  "n_inconsistent": 77235
+}

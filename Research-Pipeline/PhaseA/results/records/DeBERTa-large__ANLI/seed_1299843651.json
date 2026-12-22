@@ -1,0 +1,102 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "ANLI",
+  "seed": 1299843651,
+  "phase": "A",
+  "report": {
+    "model": "DeBERTa-large",
+    "dataset": "ANLI",
+    "validation_accuracy": 0.605625,
+    "test_accuracy": 0.6109375,
+    "relaxed_fooling_rate": 0.19694373842919452,
+    "strict_fooling_rate": 0.1171797044149487,
+    "paraphrastic_consistency": 0.9287786180230876,
+    "pattern_accuracy": 0.8030562615708055,
+    "paraphrase_rows": 783399,
+    "hypotheses": 159345,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.2026088716649573,
+    "credibility_scenario": "generalization",
+    "credibility_verdict": "generalization",
+    "distance_crossing_layer": 17,
+    "distance_region": "classifier",
+    "signals_agree": false,
+    "low_cred_group_inconsistent_share": 0.11770320802991537,
+    "high_cred_group_inconsistent_share": 0.05243106433994938,
+    "low_over_high_ratio": 2.244913573883574,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "DeBERTa-large",
+    "dataset": "ANLI",
+    "credibility_verdict": "generalization",
+    "credibility_scenario": "generalization",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 59534,
+    "layer_distance_region": "classifier",
+    "crossing_layer": 17,
+    "signals_agree": false,
+    "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+    "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.5235111038289657,
+      "share_inconsistent_low_group": 0.11770320802991537,
+      "share_inconsistent_high_group": 0.05243106433994938,
+      "n_rows_low_group": 101620,
+      "n_rows_high_group": 525490,
+      "low_over_high_ratio": 2.244913573883574,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "DeBERTa-large",
+    "dataset": "ANLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.20182579590341798
+    },
+    "n_validation_rows": 156289,
+    "n_total_rows": 783399
+  },
+  "credibility": {
+    "model": "DeBERTa-large",
+    "dataset": "ANLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "generalization",
+      "mean_cred_hypothesis": 0.5961264136198863,
+      "std_cred_hypothesis": 0.07261502511152006,
+      "mean_cred_paraphrase": 0.42820047625371926,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 47687
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.5962189797818152,
+      "std_cred_hypothesis": 0.0725848543727134,
+      "mean_cred_paraphrase": 0.585945498753225
+    },
+    "n_anomalous_rows": 59534,
+    "n_anomalous_rows_test": 47687,
+    "anomalous_drop_threshold": 0.0647474797148017,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.007832370182662985,
+    "mean_drop_inconsistent_test": 0.05279720879485513,
+    "share_anomalous_given_inconsistent_test": 0.4609369068407866,
+    "share_anomalous_given_consistent_test": 0.0501602288643407,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.2026088716649573,
+    "n_rows": 783399
+  },
+  "layer_distance": {
+    "model": "DeBERTa-large",
+    "dataset": "ANLI",
+    "n_layers": 24,
+    "crossing_layer": 17,
+    "region": "classifier",
+    "n_consistent": 734070,
+    "n_inconsistent": 49329
+  },
+  "credibility_verdict": "generalization",
+  "needs_phase_b": true,
+  "phase_b_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

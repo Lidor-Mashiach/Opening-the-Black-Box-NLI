@@ -1,0 +1,35 @@
+{
+  "dataset": "MNLI",
+  "combo": "ModernBERT-large__MNLI",
+  "phase_a_run": "ModernBERT-large__MNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "pool_rows": 1915955,
+  "pool_hypotheses": 388600,
+  "budgets": {
+    "ModernBERT-large__MNLI": {
+      "rows_per_arm": {
+        "targeted": 616518,
+        "random": 616518,
+        "oracle": 366232
+      },
+      "primary_budget": 616518,
+      "available_rows": {
+        "targeted": 616518,
+        "random": 618001,
+        "oracle": 366232
+      },
+      "hypotheses_per_arm": {
+        "targeted": 125430,
+        "random": 125430,
+        "oracle": 75029
+      },
+      "hypotheses_targeted": 125430,
+      "hypotheses_without_augmentation": {
+        "targeted": 322,
+        "random": 330,
+        "oracle": 270
+      },
+      "oracle_over_primary": 0.5940329398330625
+    }
+  }
+}

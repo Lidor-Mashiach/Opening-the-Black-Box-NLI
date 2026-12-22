@@ -1,0 +1,8 @@
+{
+  "combinations_voting": 20,
+  "combinations_tied": 0,
+  "targeted_wins": 20,
+  "random_wins": 0,
+  "sign_test_p_two_sided": 1.9073486328125e-06,
+  "vote_rule": "mean over seeds of RFR(targeted) - RFR(random) < 0"
+}

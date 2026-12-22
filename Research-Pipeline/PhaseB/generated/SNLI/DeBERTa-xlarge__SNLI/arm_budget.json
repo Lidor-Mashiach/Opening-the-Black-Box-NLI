@@ -1,0 +1,35 @@
+{
+  "dataset": "SNLI",
+  "combo": "DeBERTa-xlarge__SNLI",
+  "phase_a_run": "DeBERTa-xlarge__SNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "pool_rows": 2528991,
+  "pool_hypotheses": 526847,
+  "budgets": {
+    "DeBERTa-xlarge__SNLI": {
+      "rows_per_arm": {
+        "targeted": 809737,
+        "random": 809737,
+        "oracle": 438508
+      },
+      "primary_budget": 809737,
+      "available_rows": {
+        "targeted": 811794,
+        "random": 809737,
+        "oracle": 438508
+      },
+      "hypotheses_per_arm": {
+        "targeted": 168894,
+        "random": 168894,
+        "oracle": 92806
+      },
+      "hypotheses_targeted": 168894,
+      "hypotheses_without_augmentation": {
+        "targeted": 1028,
+        "random": 1409,
+        "oracle": 908
+      },
+      "oracle_over_primary": 0.5415437358055764
+    }
+  }
+}

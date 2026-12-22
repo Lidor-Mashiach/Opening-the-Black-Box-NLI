@@ -1,0 +1,14 @@
+{
+  "model": "BERT-base",
+  "dataset": "MNLI",
+  "relaxed_fooling_rate": 0.3355681111621746,
+  "strict_fooling_rate": 0.15008785920899678,
+  "paraphrastic_consistency": 0.8767173111177193,
+  "pattern_accuracy": 0.6644318888378254,
+  "pattern_accuracy_50": 0.9216187721337623,
+  "pattern_accuracy_75": 0.8387607796491038,
+  "relaxed_fooling_rate_per_row": 0.12400468428867066,
+  "strict_fooling_rate_per_row": 0.05072441988757052,
+  "paraphrase_rows": 1829947,
+  "hypotheses": 369910
+}

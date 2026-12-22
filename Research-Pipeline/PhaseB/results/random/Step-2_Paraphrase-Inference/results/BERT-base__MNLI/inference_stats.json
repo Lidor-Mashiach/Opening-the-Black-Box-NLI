@@ -1,0 +1,10 @@
+{
+  "model": "BERT-base",
+  "dataset": "MNLI",
+  "paraphrase_rows": 1829947,
+  "hypotheses": 369910,
+  "consistent_share": 0.921587892982693,
+  "strict_flip_share": 0.012795452545893406,
+  "k_max": 75,
+  "knn_backend": "cuda"
+}

@@ -1,0 +1,6 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "ANLI",
+  "train_examples": 162865,
+  "validation_accuracy": 0.60375
+}

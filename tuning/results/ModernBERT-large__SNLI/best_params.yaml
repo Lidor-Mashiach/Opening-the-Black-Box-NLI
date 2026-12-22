@@ -1,0 +1,12 @@
+model: ModernBERT-large
+dataset: SNLI
+study: ModernBERT-large__SNLI__121f72d0
+best_validation_accuracy: 0.9198
+best_params:
+  learning_rate: 1.0167892918530923e-05
+  warmup_ratio: 0.16896271668080123
+  epochs: 2
+  weight_decay: 0.01
+  label_smoothing_factor: 0.05
+  gradient_accumulation_steps: 1
+boundary_hits: []

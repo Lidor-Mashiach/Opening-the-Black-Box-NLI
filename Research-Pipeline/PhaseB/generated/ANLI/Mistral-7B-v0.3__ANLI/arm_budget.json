@@ -1,0 +1,35 @@
+{
+  "dataset": "ANLI",
+  "combo": "Mistral-7B-v0.3__ANLI",
+  "phase_a_run": "Mistral-7B-v0.3__ANLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "pool_rows": 787440,
+  "pool_hypotheses": 160635,
+  "budgets": {
+    "Mistral-7B-v0.3__ANLI": {
+      "rows_per_arm": {
+        "targeted": 235796,
+        "random": 235796,
+        "oracle": 141848
+      },
+      "primary_budget": 235796,
+      "available_rows": {
+        "targeted": 235796,
+        "random": 237387,
+        "oracle": 141848
+      },
+      "hypotheses_per_arm": {
+        "targeted": 48610,
+        "random": 48610,
+        "oracle": 29572
+      },
+      "hypotheses_targeted": 48610,
+      "hypotheses_without_augmentation": {
+        "targeted": 287,
+        "random": 221,
+        "oracle": 214
+      },
+      "oracle_over_primary": 0.6015708493782761
+    }
+  }
+}

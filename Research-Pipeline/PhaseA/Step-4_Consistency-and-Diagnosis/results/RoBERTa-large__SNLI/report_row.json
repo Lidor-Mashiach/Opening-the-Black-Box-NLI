@@ -1,0 +1,23 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "SNLI",
+  "validation_accuracy": 0.9315179841495631,
+  "test_accuracy": 0.9265065146579805,
+  "relaxed_fooling_rate": 0.20472074725785822,
+  "strict_fooling_rate": 0.12586333863028565,
+  "paraphrastic_consistency": 0.9261714931376476,
+  "pattern_accuracy": 0.7952792527421417,
+  "paraphrase_rows": 2490778,
+  "hypotheses": 516020,
+  "chosen_k": 75,
+  "corr_drop_vs_inconsistency_test": 0.31286589767215683,
+  "credibility_scenario": "generalization",
+  "credibility_verdict": "generalization",
+  "distance_crossing_layer": 20,
+  "distance_region": "classifier",
+  "signals_agree": false,
+  "low_cred_group_inconsistent_share": 0.15807510462537594,
+  "high_cred_group_inconsistent_share": 0.04833029729751864,
+  "low_over_high_ratio": 3.2707248551001937,
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+}

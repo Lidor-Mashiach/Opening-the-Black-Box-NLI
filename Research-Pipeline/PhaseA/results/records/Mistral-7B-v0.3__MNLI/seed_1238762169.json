@@ -1,0 +1,102 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "MNLI",
+  "seed": 1238762169,
+  "phase": "A",
+  "report": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "MNLI",
+    "validation_accuracy": 0.9110545084055017,
+    "test_accuracy": 0.9128356387306753,
+    "relaxed_fooling_rate": 0.18392095915894568,
+    "strict_fooling_rate": 0.08352943923657508,
+    "paraphrastic_consistency": 0.9335317022741944,
+    "pattern_accuracy": 0.8160790408410543,
+    "paraphrase_rows": 1904139,
+    "hypotheses": 385421,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.30301844126458866,
+    "credibility_scenario": "generalization",
+    "credibility_verdict": "generalization",
+    "distance_crossing_layer": 14,
+    "distance_region": "reasoning",
+    "signals_agree": false,
+    "low_cred_group_inconsistent_share": 0.12553691801222763,
+    "high_cred_group_inconsistent_share": 0.04474966293240353,
+    "low_over_high_ratio": 2.8053153875562606,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "MNLI",
+    "credibility_verdict": "generalization",
+    "credibility_scenario": "generalization",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 180964,
+    "layer_distance_region": "reasoning",
+    "crossing_layer": 14,
+    "signals_agree": false,
+    "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+    "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.7776369671781014,
+      "share_inconsistent_low_group": 0.12553691801222763,
+      "share_inconsistent_high_group": 0.04474966293240353,
+      "n_rows_low_group": 223265,
+      "n_rows_high_group": 1300926,
+      "low_over_high_ratio": 2.8053153875562606,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "MNLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.3031439127629443
+    },
+    "n_validation_rows": 379948,
+    "n_total_rows": 1904139
+  },
+  "credibility": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "MNLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "generalization",
+      "mean_cred_hypothesis": 0.8493478433508044,
+      "std_cred_hypothesis": 0.07171075995166987,
+      "mean_cred_paraphrase": 0.65936443549925,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 145081
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.8493913419784253,
+      "std_cred_hypothesis": 0.07187210707377968,
+      "mean_cred_paraphrase": 0.8251973507886416
+    },
+    "n_anomalous_rows": 180964,
+    "n_anomalous_rows_test": 145081,
+    "anomalous_drop_threshold": 0.10374376266846119,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.01894093338164295,
+    "mean_drop_inconsistent_test": 0.12238856229612109,
+    "share_anomalous_given_inconsistent_test": 0.5422406196373081,
+    "share_anomalous_given_consistent_test": 0.06837247826241162,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.30301844126458866,
+    "n_rows": 1904139
+  },
+  "layer_distance": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "MNLI",
+    "n_layers": 32,
+    "crossing_layer": 14,
+    "region": "reasoning",
+    "n_consistent": 1796248,
+    "n_inconsistent": 107891
+  },
+  "credibility_verdict": "generalization",
+  "needs_phase_b": true,
+  "phase_b_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

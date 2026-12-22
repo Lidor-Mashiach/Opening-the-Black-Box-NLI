@@ -1,0 +1,23 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "MNLI",
+  "validation_accuracy": 0.9037187977585328,
+  "test_accuracy": 0.9059194467046379,
+  "relaxed_fooling_rate": 0.1958388582048257,
+  "strict_fooling_rate": 0.0828939537894528,
+  "paraphrastic_consistency": 0.9291995838800201,
+  "pattern_accuracy": 0.8041611417951743,
+  "paraphrase_rows": 1894213,
+  "hypotheses": 383116,
+  "chosen_k": 75,
+  "corr_drop_vs_inconsistency_test": 0.20025101601383202,
+  "credibility_scenario": "generalization",
+  "credibility_verdict": "generalization",
+  "distance_crossing_layer": 23,
+  "distance_region": "classifier",
+  "signals_agree": false,
+  "low_cred_group_inconsistent_share": 0.14101116002471425,
+  "high_cred_group_inconsistent_share": 0.04859388571563895,
+  "low_over_high_ratio": 2.901829272305604,
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+}

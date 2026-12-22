@@ -1,0 +1,29 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "MNLI",
+  "k": 75,
+  "scenario": {
+    "scenario": "generalization",
+    "mean_cred_hypothesis": 0.7894972636699225,
+    "std_cred_hypothesis": 0.09308436598409033,
+    "mean_cred_paraphrase": 0.5957764625974502,
+    "measured_on": "anomalous_drop rows, held-out test portion",
+    "n_rows_measured": 155844
+  },
+  "scenario_all_rows": {
+    "scenario": "within_normal_range",
+    "mean_cred_hypothesis": 0.7896604012341637,
+    "std_cred_hypothesis": 0.09298524387618314,
+    "mean_cred_paraphrase": 0.7655166294351531
+  },
+  "n_anomalous_rows": 194650,
+  "n_anomalous_rows_test": 155844,
+  "anomalous_drop_threshold": 0.11532264137423305,
+  "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+  "mean_drop_consistent_test": 0.02054130300483859,
+  "mean_drop_inconsistent_test": 0.12091451660605466,
+  "share_anomalous_given_inconsistent_test": 0.5246504434554808,
+  "share_anomalous_given_consistent_test": 0.08467658942570018,
+  "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.22197490882953497,
+  "n_rows": 1887688
+}

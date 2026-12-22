@@ -1,0 +1,10 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "MNLI",
+  "paraphrase_rows": 1848378,
+  "hypotheses": 373339,
+  "consistent_share": 0.9590619451216147,
+  "strict_flip_share": 0.005398787477453205,
+  "k_max": 75,
+  "knn_backend": "cuda"
+}

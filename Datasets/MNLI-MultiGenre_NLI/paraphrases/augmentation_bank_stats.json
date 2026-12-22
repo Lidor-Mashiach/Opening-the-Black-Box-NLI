@@ -1,0 +1,69 @@
+{
+  "dataset": "MNLI",
+  "bank": "augmentation",
+  "generator_model": "humarin/chatgpt_paraphraser_on_T5_base",
+  "verifier_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "target_per_hypothesis": 5,
+  "policy": "keep partial (>=1), only 0-verified hypotheses are absent",
+  "length_ratio_bounds": [
+    0.6,
+    1.5
+  ],
+  "max_generation_rounds": 6,
+  "merged_from_shards": 5,
+  "evaluation_bank_hypotheses": 390008,
+  "evaluation_bank_rows": 1923315,
+  "hypotheses_covered": 388600,
+  "hypotheses_with_no_augmentation": 1408,
+  "coverage_share": 0.9964,
+  "augmentation_rows": 1915955,
+  "augmentation_mean": 4.93,
+  "reached_target": 377016,
+  "partial": 11584,
+  "zero_new": 1408,
+  "paraphrase_count_histogram": {
+    "0": 1408,
+    "1": 2236,
+    "2": 2796,
+    "3": 3161,
+    "4": 3391,
+    "5": 377016
+  },
+  "fill_rounds_histogram": {
+    "1": 258481,
+    "2": 77461,
+    "3": 22180,
+    "4": 9874,
+    "5": 5540,
+    "6": 3480
+  },
+  "duplicate_guard_blocked": 642653,
+  "collisions_with_evaluation_bank": 0,
+  "leak_check": "global, against the full evaluation bank, passed",
+  "gate_rejections": {
+    "rejected_length": 1246184,
+    "rejected_equivalence": 2352249,
+    "rejected_relation": 645531
+  },
+  "self_duplicates_dropped": 0,
+  "self_duplicates_in_final_bank": 0,
+  "length_stats": {
+    "hypothesis_mean_words": 10.03,
+    "hypothesis_std_words": 4.2,
+    "paraphrase_mean_words": 10.64,
+    "paraphrase_std_words": 4.29,
+    "mean_length_ratio": 1.086,
+    "min_length_ratio": 0.6,
+    "max_length_ratio": 1.5
+  },
+  "evaluation_length_stats": {
+    "hypothesis_mean_words": 10.01,
+    "hypothesis_std_words": 4.21,
+    "paraphrase_mean_words": 10.6,
+    "paraphrase_std_words": 4.3,
+    "mean_length_ratio": 1.083,
+    "min_length_ratio": 0.6,
+    "max_length_ratio": 1.5
+  },
+  "complexity_note": "both banks pass the SAME length-ratio gate against the SAME hypothesis, so these two profiles should sit on top of each other"
+}

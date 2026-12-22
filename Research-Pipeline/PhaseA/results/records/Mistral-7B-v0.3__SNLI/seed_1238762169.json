@@ -1,0 +1,102 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "SNLI",
+  "seed": 1238762169,
+  "phase": "A",
+  "report": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "SNLI",
+    "validation_accuracy": 0.9382239382239382,
+    "test_accuracy": 0.9276262214983714,
+    "relaxed_fooling_rate": 0.19673787168501045,
+    "strict_fooling_rate": 0.12265533327059763,
+    "paraphrastic_consistency": 0.9294834205978372,
+    "pattern_accuracy": 0.8032621283149896,
+    "paraphrase_rows": 2507769,
+    "hypotheses": 520703,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.306829371145567,
+    "credibility_scenario": "generalization",
+    "credibility_verdict": "generalization",
+    "distance_crossing_layer": 15,
+    "distance_region": "reasoning",
+    "signals_agree": false,
+    "low_cred_group_inconsistent_share": 0.1437128053521799,
+    "high_cred_group_inconsistent_share": 0.04886840316919249,
+    "low_over_high_ratio": 2.9408123865765883,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "SNLI",
+    "credibility_verdict": "generalization",
+    "credibility_scenario": "generalization",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 281772,
+    "layer_distance_region": "reasoning",
+    "crossing_layer": 15,
+    "signals_agree": false,
+    "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+    "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.786587973284075,
+      "share_inconsistent_low_group": 0.1437128053521799,
+      "share_inconsistent_high_group": 0.04886840316919249,
+      "n_rows_low_group": 259782,
+      "n_rows_high_group": 1746691,
+      "low_over_high_ratio": 2.9408123865765883,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "SNLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.30561280730333235
+    },
+    "n_validation_rows": 501296,
+    "n_total_rows": 2507769
+  },
+  "credibility": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "SNLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "generalization",
+      "mean_cred_hypothesis": 0.8791520979790246,
+      "std_cred_hypothesis": 0.09256401361269025,
+      "mean_cred_paraphrase": 0.6183786043419947,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 225411
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.8791786936763055,
+      "std_cred_hypothesis": 0.09247948702202304,
+      "mean_cred_paraphrase": 0.8407846139005094
+    },
+    "n_anomalous_rows": 281772,
+    "n_anomalous_rows_test": 225411,
+    "anomalous_drop_threshold": 0.15500077363900214,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.031864065541588965,
+    "mean_drop_inconsistent_test": 0.17811746419217772,
+    "share_anomalous_given_inconsistent_test": 0.5471016855214684,
+    "share_anomalous_given_consistent_test": 0.08402569088444994,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.306829371145567,
+    "n_rows": 2507769
+  },
+  "layer_distance": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "SNLI",
+    "n_layers": 32,
+    "crossing_layer": 15,
+    "region": "reasoning",
+    "n_consistent": 2354410,
+    "n_inconsistent": 153359
+  },
+  "credibility_verdict": "generalization",
+  "needs_phase_b": true,
+  "phase_b_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

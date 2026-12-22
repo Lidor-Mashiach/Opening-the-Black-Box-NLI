@@ -1,0 +1,35 @@
+{
+  "dataset": "SNLI",
+  "combo": "Mistral-7B-v0.3__SNLI",
+  "phase_a_run": "Mistral-7B-v0.3__SNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "pool_rows": 2528991,
+  "pool_hypotheses": 526847,
+  "budgets": {
+    "Mistral-7B-v0.3__SNLI": {
+      "rows_per_arm": {
+        "targeted": 895627,
+        "random": 895627,
+        "oracle": 482717
+      },
+      "primary_budget": 895627,
+      "available_rows": {
+        "targeted": 900278,
+        "random": 895627,
+        "oracle": 482717
+      },
+      "hypotheses_per_arm": {
+        "targeted": 187539,
+        "random": 187539,
+        "oracle": 102799
+      },
+      "hypotheses_targeted": 187539,
+      "hypotheses_without_augmentation": {
+        "targeted": 1203,
+        "random": 1846,
+        "oracle": 1214
+      },
+      "oracle_over_primary": 0.5389710225350509
+    }
+  }
+}

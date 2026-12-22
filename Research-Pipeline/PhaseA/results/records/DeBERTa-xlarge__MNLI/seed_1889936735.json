@@ -1,0 +1,102 @@
+{
+  "model": "DeBERTa-xlarge",
+  "dataset": "MNLI",
+  "seed": 1889936735,
+  "phase": "A",
+  "report": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "MNLI",
+    "validation_accuracy": 0.9112582781456954,
+    "test_accuracy": 0.9110048820179008,
+    "relaxed_fooling_rate": 0.1780335872160493,
+    "strict_fooling_rate": 0.07401192492897064,
+    "paraphrastic_consistency": 0.9357665746286243,
+    "pattern_accuracy": 0.8219664127839507,
+    "paraphrase_rows": 1855988,
+    "hypotheses": 374845,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.23083491576354814,
+    "credibility_scenario": "within_normal_range",
+    "credibility_verdict": "classifier",
+    "distance_crossing_layer": 41,
+    "distance_region": "classifier",
+    "signals_agree": true,
+    "low_cred_group_inconsistent_share": 0.11554173526004512,
+    "high_cred_group_inconsistent_share": 0.044290870696265576,
+    "low_over_high_ratio": 2.6087031806712058,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "MNLI",
+    "credibility_verdict": "classifier",
+    "credibility_scenario": "within_normal_range",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 203051,
+    "layer_distance_region": "classifier",
+    "crossing_layer": 41,
+    "signals_agree": true,
+    "note": null,
+    "phase_b_recommendation": "classifier fine-tuning / regularization; improvement not guaranteed",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.45827452971791294,
+      "share_inconsistent_low_group": 0.11554173526004512,
+      "share_inconsistent_high_group": 0.044290870696265576,
+      "n_rows_low_group": 229614,
+      "n_rows_high_group": 1255857,
+      "low_over_high_ratio": 2.6087031806712058,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "MNLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.22815546762406794
+    },
+    "n_validation_rows": 370517,
+    "n_total_rows": 1855988
+  },
+  "credibility": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "MNLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.5283546427346553,
+      "std_cred_hypothesis": 0.07007999621567794,
+      "mean_cred_paraphrase": 0.4617307788293629,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 162506
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.5283833658652984,
+      "std_cred_hypothesis": 0.07009205671921714,
+      "mean_cred_paraphrase": 0.5165537706721284
+    },
+    "n_anomalous_rows": 203051,
+    "n_anomalous_rows_test": 162506,
+    "anomalous_drop_threshold": 0.059355055801728646,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.009310730394362187,
+    "mean_drop_inconsistent_test": 0.057154333986586,
+    "share_anomalous_given_inconsistent_test": 0.4799581269095468,
+    "share_anomalous_given_consistent_test": 0.08770357110790285,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.23083491576354814,
+    "n_rows": 1855988
+  },
+  "layer_distance": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "MNLI",
+    "n_layers": 48,
+    "crossing_layer": 41,
+    "region": "classifier",
+    "n_consistent": 1753605,
+    "n_inconsistent": 102383
+  },
+  "credibility_verdict": "classifier",
+  "needs_phase_b": false,
+  "phase_b_gate_reason": "verdict 'classifier' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

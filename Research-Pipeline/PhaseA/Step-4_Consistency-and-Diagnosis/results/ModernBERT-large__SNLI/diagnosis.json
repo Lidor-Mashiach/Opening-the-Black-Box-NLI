@@ -1,0 +1,22 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "SNLI",
+  "credibility_verdict": "classifier",
+  "credibility_scenario": "within_normal_range",
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+  "n_anomalous_rows": 343564,
+  "layer_distance_region": null,
+  "crossing_layer": null,
+  "signals_agree": false,
+  "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+  "phase_b_recommendation": "classifier fine-tuning / regularization; improvement not guaranteed",
+  "credibility_groups": {
+    "low_credibility_threshold": 0.383447408384091,
+    "share_inconsistent_low_group": 0.13223595545183606,
+    "share_inconsistent_high_group": 0.05304446404725873,
+    "n_rows_low_group": 312381,
+    "n_rows_high_group": 1685699,
+    "low_over_high_ratio": 2.4929266008611854,
+    "measured_on": "held-out test portion"
+  }
+}

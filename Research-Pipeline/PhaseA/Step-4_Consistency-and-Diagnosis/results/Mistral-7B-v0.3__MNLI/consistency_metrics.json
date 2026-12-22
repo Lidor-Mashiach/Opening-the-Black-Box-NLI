@@ -1,0 +1,14 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "MNLI",
+  "relaxed_fooling_rate": 0.1819861096337499,
+  "strict_fooling_rate": 0.08308794724047665,
+  "paraphrastic_consistency": 0.9342648982148577,
+  "pattern_accuracy": 0.81801389036625,
+  "pattern_accuracy_50": 0.975018614751185,
+  "pattern_accuracy_75": 0.936149457642685,
+  "relaxed_fooling_rate_per_row": 0.05580830851464412,
+  "strict_fooling_rate_per_row": 0.02558946465680361,
+  "paraphrase_rows": 1904143,
+  "hypotheses": 385447
+}

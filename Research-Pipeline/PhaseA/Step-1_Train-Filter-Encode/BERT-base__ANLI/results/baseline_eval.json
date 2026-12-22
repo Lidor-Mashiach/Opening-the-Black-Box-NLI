@@ -1,0 +1,10 @@
+{
+  "model": "BERT-base",
+  "dataset": "ANLI",
+  "validation_accuracy": 0.488125,
+  "validation_examples": 3200,
+  "validation_split": "dev",
+  "test_accuracy": 0.4940625,
+  "test_examples": 3200,
+  "test_split": "test"
+}

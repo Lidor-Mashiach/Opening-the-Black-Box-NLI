@@ -1,0 +1,10 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "ANLI",
+  "validation_accuracy": 0.7284375,
+  "validation_examples": 3200,
+  "validation_split": "dev",
+  "test_accuracy": 0.7184375,
+  "test_examples": 3200,
+  "test_split": "test"
+}

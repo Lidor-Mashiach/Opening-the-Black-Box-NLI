@@ -1,0 +1,94 @@
+# Qwen3-8B-Base (36 layers, dim 4096) - the ARCHITECTURE axis, family 1 of 2.
+#
+# The first DECODER in the study. Every other model is a bidirectional
+# encoder, so this is the axis that answers whether the finding survives the
+# architecture real systems actually use.
+#
+# WHY THE -Base VARIANT
+# The instruct release has been through SFT and RLHF, which reshape the
+# internal representations by post-training rather than by pretraining alone -
+# that is confounding noise in exactly the quantity this study measures. The
+# supporting Meta work restricts itself to base models for the same reason.
+#
+# WHY QWEN3 AND NOT 3.5 OR 3.6
+# The newer releases are hybrid: `layer_types` alternates linear_attention
+# with full_attention, and the 3.6 line is mixture-of-experts. The central
+# measurement is WHERE along depth the representations separate, which
+# requires layers to be comparable to one another. A stack whose layers run
+# materially different operators makes the crossing layer ambiguous.
+model_key: Qwen3-8B-Base
+hf_backbone: Qwen/Qwen3-8B-Base
+# EOS pooling is not a style preference here. Under a causal mask the LAST
+# token is the only position that has attended to BOTH premise and hypothesis,
+# so it is the only choice that keeps the measurement meaningful.
+pooling: eos
+training:
+  batch_size: 4                    # raised from 2. Adafactor freed ~16GB, and
+                                   # activations at batch 4 need only a few of
+                                   # them. Fewer, larger forward passes for
+                                   # IDENTICAL arithmetic.
+  gradient_accumulation_steps: 4   # effective batch 16, as the encoders use -
+                                   # halved alongside the batch so the effective
+                                   # batch is unchanged
+  learning_rate: 1.0e-5
+  amp: bf16
+  max_seq_len: 256
+  # Adafactor, not AdamW. AdamW keeps two full-size tables per parameter -
+  # momentum and variance - which at 8B parameters are 61GB on their own.
+  # With weights and gradients that is ~92GB against a 47GB card, and batch
+  # size cannot close it: batch size only moves activations, 2-4GB of the
+  # total. Adafactor factors the variance table into a row summary and a
+  # column summary and keeps no momentum, bringing the same two tables under
+  # 1GB and the total to ~31GB.
+  #
+  # EVERY PARAMETER IS STILL FULLY TRAINED. This changes how the step size is
+  # computed, not what is updated - unlike LoRA or freezing layers, either of
+  # which would leave part of the network fixed and make the layer-distance
+  # measurement meaningless.
+  #
+  # The cost is the missing momentum, which makes the run more sensitive to
+  # learning rate and warmup - the two things Optuna searches, so tuning
+  # absorbs it. T5 was trained this way at 11B, and T5 is this study's
+  # paraphrase generator.
+  optimizer: adafactor
+  # Fused attention, built into torch, mathematically identical to the eager
+  # path. It never materializes the full attention matrix, so it is faster and
+  # lighter. Declared only here - the encoders keep the implementation they
+  # were tuned and measured with.
+  attn_implementation: sdpa
+
+# Decoder tokenizers have no pair template and no padding defaults suited to
+# this pipeline. These three are CORRECTNESS requirements, not conveniences:
+#   pair_separator  without it, premise and hypothesis are concatenated with
+#                   no boundary the model can see
+#   pad_token       a decoder may ship without one, and padding then raises
+#   padding_side    EOS pooling selects with attention_mask.sum(dim=1) - 1,
+#                   which is only correct under RIGHT padding. Left padding
+#                   points at the wrong token and fails SILENTLY.
+tokenizer:
+  pair_separator: "\n"
+  pad_token: eos
+  padding_side: right
+
+slurm:
+  time: 6-23:59:00
+  mem: 128G
+  gpu: rtx_6000:1
+
+encoding:
+  # The bank builder stacks every layer's hidden states into one tensor of
+  # shape [batch, layers, seq, hidden], and the SOURCE tuple stays alive while
+  # the copy is built - so the peak holds BOTH. At batch 256 on this model that
+  # is 14.55GB twice, on top of 15.3GB of weights: 44.4GB on a 44GB card, which
+  # is exactly where Phase A died.
+  #
+  # The default of 256 is calibrated for encoders. BERT-base at 12 layers and
+  # 768 dims needs 1.1GB for the same tensor - this model needs sixteen times
+  # that. Width drives this, not depth: DeBERTa-xlarge has 48 layers and stays
+  # under 17GB because its hidden size is 1024 rather than 4096.
+  #
+  # 64 brings the peak to roughly 22GB and leaves headroom for the
+  # fragmentation the allocator reports. Encoding is inference under no_grad,
+  # so a smaller batch costs passes, not correctness - nothing about the
+  # representations changes.
+  batch_size: 64

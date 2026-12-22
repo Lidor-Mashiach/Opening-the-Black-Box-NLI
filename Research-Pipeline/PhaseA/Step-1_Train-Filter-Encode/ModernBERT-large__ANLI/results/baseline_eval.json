@@ -1,0 +1,10 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "ANLI",
+  "validation_accuracy": 0.5984375,
+  "validation_examples": 3200,
+  "validation_split": "dev",
+  "test_accuracy": 0.5990625,
+  "test_examples": 3200,
+  "test_split": "test"
+}

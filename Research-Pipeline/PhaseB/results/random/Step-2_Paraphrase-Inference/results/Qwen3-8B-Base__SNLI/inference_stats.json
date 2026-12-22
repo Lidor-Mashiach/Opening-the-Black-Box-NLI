@@ -1,0 +1,10 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "SNLI",
+  "paraphrase_rows": 2503070,
+  "hypotheses": 519382,
+  "consistent_share": 0.9672494177150459,
+  "strict_flip_share": 0.004761353058444231,
+  "k_max": 75,
+  "knn_backend": "cuda"
+}

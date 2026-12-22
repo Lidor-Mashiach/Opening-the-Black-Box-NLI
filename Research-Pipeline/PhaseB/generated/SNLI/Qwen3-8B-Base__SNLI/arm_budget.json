@@ -1,0 +1,35 @@
+{
+  "dataset": "SNLI",
+  "combo": "Qwen3-8B-Base__SNLI",
+  "phase_a_run": "Qwen3-8B-Base__SNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "pool_rows": 2528991,
+  "pool_hypotheses": 526847,
+  "budgets": {
+    "Qwen3-8B-Base__SNLI": {
+      "rows_per_arm": {
+        "targeted": 978685,
+        "random": 978685,
+        "oracle": 484821
+      },
+      "primary_budget": 978685,
+      "available_rows": {
+        "targeted": 986699,
+        "random": 978685,
+        "oracle": 484821
+      },
+      "hypotheses_per_arm": {
+        "targeted": 204627,
+        "random": 204627,
+        "oracle": 103271
+      },
+      "hypotheses_targeted": 204627,
+      "hypotheses_without_augmentation": {
+        "targeted": 1175,
+        "random": 1892,
+        "oracle": 1257
+      },
+      "oracle_over_primary": 0.49538002523794683
+    }
+  }
+}

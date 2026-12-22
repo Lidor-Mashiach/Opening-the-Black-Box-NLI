@@ -1,0 +1,23 @@
+{
+  "combo": "Qwen3-8B-Base__ANLI",
+  "arm": "oracle",
+  "phase_a_run": "Qwen3-8B-Base__ANLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "arm_seed": 1981893606,
+  "chosen_k": 75,
+  "arm_would_choose_k": 75,
+  "epochs": 1.0,
+  "lr_scale": 0.2,
+  "hypotheses_selected": 30802,
+  "augmentation_rows": 147707,
+  "augmentation_budget": 147707,
+  "budget_is_matched": false,
+  "checkpoint_is_published": false,
+  "hypotheses_still_correct": 0.9994033598299575,
+  "consistent_share": 0.9598091367372555,
+  "tested_rows": 790304,
+  "train_rows_original": 162865,
+  "train_rows_total": 310572,
+  "validation_accuracy": 0.725,
+  "test_accuracy": 0.71125
+}

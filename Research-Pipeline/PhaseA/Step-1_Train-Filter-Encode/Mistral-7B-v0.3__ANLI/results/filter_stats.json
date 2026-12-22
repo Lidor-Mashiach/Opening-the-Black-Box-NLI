@@ -1,0 +1,7 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "ANLI",
+  "total_train_rows": 162865,
+  "kept_correct_rows": 161899,
+  "train_accuracy": 0.9940687072114942
+}

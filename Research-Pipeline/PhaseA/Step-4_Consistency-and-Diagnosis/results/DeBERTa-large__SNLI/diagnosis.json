@@ -1,0 +1,22 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "SNLI",
+  "credibility_verdict": "generalization",
+  "credibility_scenario": "generalization",
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+  "n_anomalous_rows": 217813,
+  "layer_distance_region": "reasoning",
+  "crossing_layer": 16,
+  "signals_agree": false,
+  "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+  "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+  "credibility_groups": {
+    "low_credibility_threshold": 0.5939796453676267,
+    "share_inconsistent_low_group": 0.16193533593212567,
+    "share_inconsistent_high_group": 0.04138863800009387,
+    "n_rows_low_group": 239855,
+    "n_rows_high_group": 1747122,
+    "low_over_high_ratio": 3.9125553233174384,
+    "measured_on": "held-out test portion"
+  }
+}

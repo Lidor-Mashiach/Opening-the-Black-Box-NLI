@@ -1,0 +1,102 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "ANLI",
+  "seed": 1889936735,
+  "phase": "A",
+  "report": {
+    "model": "ModernBERT-large",
+    "dataset": "ANLI",
+    "validation_accuracy": 0.60125,
+    "test_accuracy": 0.60125,
+    "relaxed_fooling_rate": 0.21482366707746697,
+    "strict_fooling_rate": 0.13205985236085696,
+    "paraphrastic_consistency": 0.9220169188869941,
+    "pattern_accuracy": 0.785176332922533,
+    "paraphrase_rows": 789316,
+    "hypotheses": 160662,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.29283490598235357,
+    "credibility_scenario": "generalization",
+    "credibility_verdict": "generalization",
+    "distance_crossing_layer": 22,
+    "distance_region": "classifier",
+    "signals_agree": false,
+    "low_cred_group_inconsistent_share": 0.11543475684430925,
+    "high_cred_group_inconsistent_share": 0.060506013289161754,
+    "low_over_high_ratio": 1.9078228851839871,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "ModernBERT-large",
+    "dataset": "ANLI",
+    "credibility_verdict": "generalization",
+    "credibility_scenario": "generalization",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 59010,
+    "layer_distance_region": "classifier",
+    "crossing_layer": 22,
+    "signals_agree": false,
+    "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+    "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.46913260166826615,
+      "share_inconsistent_low_group": 0.11543475684430925,
+      "share_inconsistent_high_group": 0.060506013289161754,
+      "n_rows_low_group": 101252,
+      "n_rows_high_group": 530658,
+      "low_over_high_ratio": 1.9078228851839871,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "ModernBERT-large",
+    "dataset": "ANLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.29563016207739146
+    },
+    "n_validation_rows": 157406,
+    "n_total_rows": 789316
+  },
+  "credibility": {
+    "model": "ModernBERT-large",
+    "dataset": "ANLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "generalization",
+      "mean_cred_hypothesis": 0.5705245034652636,
+      "std_cred_hypothesis": 0.10139150756973181,
+      "mean_cred_paraphrase": 0.4230400417778154,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 47234
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.5705659530122689,
+      "std_cred_hypothesis": 0.1013541324534296,
+      "mean_cred_paraphrase": 0.5631904591775543
+    },
+    "n_anomalous_rows": 59010,
+    "n_anomalous_rows_test": 47234,
+    "anomalous_drop_threshold": 0.06718602987274748,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.0031524986166433233,
+    "mean_drop_inconsistent_test": 0.07145243749157348,
+    "share_anomalous_given_inconsistent_test": 0.501004657959631,
+    "share_anomalous_given_consistent_test": 0.04300526768619689,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.29283490598235357,
+    "n_rows": 789316
+  },
+  "layer_distance": {
+    "model": "ModernBERT-large",
+    "dataset": "ANLI",
+    "n_layers": 28,
+    "crossing_layer": 22,
+    "region": "classifier",
+    "n_consistent": 734667,
+    "n_inconsistent": 54649
+  },
+  "credibility_verdict": "generalization",
+  "needs_phase_b": true,
+  "phase_b_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

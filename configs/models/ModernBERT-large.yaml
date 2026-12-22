@@ -1,0 +1,20 @@
+# ModernBERT-large (28 layers, dim 1024) - the GENERATION axis.
+#
+# Paired with RoBERTa-large: 395M against 355M parameters, the same size
+# class, six years apart. Holding capacity roughly fixed and varying only the
+# pretraining generation isolates whether the finding is a property of
+# language models or an artifact of 2019-era pretraining.
+model_key: ModernBERT-large
+hf_backbone: answerdotai/ModernBERT-large
+pooling: cls                  # representation = first ([CLS]) token, every layer
+training:
+  batch_size: 16
+  learning_rate: 1.0e-5
+  amp: bf16
+
+# No official single-dataset NLI checkpoint - all three datasets train locally.
+
+slurm:
+  time: 2-00:00:00
+  mem: 48G
+  gpu: rtx_3090:1

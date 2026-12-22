@@ -1,0 +1,12 @@
+model: Mistral-7B-v0.3
+dataset: SNLI
+study: Mistral-7B-v0.3__SNLI__c9fea967
+best_validation_accuracy: 0.9356
+best_params:
+  learning_rate: 1.52956804470308e-06
+  warmup_ratio: 0.1336563079918666
+  epochs: 2
+  weight_decay: 0.01
+  label_smoothing_factor: 0.1
+  gradient_accumulation_steps: 8
+boundary_hits: []

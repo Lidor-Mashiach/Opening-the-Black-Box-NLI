@@ -1,0 +1,23 @@
+{
+  "combo": "ModernBERT-large__ANLI",
+  "arm": "random",
+  "phase_a_run": "ModernBERT-large__ANLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "arm_seed": 359869146,
+  "chosen_k": 75,
+  "arm_would_choose_k": 75,
+  "epochs": 1.0,
+  "lr_scale": 0.2,
+  "hypotheses_selected": 36511,
+  "augmentation_rows": 177065,
+  "augmentation_budget": 177065,
+  "budget_is_matched": true,
+  "checkpoint_is_published": false,
+  "hypotheses_still_correct": 0.9994894115156383,
+  "consistent_share": 0.9535815994291645,
+  "tested_rows": 789019,
+  "train_rows_original": 162865,
+  "train_rows_total": 339930,
+  "validation_accuracy": 0.6103125,
+  "test_accuracy": 0.61375
+}

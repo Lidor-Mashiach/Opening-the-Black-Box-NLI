@@ -1,0 +1,102 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "SNLI",
+  "seed": 2134331396,
+  "phase": "A",
+  "report": {
+    "model": "Qwen3-8B-Base",
+    "dataset": "SNLI",
+    "validation_accuracy": 0.934972566551514,
+    "test_accuracy": 0.9305781758957655,
+    "relaxed_fooling_rate": 0.1988343839409144,
+    "strict_fooling_rate": 0.11528123808680316,
+    "paraphrastic_consistency": 0.9288470838633437,
+    "pattern_accuracy": 0.8011656160590857,
+    "paraphrase_rows": 2503070,
+    "hypotheses": 519382,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.23867759984513778,
+    "credibility_scenario": "generalization",
+    "credibility_verdict": "generalization",
+    "distance_crossing_layer": 23,
+    "distance_region": "reasoning",
+    "signals_agree": false,
+    "low_cred_group_inconsistent_share": 0.13053472335090205,
+    "high_cred_group_inconsistent_share": 0.04968834204078946,
+    "low_over_high_ratio": 2.627069408831257,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "Qwen3-8B-Base",
+    "dataset": "SNLI",
+    "credibility_verdict": "generalization",
+    "credibility_scenario": "generalization",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 323688,
+    "layer_distance_region": "reasoning",
+    "crossing_layer": 23,
+    "signals_agree": false,
+    "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+    "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.723950288955431,
+      "share_inconsistent_low_group": 0.13053472335090205,
+      "share_inconsistent_high_group": 0.04968834204078946,
+      "n_rows_low_group": 301483,
+      "n_rows_high_group": 1701224,
+      "low_over_high_ratio": 2.627069408831257,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "Qwen3-8B-Base",
+    "dataset": "SNLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.23401690030992212
+    },
+    "n_validation_rows": 500363,
+    "n_total_rows": 2503070
+  },
+  "credibility": {
+    "model": "Qwen3-8B-Base",
+    "dataset": "SNLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "generalization",
+      "mean_cred_hypothesis": 0.8352649640381122,
+      "std_cred_hypothesis": 0.11131454115699811,
+      "mean_cred_paraphrase": 0.613066470576465,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 259140
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.8352865356933461,
+      "std_cred_hypothesis": 0.11129824889980715,
+      "mean_cred_paraphrase": 0.7925333336588595
+    },
+    "n_anomalous_rows": 323688,
+    "n_anomalous_rows_test": 259140,
+    "anomalous_drop_threshold": 0.16787390501340033,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.03776613139430905,
+    "mean_drop_inconsistent_test": 0.15927869484692345,
+    "share_anomalous_given_inconsistent_test": 0.4846591597045647,
+    "share_anomalous_given_consistent_test": 0.10596959158451412,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.23867759984513778,
+    "n_rows": 2503070
+  },
+  "layer_distance": {
+    "model": "Qwen3-8B-Base",
+    "dataset": "SNLI",
+    "n_layers": 36,
+    "crossing_layer": 23,
+    "region": "reasoning",
+    "n_consistent": 2348366,
+    "n_inconsistent": 154704
+  },
+  "credibility_verdict": "generalization",
+  "needs_phase_b": true,
+  "phase_b_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

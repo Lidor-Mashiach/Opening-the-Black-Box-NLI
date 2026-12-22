@@ -1,0 +1,23 @@
+{
+  "combo": "DeBERTa-large__MNLI",
+  "arm": "targeted",
+  "phase_a_run": "DeBERTa-large__MNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "arm_seed": 2139901407,
+  "chosen_k": 75,
+  "arm_would_choose_k": 75,
+  "epochs": 1.0,
+  "lr_scale": 0.2,
+  "hypotheses_selected": 106793,
+  "augmentation_rows": 525590,
+  "augmentation_budget": 525590,
+  "budget_is_matched": true,
+  "checkpoint_is_published": true,
+  "hypotheses_still_correct": 0.9945067997704493,
+  "consistent_share": 0.9647623211391033,
+  "tested_rows": 1855003,
+  "train_rows_original": 392702,
+  "train_rows_total": 918292,
+  "validation_accuracy": 0.9163525216505349,
+  "test_accuracy": 0.9095809601301872
+}

@@ -1,0 +1,35 @@
+{
+  "dataset": "ANLI",
+  "combo": "Qwen3-8B-Base__ANLI",
+  "phase_a_run": "Qwen3-8B-Base__ANLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "pool_rows": 787440,
+  "pool_hypotheses": 160635,
+  "budgets": {
+    "Qwen3-8B-Base__ANLI": {
+      "rows_per_arm": {
+        "targeted": 249718,
+        "random": 249718,
+        "oracle": 147707
+      },
+      "primary_budget": 249718,
+      "available_rows": {
+        "targeted": 249718,
+        "random": 251195,
+        "oracle": 147707
+      },
+      "hypotheses_per_arm": {
+        "targeted": 51458,
+        "random": 51458,
+        "oracle": 30802
+      },
+      "hypotheses_targeted": 51458,
+      "hypotheses_without_augmentation": {
+        "targeted": 287,
+        "random": 228,
+        "oracle": 239
+      },
+      "oracle_over_primary": 0.5914952065930369
+    }
+  }
+}

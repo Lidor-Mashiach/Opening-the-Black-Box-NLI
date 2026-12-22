@@ -1,0 +1,7 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "MNLI",
+  "total_train_rows": 392702,
+  "kept_correct_rows": 384700,
+  "train_accuracy": 0.9796232257538795
+}

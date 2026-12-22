@@ -1,0 +1,23 @@
+{
+  "model": "DeBERTa-xlarge",
+  "dataset": "MNLI",
+  "validation_accuracy": 0.9132959755476312,
+  "test_accuracy": 0.9098860862489829,
+  "relaxed_fooling_rate": 0.17251694508192347,
+  "strict_fooling_rate": 0.07691732934834819,
+  "paraphrastic_consistency": 0.9377038865465241,
+  "pattern_accuracy": 0.8274830549180765,
+  "paraphrase_rows": 1855522,
+  "hypotheses": 374740,
+  "chosen_k": 75,
+  "corr_drop_vs_inconsistency_test": 0.21791586130771662,
+  "credibility_scenario": "within_normal_range",
+  "credibility_verdict": "classifier",
+  "distance_crossing_layer": 40,
+  "distance_region": "classifier",
+  "signals_agree": true,
+  "low_cred_group_inconsistent_share": 0.11461568196526219,
+  "high_cred_group_inconsistent_share": 0.04257258791991662,
+  "low_over_high_ratio": 2.6922413591784924,
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+}

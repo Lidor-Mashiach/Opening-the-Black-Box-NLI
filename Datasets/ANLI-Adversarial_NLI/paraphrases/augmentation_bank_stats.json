@@ -1,0 +1,69 @@
+{
+  "dataset": "ANLI",
+  "bank": "augmentation",
+  "generator_model": "humarin/chatgpt_paraphraser_on_T5_base",
+  "verifier_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "target_per_hypothesis": 5,
+  "policy": "keep partial (>=1), only 0-verified hypotheses are absent",
+  "length_ratio_bounds": [
+    0.6,
+    1.5
+  ],
+  "max_generation_rounds": 6,
+  "merged_from_shards": 5,
+  "evaluation_bank_hypotheses": 161395,
+  "evaluation_bank_rows": 792392,
+  "hypotheses_covered": 160635,
+  "hypotheses_with_no_augmentation": 760,
+  "coverage_share": 0.9953,
+  "augmentation_rows": 787440,
+  "augmentation_mean": 4.902,
+  "reached_target": 153776,
+  "partial": 6859,
+  "zero_new": 760,
+  "paraphrase_count_histogram": {
+    "0": 760,
+    "1": 1247,
+    "2": 1616,
+    "3": 1903,
+    "4": 2093,
+    "5": 153776
+  },
+  "fill_rounds_histogram": {
+    "1": 86993,
+    "2": 41366,
+    "3": 13389,
+    "4": 6330,
+    "5": 3378,
+    "6": 2320
+  },
+  "duplicate_guard_blocked": 518115,
+  "collisions_with_evaluation_bank": 0,
+  "leak_check": "global, against the full evaluation bank, passed",
+  "gate_rejections": {
+    "rejected_length": 921446,
+    "rejected_equivalence": 951643,
+    "rejected_relation": 246044
+  },
+  "self_duplicates_dropped": 0,
+  "self_duplicates_in_final_bank": 0,
+  "length_stats": {
+    "hypothesis_mean_words": 9.61,
+    "hypothesis_std_words": 5.05,
+    "paraphrase_mean_words": 10.56,
+    "paraphrase_std_words": 4.92,
+    "mean_length_ratio": 1.135,
+    "min_length_ratio": 0.6,
+    "max_length_ratio": 1.5
+  },
+  "evaluation_length_stats": {
+    "hypothesis_mean_words": 9.59,
+    "hypothesis_std_words": 5.05,
+    "paraphrase_mean_words": 10.5,
+    "paraphrase_std_words": 4.93,
+    "mean_length_ratio": 1.13,
+    "min_length_ratio": 0.6,
+    "max_length_ratio": 1.5
+  },
+  "complexity_note": "both banks pass the SAME length-ratio gate against the SAME hypothesis, so these two profiles should sit on top of each other"
+}

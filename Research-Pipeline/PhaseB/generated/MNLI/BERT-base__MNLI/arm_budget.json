@@ -1,0 +1,35 @@
+{
+  "dataset": "MNLI",
+  "combo": "BERT-base__MNLI",
+  "phase_a_run": "BERT-base__MNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "pool_rows": 1915955,
+  "pool_hypotheses": 388600,
+  "budgets": {
+    "BERT-base__MNLI": {
+      "rows_per_arm": {
+        "targeted": 710197,
+        "random": 710197,
+        "oracle": 610128
+      },
+      "primary_budget": 710197,
+      "available_rows": {
+        "targeted": 711336,
+        "random": 710197,
+        "oracle": 610128
+      },
+      "hypotheses_per_arm": {
+        "targeted": 144031,
+        "random": 144031,
+        "oracle": 124130
+      },
+      "hypotheses_targeted": 144031,
+      "hypotheses_without_augmentation": {
+        "targeted": 266,
+        "random": 361,
+        "oracle": 346
+      },
+      "oracle_over_primary": 0.8590968421437996
+    }
+  }
+}

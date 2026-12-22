@@ -1,0 +1,6 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "ANLI",
+  "train_examples": 162865,
+  "validation_accuracy": 0.5565625
+}

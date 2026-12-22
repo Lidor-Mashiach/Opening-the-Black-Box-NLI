@@ -1,0 +1,38 @@
+# DeBERTa-xlarge v1 (48 layers, dim 1024) - the DEPTH axis.
+#
+# Paired with DeBERTa-large to double the layer count inside ONE architecture
+# family, holding hidden width and the pretraining paradigm fixed. That makes
+# the crossing layer comparable as a RELATIVE depth: if the split still lands
+# in the upper third at 48 layers as it does at 24, depth is not what moves it.
+#
+# WHY v1 AND NOT v2 OR v3
+# v1 is the same architectural generation as the DeBERTa-large already in the
+# study, so the existing non-circularity argument for the paraphrase verifier
+# carries over word for word. v2 and v3 share the `deberta-v2` model type with
+# the verifier, and v3 shares its WEIGHTS - that last one is a mechanical leak
+# and is excluded outright.
+#
+# WHY THE RAW BACKBONE
+# SNLI and ANLI must start from an untuned point, exactly as the published
+# study does. Starting from an MNLI checkpoint would contaminate those cells
+# with MNLI supervision and break the single-dataset attribution.
+model_key: DeBERTa-xlarge
+hf_backbone: microsoft/deberta-xlarge
+pooling: cls                  # representation = first ([CLS]) token, every layer
+training:
+  batch_size: 8               # 48 layers - the deepest encoder in the study
+  gradient_accumulation_steps: 2   # keeps the effective batch at 16
+  learning_rate: 5.0e-6
+  # fp32, not bf16. Inherited from the DeBERTa v1 family: its attention
+  # masking is numerically unstable in reduced precision. This is a
+  # CORRECTNESS constraint, not a speed choice, and at 48 layers it makes this
+  # the most expensive encoder cell to train.
+  amp: fp32
+
+# No official single-dataset NLI checkpoint is published for deberta-xlarge
+# v1, so all three datasets train locally.
+
+slurm:
+  time: 4-00:00:00
+  mem: 80G
+  gpu: rtx_3090:1

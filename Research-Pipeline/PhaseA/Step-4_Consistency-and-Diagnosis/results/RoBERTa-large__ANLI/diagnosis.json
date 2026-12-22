@@ -1,0 +1,22 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "ANLI",
+  "credibility_verdict": "generalization",
+  "credibility_scenario": "generalization",
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+  "n_anomalous_rows": 61960,
+  "layer_distance_region": "classifier",
+  "crossing_layer": 21,
+  "signals_agree": false,
+  "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+  "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+  "credibility_groups": {
+    "low_credibility_threshold": 0.44328659875010384,
+    "share_inconsistent_low_group": 0.12160032098128565,
+    "share_inconsistent_high_group": 0.05938335844068005,
+    "n_rows_low_group": 104679,
+    "n_rows_high_group": 520432,
+    "low_over_high_ratio": 2.0477171412047386,
+    "measured_on": "held-out test portion"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "model": "BERT-base",
+  "dataset": "ANLI",
+  "chosen_k": 75,
+  "correlations_on_validation": {
+    "75": 0.203031382537114
+  },
+  "n_validation_rows": 156821,
+  "n_total_rows": 786397
+}

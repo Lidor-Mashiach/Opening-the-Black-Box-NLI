@@ -1,0 +1,23 @@
+{
+  "combo": "BERT-base__SNLI",
+  "arm": "random",
+  "phase_a_run": "BERT-base__SNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "arm_seed": 359869146,
+  "chosen_k": 75,
+  "arm_would_choose_k": 75,
+  "epochs": 1.0,
+  "lr_scale": 0.2,
+  "hypotheses_selected": 181438,
+  "augmentation_rows": 869661,
+  "augmentation_budget": 869661,
+  "budget_is_matched": true,
+  "checkpoint_is_published": false,
+  "hypotheses_still_correct": 0.994085345060734,
+  "consistent_share": 0.9535932537660748,
+  "tested_rows": 2463241,
+  "train_rows_original": 549367,
+  "train_rows_total": 1419028,
+  "validation_accuracy": 0.9089615931721194,
+  "test_accuracy": 0.9053338762214984
+}

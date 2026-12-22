@@ -1,0 +1,23 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "ANLI",
+  "validation_accuracy": 0.6040625,
+  "test_accuracy": 0.6046875,
+  "relaxed_fooling_rate": 0.19103464287282973,
+  "strict_fooling_rate": 0.11229285494669604,
+  "paraphrastic_consistency": 0.9310530453085466,
+  "pattern_accuracy": 0.8089653571271703,
+  "paraphrase_rows": 783619,
+  "hypotheses": 159369,
+  "chosen_k": 75,
+  "corr_drop_vs_inconsistency_test": 0.18415362817495148,
+  "credibility_scenario": "generalization",
+  "credibility_verdict": "generalization",
+  "distance_crossing_layer": 17,
+  "distance_region": "classifier",
+  "signals_agree": false,
+  "low_cred_group_inconsistent_share": 0.11643312849817997,
+  "high_cred_group_inconsistent_share": 0.04983130473546944,
+  "low_over_high_ratio": 2.3365458543834596,
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+}

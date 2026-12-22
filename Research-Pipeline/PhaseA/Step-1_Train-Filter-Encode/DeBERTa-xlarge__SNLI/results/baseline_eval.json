@@ -1,0 +1,10 @@
+{
+  "model": "DeBERTa-xlarge",
+  "dataset": "SNLI",
+  "validation_accuracy": 0.9374110953058321,
+  "validation_examples": 9842,
+  "validation_split": "validation",
+  "test_accuracy": 0.9311889250814332,
+  "test_examples": 9824,
+  "test_split": "test"
+}

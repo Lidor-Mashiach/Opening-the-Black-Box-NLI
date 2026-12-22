@@ -1,0 +1,7 @@
+{
+  "model": "BERT-base",
+  "dataset": "ANLI",
+  "total_train_rows": 162865,
+  "kept_correct_rows": 161477,
+  "train_accuracy": 0.991477604150677
+}

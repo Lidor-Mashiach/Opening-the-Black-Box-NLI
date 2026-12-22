@@ -1,0 +1,23 @@
+{
+  "combo": "Qwen3-8B-Base__MNLI",
+  "arm": "random",
+  "phase_a_run": "Qwen3-8B-Base__MNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "arm_seed": 359869146,
+  "chosen_k": 75,
+  "arm_would_choose_k": 75,
+  "epochs": 1.0,
+  "lr_scale": 0.2,
+  "hypotheses_selected": 128741,
+  "augmentation_rows": 634025,
+  "augmentation_budget": 634025,
+  "budget_is_matched": true,
+  "checkpoint_is_published": false,
+  "hypotheses_still_correct": 0.9985720461661405,
+  "consistent_share": 0.9557199071032925,
+  "tested_rows": 1887688,
+  "train_rows_original": 392702,
+  "train_rows_total": 1026727,
+  "validation_accuracy": 0.9186958736627611,
+  "test_accuracy": 0.915886899918633
+}

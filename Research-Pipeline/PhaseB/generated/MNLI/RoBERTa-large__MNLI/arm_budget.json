@@ -1,0 +1,35 @@
+{
+  "dataset": "MNLI",
+  "combo": "RoBERTa-large__MNLI",
+  "phase_a_run": "RoBERTa-large__MNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "pool_rows": 1915955,
+  "pool_hypotheses": 388600,
+  "budgets": {
+    "RoBERTa-large__MNLI": {
+      "rows_per_arm": {
+        "targeted": 587054,
+        "random": 587054,
+        "oracle": 350139
+      },
+      "primary_budget": 587054,
+      "available_rows": {
+        "targeted": 587054,
+        "random": 588098,
+        "oracle": 350139
+      },
+      "hypotheses_per_arm": {
+        "targeted": 119164,
+        "random": 119164,
+        "oracle": 71509
+      },
+      "hypotheses_targeted": 119164,
+      "hypotheses_without_augmentation": {
+        "targeted": 264,
+        "random": 294,
+        "oracle": 228
+      },
+      "oracle_over_primary": 0.5964340588770368
+    }
+  }
+}

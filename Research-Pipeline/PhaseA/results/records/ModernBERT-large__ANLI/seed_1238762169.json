@@ -1,0 +1,102 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "ANLI",
+  "seed": 1238762169,
+  "phase": "A",
+  "report": {
+    "model": "ModernBERT-large",
+    "dataset": "ANLI",
+    "validation_accuracy": 0.5975,
+    "test_accuracy": 0.6003125,
+    "relaxed_fooling_rate": 0.2171617819168804,
+    "strict_fooling_rate": 0.12807838840608582,
+    "paraphrastic_consistency": 0.9211986935265652,
+    "pattern_accuracy": 0.7828382180831196,
+    "paraphrase_rows": 789209,
+    "hypotheses": 160636,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.29453669130862525,
+    "credibility_scenario": "generalization",
+    "credibility_verdict": "generalization",
+    "distance_crossing_layer": 22,
+    "distance_region": "classifier",
+    "signals_agree": false,
+    "low_cred_group_inconsistent_share": 0.11186667190755079,
+    "high_cred_group_inconsistent_share": 0.06176910582602479,
+    "low_over_high_ratio": 1.811045674234428,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "ModernBERT-large",
+    "dataset": "ANLI",
+    "credibility_verdict": "generalization",
+    "credibility_scenario": "generalization",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 52272,
+    "layer_distance_region": "classifier",
+    "crossing_layer": 22,
+    "signals_agree": false,
+    "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+    "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.4706740985469015,
+      "share_inconsistent_low_group": 0.11186667190755079,
+      "share_inconsistent_high_group": 0.06176910582602479,
+      "n_rows_low_group": 101764,
+      "n_rows_high_group": 530087,
+      "low_over_high_ratio": 1.811045674234428,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "ModernBERT-large",
+    "dataset": "ANLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.2995560336773467
+    },
+    "n_validation_rows": 157358,
+    "n_total_rows": 789209
+  },
+  "credibility": {
+    "model": "ModernBERT-large",
+    "dataset": "ANLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "generalization",
+      "mean_cred_hypothesis": 0.5705465554809972,
+      "std_cred_hypothesis": 0.0998720685905057,
+      "mean_cred_paraphrase": 0.4231881270645947,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 41819
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.5706688917505297,
+      "std_cred_hypothesis": 0.09980270207073426,
+      "mean_cred_paraphrase": 0.5662585087455559
+    },
+    "n_anomalous_rows": 52272,
+    "n_anomalous_rows_test": 41819,
+    "anomalous_drop_threshold": 0.06048329545807604,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.0004066129517872173,
+    "mean_drop_inconsistent_test": 0.06466771774542528,
+    "share_anomalous_given_inconsistent_test": 0.4992634894735649,
+    "share_anomalous_given_consistent_test": 0.03366886497743839,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.29453669130862525,
+    "n_rows": 789209
+  },
+  "layer_distance": {
+    "model": "ModernBERT-large",
+    "dataset": "ANLI",
+    "n_layers": 28,
+    "crossing_layer": 22,
+    "region": "classifier",
+    "n_consistent": 734085,
+    "n_inconsistent": 55124
+  },
+  "credibility_verdict": "generalization",
+  "needs_phase_b": true,
+  "phase_b_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

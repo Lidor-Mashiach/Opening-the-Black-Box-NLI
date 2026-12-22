@@ -1,0 +1,14 @@
+{
+  "model": "BERT-base",
+  "dataset": "ANLI",
+  "relaxed_fooling_rate": 0.36246720799500315,
+  "strict_fooling_rate": 0.2264459712679575,
+  "paraphrastic_consistency": 0.8680013325005206,
+  "pattern_accuracy": 0.6375327920049969,
+  "pattern_accuracy_50": 0.8976889444097439,
+  "pattern_accuracy_75": 0.8072704559650219,
+  "relaxed_fooling_rate_per_row": 0.14451225017389435,
+  "strict_fooling_rate_per_row": 0.08271903377047471,
+  "paraphrase_rows": 786397,
+  "hypotheses": 160100
+}

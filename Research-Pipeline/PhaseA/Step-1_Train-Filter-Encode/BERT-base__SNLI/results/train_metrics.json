@@ -1,0 +1,6 @@
+{
+  "model": "BERT-base",
+  "dataset": "SNLI",
+  "train_examples": 549367,
+  "validation_accuracy": 0.9035765088396668
+}

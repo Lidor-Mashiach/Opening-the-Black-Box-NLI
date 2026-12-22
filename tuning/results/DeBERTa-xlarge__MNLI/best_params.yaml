@@ -1,0 +1,12 @@
+model: DeBERTa-xlarge
+dataset: MNLI
+study: DeBERTa-xlarge__MNLI__121f72d0
+best_validation_accuracy: 0.9108
+best_params:
+  learning_rate: 4.074374303896029e-06
+  warmup_ratio: 0.1411906913897912
+  epochs: 2
+  weight_decay: 0.01
+  label_smoothing_factor: 0.0
+  gradient_accumulation_steps: 2
+boundary_hits: []

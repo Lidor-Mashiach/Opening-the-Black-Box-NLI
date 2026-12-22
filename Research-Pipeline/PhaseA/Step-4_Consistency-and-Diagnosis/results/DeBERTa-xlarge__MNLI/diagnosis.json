@@ -1,0 +1,22 @@
+{
+  "model": "DeBERTa-xlarge",
+  "dataset": "MNLI",
+  "credibility_verdict": "classifier",
+  "credibility_scenario": "within_normal_range",
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+  "n_anomalous_rows": 204771,
+  "layer_distance_region": "classifier",
+  "crossing_layer": 40,
+  "signals_agree": true,
+  "note": null,
+  "phase_b_recommendation": "classifier fine-tuning / regularization; improvement not guaranteed",
+  "credibility_groups": {
+    "low_credibility_threshold": 0.4544874174385797,
+    "share_inconsistent_low_group": 0.11461568196526219,
+    "share_inconsistent_high_group": 0.04257258791991662,
+    "n_rows_low_group": 230239,
+    "n_rows_high_group": 1254892,
+    "low_over_high_ratio": 2.6922413591784924,
+    "measured_on": "held-out test portion"
+  }
+}

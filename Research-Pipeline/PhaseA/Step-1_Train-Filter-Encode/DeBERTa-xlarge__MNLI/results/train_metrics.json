@@ -1,0 +1,6 @@
+{
+  "model": "DeBERTa-xlarge",
+  "dataset": "MNLI",
+  "train_examples": 392702,
+  "validation_accuracy": 0.913397860417728
+}

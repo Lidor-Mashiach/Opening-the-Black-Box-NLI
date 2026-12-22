@@ -1,0 +1,23 @@
+{
+  "combo": "Mistral-7B-v0.3__ANLI",
+  "arm": "random",
+  "phase_a_run": "Mistral-7B-v0.3__ANLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "arm_seed": 359869146,
+  "chosen_k": 75,
+  "arm_would_choose_k": 75,
+  "epochs": 1.0,
+  "lr_scale": 0.2,
+  "hypotheses_selected": 48610,
+  "augmentation_rows": 235796,
+  "augmentation_budget": 235796,
+  "budget_is_matched": true,
+  "checkpoint_is_published": false,
+  "hypotheses_still_correct": 0.9997945077526621,
+  "consistent_share": 0.9594861434651349,
+  "tested_rows": 789014,
+  "train_rows_original": 162865,
+  "train_rows_total": 398661,
+  "validation_accuracy": 0.7234375,
+  "test_accuracy": 0.716875
+}

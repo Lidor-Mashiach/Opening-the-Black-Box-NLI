@@ -1,0 +1,23 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "SNLI",
+  "validation_accuracy": 0.9376143060353587,
+  "test_accuracy": 0.9296620521172638,
+  "relaxed_fooling_rate": 0.18312661167053662,
+  "strict_fooling_rate": 0.10482713557285042,
+  "paraphrastic_consistency": 0.9342064530780505,
+  "pattern_accuracy": 0.8168733883294634,
+  "paraphrase_rows": 2483587,
+  "hypotheses": 514218,
+  "chosen_k": 75,
+  "corr_drop_vs_inconsistency_test": 0.3047267385388952,
+  "credibility_scenario": "generalization",
+  "credibility_verdict": "generalization",
+  "distance_crossing_layer": 16,
+  "distance_region": "reasoning",
+  "signals_agree": false,
+  "low_cred_group_inconsistent_share": 0.16193533593212567,
+  "high_cred_group_inconsistent_share": 0.04138863800009387,
+  "low_over_high_ratio": 3.9125553233174384,
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+}

@@ -1,0 +1,367 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "SNLI",
+  "seed": 1889936735,
+  "phase": "B",
+  "needs_phase_b": true,
+  "credibility_verdict": "generalization",
+  "phase_a_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem",
+  "arms": {
+    "targeted": {
+      "combo": "Mistral-7B-v0.3__SNLI",
+      "arm": "targeted",
+      "phase_a_run": "Mistral-7B-v0.3__SNLI_seed_1889936735",
+      "run_seed": 1889936735,
+      "arm_seed": 1895506746,
+      "chosen_k": 75,
+      "arm_would_choose_k": 75,
+      "epochs": 1.0,
+      "lr_scale": 0.2,
+      "hypotheses_selected": 189993,
+      "augmentation_rows": 906913,
+      "augmentation_budget": 906913,
+      "budget_is_matched": true,
+      "checkpoint_is_published": false,
+      "hypotheses_still_correct": 0.995900293604266,
+      "consistent_share": 0.9712254598420004,
+      "tested_rows": 2507981,
+      "train_rows_original": 549367,
+      "train_rows_total": 1456280,
+      "validation_accuracy": 0.9406624669782565,
+      "test_accuracy": 0.9288477198697068,
+      "relaxed_fooling_rate": 0.0961750795458255,
+      "strict_fooling_rate": 0.05361302228051209,
+      "paraphrastic_consistency": 0.9666455077864552,
+      "pattern_accuracy": 0.9043203416486004,
+      "pattern_accuracy_50": 0.9861858136717048,
+      "pattern_accuracy_75": 0.9659887589315033,
+      "relaxed_fooling_rate_per_row": 0.0287745401579996,
+      "strict_fooling_rate_per_row": 0.01617237132179231,
+      "paraphrase_rows": 2507981,
+      "hypotheses": 520769,
+      "credibility": {
+        "model": "Mistral-7B-v0.3",
+        "dataset": "SNLI",
+        "k": 75,
+        "scenario": {
+          "scenario": "generalization",
+          "mean_cred_hypothesis": 0.8790889516254845,
+          "std_cred_hypothesis": 0.09737204824977759,
+          "mean_cred_paraphrase": 0.6944461442581502,
+          "measured_on": "anomalous_drop rows, held-out test portion",
+          "n_rows_measured": 206722
+        },
+        "scenario_all_rows": {
+          "scenario": "within_normal_range",
+          "mean_cred_hypothesis": 0.8790386828581066,
+          "std_cred_hypothesis": 0.09754947426200646,
+          "mean_cred_paraphrase": 0.8576583744055476
+        },
+        "n_anomalous_rows": 258478,
+        "n_anomalous_rows_test": 206722,
+        "anomalous_drop_threshold": 0.11947663976272035,
+        "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+        "mean_drop_consistent_test": 0.02210942600316723,
+        "mean_drop_inconsistent_test": 0.09895497457612412,
+        "share_anomalous_given_inconsistent_test": 0.48897141766308594,
+        "share_anomalous_given_consistent_test": 0.09161283768078612,
+        "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.13491293605155394,
+        "n_rows": 2507981
+      },
+      "layer_distance": {
+        "model": "Mistral-7B-v0.3",
+        "dataset": "SNLI",
+        "n_layers": 32,
+        "crossing_layer": 16,
+        "region": "reasoning",
+        "n_consistent": 2435815,
+        "n_inconsistent": 72166
+      },
+      "k_selection": {
+        "model": "Mistral-7B-v0.3",
+        "dataset": "SNLI",
+        "chosen_k": 75,
+        "correlations_on_validation": {
+          "75": 0.12785768052929625
+        },
+        "n_validation_rows": 501439,
+        "n_total_rows": 2507981
+      }
+    },
+    "random": {
+      "combo": "Mistral-7B-v0.3__SNLI",
+      "arm": "random",
+      "phase_a_run": "Mistral-7B-v0.3__SNLI_seed_1889936735",
+      "run_seed": 1889936735,
+      "arm_seed": 115474485,
+      "chosen_k": 75,
+      "arm_would_choose_k": 75,
+      "epochs": 1.0,
+      "lr_scale": 0.2,
+      "hypotheses_selected": 189993,
+      "augmentation_rows": 906913,
+      "augmentation_budget": 906913,
+      "budget_is_matched": true,
+      "checkpoint_is_published": false,
+      "hypotheses_still_correct": 0.9972675024819065,
+      "consistent_share": 0.9690619665778967,
+      "tested_rows": 2507981,
+      "train_rows_original": 549367,
+      "train_rows_total": 1456280,
+      "validation_accuracy": 0.9411704938020727,
+      "test_accuracy": 0.9283387622149837,
+      "relaxed_fooling_rate": 0.10291319183745576,
+      "strict_fooling_rate": 0.05779721911250477,
+      "paraphrastic_consistency": 0.9639897856183195,
+      "pattern_accuracy": 0.8974554937025822,
+      "pattern_accuracy_50": 0.9851680879622251,
+      "pattern_accuracy_75": 0.9630872805408924,
+      "relaxed_fooling_rate_per_row": 0.030938033422103276,
+      "strict_fooling_rate_per_row": 0.017642079425641582,
+      "paraphrase_rows": 2507981,
+      "hypotheses": 520769,
+      "credibility": {
+        "model": "Mistral-7B-v0.3",
+        "dataset": "SNLI",
+        "k": 75,
+        "scenario": {
+          "scenario": "generalization",
+          "mean_cred_hypothesis": 0.8804764567757524,
+          "std_cred_hypothesis": 0.09302471153473396,
+          "mean_cred_paraphrase": 0.7013674546571129,
+          "measured_on": "anomalous_drop rows, held-out test portion",
+          "n_rows_measured": 210599
+        },
+        "scenario_all_rows": {
+          "scenario": "within_normal_range",
+          "mean_cred_hypothesis": 0.8804388486065798,
+          "std_cred_hypothesis": 0.09315095335401206,
+          "mean_cred_paraphrase": 0.8584924282719845
+        },
+        "n_anomalous_rows": 263222,
+        "n_anomalous_rows_test": 210599,
+        "anomalous_drop_threshold": 0.11696690472962994,
+        "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+        "mean_drop_consistent_test": 0.021817928226068425,
+        "mean_drop_inconsistent_test": 0.11291654581003485,
+        "share_anomalous_given_inconsistent_test": 0.5102566994859564,
+        "share_anomalous_given_consistent_test": 0.09202128069900256,
+        "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.17085548689856034,
+        "n_rows": 2507981
+      },
+      "layer_distance": {
+        "model": "Mistral-7B-v0.3",
+        "dataset": "SNLI",
+        "n_layers": 32,
+        "crossing_layer": 15,
+        "region": "reasoning",
+        "n_consistent": 2430389,
+        "n_inconsistent": 77592
+      },
+      "k_selection": {
+        "model": "Mistral-7B-v0.3",
+        "dataset": "SNLI",
+        "chosen_k": 75,
+        "correlations_on_validation": {
+          "75": 0.1638067468198936
+        },
+        "n_validation_rows": 501439,
+        "n_total_rows": 2507981
+      }
+    },
+    "oracle": {
+      "combo": "Mistral-7B-v0.3__SNLI",
+      "arm": "oracle",
+      "phase_a_run": "Mistral-7B-v0.3__SNLI_seed_1889936735",
+      "run_seed": 1889936735,
+      "arm_seed": 1737498945,
+      "chosen_k": 75,
+      "arm_would_choose_k": 75,
+      "epochs": 1.0,
+      "lr_scale": 0.2,
+      "hypotheses_selected": 98822,
+      "augmentation_rows": 463647,
+      "augmentation_budget": 463647,
+      "budget_is_matched": false,
+      "checkpoint_is_published": false,
+      "hypotheses_still_correct": 0.9958887721811398,
+      "consistent_share": 0.9684650721038158,
+      "tested_rows": 2507981,
+      "train_rows_original": 549367,
+      "train_rows_total": 1013014,
+      "validation_accuracy": 0.9405608616134932,
+      "test_accuracy": 0.9279315960912052,
+      "relaxed_fooling_rate": 0.10856060940647388,
+      "strict_fooling_rate": 0.05079027361459688,
+      "paraphrastic_consistency": 0.9622797962671017,
+      "pattern_accuracy": 0.8921902033339159,
+      "pattern_accuracy_50": 0.9866485908339399,
+      "pattern_accuracy_75": 0.9641318895709998,
+      "relaxed_fooling_rate_per_row": 0.03153492789618422,
+      "strict_fooling_rate_per_row": 0.014522438567118332,
+      "paraphrase_rows": 2507981,
+      "hypotheses": 520769,
+      "credibility": {
+        "model": "Mistral-7B-v0.3",
+        "dataset": "SNLI",
+        "k": 75,
+        "scenario": {
+          "scenario": "generalization",
+          "mean_cred_hypothesis": 0.8785365889026229,
+          "std_cred_hypothesis": 0.09697591341298707,
+          "mean_cred_paraphrase": 0.6479179395664442,
+          "measured_on": "anomalous_drop rows, held-out test portion",
+          "n_rows_measured": 201312
+        },
+        "scenario_all_rows": {
+          "scenario": "within_normal_range",
+          "mean_cred_hypothesis": 0.8784862922268158,
+          "std_cred_hypothesis": 0.09713834930701801,
+          "mean_cred_paraphrase": 0.8510461275092062
+        },
+        "n_anomalous_rows": 251564,
+        "n_anomalous_rows_test": 201312,
+        "anomalous_drop_threshold": 0.1355691572163817,
+        "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+        "mean_drop_consistent_test": 0.02577146814986499,
+        "mean_drop_inconsistent_test": 0.17222189950050584,
+        "share_anomalous_given_inconsistent_test": 0.5619467627718766,
+        "share_anomalous_given_consistent_test": 0.0852996843477876,
+        "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.24337573118663838,
+        "n_rows": 2507981
+      },
+      "layer_distance": {
+        "model": "Mistral-7B-v0.3",
+        "dataset": "SNLI",
+        "n_layers": 32,
+        "crossing_layer": 16,
+        "region": "reasoning",
+        "n_consistent": 2428892,
+        "n_inconsistent": 79089
+      },
+      "k_selection": {
+        "model": "Mistral-7B-v0.3",
+        "dataset": "SNLI",
+        "chosen_k": 75,
+        "correlations_on_validation": {
+          "75": 0.236733648546282
+        },
+        "n_validation_rows": 501439,
+        "n_total_rows": 2507981
+      }
+    },
+    "baseline": {
+      "relaxed_fooling_rate": 0.18976167936263488,
+      "strict_fooling_rate": 0.11184229476024879,
+      "paraphrastic_consistency": 0.9321448003924111,
+      "pattern_accuracy": 0.8102383206373651,
+      "pattern_accuracy_50": 0.9724522773052927,
+      "pattern_accuracy_75": 0.9298364533987238,
+      "relaxed_fooling_rate_per_row": 0.05875084380623298,
+      "strict_fooling_rate_per_row": 0.03589939477212945,
+      "paraphrase_rows": 2507981,
+      "hypotheses": 520769,
+      "credibility": {
+        "model": "Mistral-7B-v0.3",
+        "dataset": "SNLI",
+        "k": 75,
+        "scenario": {
+          "scenario": "generalization",
+          "mean_cred_hypothesis": 0.8786496497817886,
+          "std_cred_hypothesis": 0.09247571052970249,
+          "mean_cred_paraphrase": 0.6221036260914682,
+          "measured_on": "anomalous_drop rows, held-out test portion",
+          "n_rows_measured": 226148
+        },
+        "scenario_all_rows": {
+          "scenario": "within_normal_range",
+          "mean_cred_hypothesis": 0.8786248829455414,
+          "std_cred_hypothesis": 0.09256190967044699,
+          "mean_cred_paraphrase": 0.840817001969579
+        },
+        "n_anomalous_rows": 282730,
+        "n_anomalous_rows_test": 226148,
+        "anomalous_drop_threshold": 0.15381274268556375,
+        "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+        "mean_drop_consistent_test": 0.031590050749595616,
+        "mean_drop_inconsistent_test": 0.1789433169009902,
+        "share_anomalous_given_inconsistent_test": 0.5457461160558983,
+        "share_anomalous_given_consistent_test": 0.0856828957713965,
+        "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.3052012654396962,
+        "n_rows": 2507981
+      },
+      "layer_distance": {
+        "model": "Mistral-7B-v0.3",
+        "dataset": "SNLI",
+        "n_layers": 32,
+        "crossing_layer": 15,
+        "region": "reasoning",
+        "n_consistent": 2360635,
+        "n_inconsistent": 147346
+      },
+      "k_selection": {
+        "model": "Mistral-7B-v0.3",
+        "dataset": "SNLI",
+        "chosen_k": 75,
+        "correlations_on_validation": {
+          "75": 0.2988366547904739
+        },
+        "n_validation_rows": 501439,
+        "n_total_rows": 2507981
+      },
+      "validation_accuracy": 0.9365982523877261,
+      "test_accuracy": 0.928542345276873
+    }
+  },
+  "arm_seeds": {
+    "targeted": 1895506746,
+    "random": 115474485,
+    "oracle": 1737498945
+  },
+  "continued_from_run_seed": {
+    "targeted": 1889936735,
+    "random": 1889936735,
+    "oracle": 1889936735
+  },
+  "significance": {
+    "targeted_vs_random": {
+      "hypotheses": 520769,
+      "rfr_targeted": 0.0961750795458255,
+      "rfr_random": 0.10291319183745576,
+      "rfr_difference": -0.006738112291630252,
+      "discordant_favoring_targeted": 9150,
+      "discordant_favoring_other": 5641,
+      "mcnemar_exact_p": 1.102856427683653e-184,
+      "bootstrap_ci_low": -0.007191288267926851,
+      "bootstrap_ci_high": -0.006281095840958276,
+      "bootstrap_mean_difference": -0.0067430453809654576,
+      "bootstrap_iterations": 10000
+    },
+    "targeted_vs_baseline": {
+      "hypotheses": 520769,
+      "rfr_targeted": 0.0961750795458255,
+      "rfr_baseline": 0.18976167936263488,
+      "rfr_difference": -0.09358659981680938,
+      "discordant_favoring_targeted": 57621,
+      "discordant_favoring_other": 8884,
+      "mcnemar_exact_p": 0.0,
+      "bootstrap_ci_low": -0.09453519698753189,
+      "bootstrap_ci_high": -0.09262264074858527,
+      "bootstrap_mean_difference": -0.09358824872448245,
+      "bootstrap_iterations": 10000
+    },
+    "targeted_vs_oracle": {
+      "hypotheses": 520769,
+      "rfr_targeted": 0.0961750795458255,
+      "rfr_oracle": 0.10856060940647388,
+      "rfr_difference": -0.012385529860648378,
+      "discordant_favoring_targeted": 12150,
+      "discordant_favoring_other": 5700,
+      "mcnemar_exact_p": 0.0,
+      "bootstrap_ci_low": -0.01287711058069893,
+      "bootstrap_ci_high": -0.011878587243096275,
+      "bootstrap_mean_difference": -0.012386754395902982,
+      "bootstrap_iterations": 10000
+    }
+  }
+}

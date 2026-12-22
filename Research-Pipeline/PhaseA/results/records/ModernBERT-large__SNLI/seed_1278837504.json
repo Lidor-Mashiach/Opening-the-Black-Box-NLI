@@ -1,0 +1,102 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "SNLI",
+  "seed": 1278837504,
+  "phase": "A",
+  "report": {
+    "model": "ModernBERT-large",
+    "dataset": "SNLI",
+    "validation_accuracy": 0.928368217841902,
+    "test_accuracy": 0.9214169381107492,
+    "relaxed_fooling_rate": 0.20121196916040257,
+    "strict_fooling_rate": 0.12097497901247672,
+    "paraphrastic_consistency": 0.9277377658553636,
+    "pattern_accuracy": 0.7987880308395974,
+    "paraphrase_rows": 2498792,
+    "hypotheses": 518165,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.29049711571174647,
+    "credibility_scenario": "generalization",
+    "credibility_verdict": "generalization",
+    "distance_crossing_layer": 19,
+    "distance_region": "classifier",
+    "signals_agree": false,
+    "low_cred_group_inconsistent_share": 0.14607067137809188,
+    "high_cred_group_inconsistent_share": 0.04983367216547828,
+    "low_over_high_ratio": 2.931164111146533,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "ModernBERT-large",
+    "dataset": "SNLI",
+    "credibility_verdict": "generalization",
+    "credibility_scenario": "generalization",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 257595,
+    "layer_distance_region": "classifier",
+    "crossing_layer": 19,
+    "signals_agree": false,
+    "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+    "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.5921608286507776,
+      "share_inconsistent_low_group": 0.14607067137809188,
+      "share_inconsistent_high_group": 0.04983367216547828,
+      "n_rows_low_group": 283000,
+      "n_rows_high_group": 1716189,
+      "low_over_high_ratio": 2.931164111146533,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "ModernBERT-large",
+    "dataset": "SNLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.2968384714458554
+    },
+    "n_validation_rows": 499603,
+    "n_total_rows": 2498792
+  },
+  "credibility": {
+    "model": "ModernBERT-large",
+    "dataset": "SNLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "generalization",
+      "mean_cred_hypothesis": 0.6643638408111744,
+      "std_cred_hypothesis": 0.0722029250827349,
+      "mean_cred_paraphrase": 0.5212883807271195,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 206321
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.6643475837123034,
+      "std_cred_hypothesis": 0.07223910924156923,
+      "mean_cred_paraphrase": 0.643414432139324
+    },
+    "n_anomalous_rows": 257595,
+    "n_anomalous_rows_test": 206321,
+    "anomalous_drop_threshold": 0.09146436221724072,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.01702146580164683,
+    "mean_drop_inconsistent_test": 0.0995091103869146,
+    "share_anomalous_given_inconsistent_test": 0.49665778562532514,
+    "share_anomalous_given_consistent_test": 0.07654325339537378,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.29049711571174647,
+    "n_rows": 2498792
+  },
+  "layer_distance": {
+    "model": "ModernBERT-large",
+    "dataset": "SNLI",
+    "n_layers": 28,
+    "crossing_layer": 19,
+    "region": "classifier",
+    "n_consistent": 2340347,
+    "n_inconsistent": 158445
+  },
+  "credibility_verdict": "generalization",
+  "needs_phase_b": true,
+  "phase_b_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

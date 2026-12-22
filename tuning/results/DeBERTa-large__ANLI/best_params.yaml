@@ -1,0 +1,11 @@
+model: DeBERTa-large
+dataset: ANLI
+study: DeBERTa-large__ANLI__121f72d0
+best_validation_accuracy: 0.56125
+best_params:
+  learning_rate: 1.6958369168519958e-05
+  warmup_ratio: 0.1828387398995507
+  epochs: 3
+  weight_decay: 0.1
+  label_smoothing_factor: 0.1
+  gradient_accumulation_steps: 2

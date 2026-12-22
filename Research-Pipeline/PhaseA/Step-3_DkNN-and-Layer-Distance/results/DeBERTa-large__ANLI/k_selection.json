@@ -1,0 +1,10 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "ANLI",
+  "chosen_k": 75,
+  "correlations_on_validation": {
+    "75": 0.1855056752130161
+  },
+  "n_validation_rows": 156512,
+  "n_total_rows": 783619
+}

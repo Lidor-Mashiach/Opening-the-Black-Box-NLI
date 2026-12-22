@@ -1,0 +1,10 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "MNLI",
+  "paraphrase_rows": 1855003,
+  "hypotheses": 374645,
+  "consistent_share": 0.9595871273523547,
+  "strict_flip_share": 0.004968186035278649,
+  "k_max": 75,
+  "knn_backend": "cuda"
+}

@@ -1,0 +1,22 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "ANLI",
+  "credibility_verdict": "generalization",
+  "credibility_scenario": "generalization",
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+  "n_anomalous_rows": 92690,
+  "layer_distance_region": "reasoning",
+  "crossing_layer": 23,
+  "signals_agree": false,
+  "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+  "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+  "credibility_groups": {
+    "low_credibility_threshold": 0.6560090449947764,
+    "share_inconsistent_low_group": 0.12240226750093589,
+    "share_inconsistent_high_group": 0.04999693964421973,
+    "n_rows_low_group": 93495,
+    "n_rows_high_group": 539153,
+    "low_over_high_ratio": 2.4481951969851643,
+    "measured_on": "held-out test portion"
+  }
+}

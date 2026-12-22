@@ -1,0 +1,10 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "ANLI",
+  "validation_accuracy": 0.7196875,
+  "validation_examples": 3200,
+  "validation_split": "dev",
+  "test_accuracy": 0.7115625,
+  "test_examples": 3200,
+  "test_split": "test"
+}

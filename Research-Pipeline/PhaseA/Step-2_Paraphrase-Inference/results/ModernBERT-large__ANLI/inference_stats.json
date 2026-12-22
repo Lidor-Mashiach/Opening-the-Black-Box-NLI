@@ -1,0 +1,10 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "ANLI",
+  "paraphrase_rows": 789019,
+  "hypotheses": 160599,
+  "consistent_share": 0.929328698041492,
+  "strict_flip_share": 0.01882210694546012,
+  "k_max": 75,
+  "knn_backend": "cuda"
+}

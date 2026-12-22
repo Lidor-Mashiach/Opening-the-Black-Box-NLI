@@ -1,0 +1,14 @@
+{
+  "model": "DeBERTa-xlarge",
+  "dataset": "MNLI",
+  "relaxed_fooling_rate": 0.17251694508192347,
+  "strict_fooling_rate": 0.07691732934834819,
+  "paraphrastic_consistency": 0.9377038865465241,
+  "pattern_accuracy": 0.8274830549180765,
+  "pattern_accuracy_50": 0.9753962747504937,
+  "pattern_accuracy_75": 0.9385920905160912,
+  "relaxed_fooling_rate_per_row": 0.05358222645702934,
+  "strict_fooling_rate_per_row": 0.0238380358734631,
+  "paraphrase_rows": 1855522,
+  "hypotheses": 374740
+}

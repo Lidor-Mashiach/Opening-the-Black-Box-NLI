@@ -1,0 +1,6 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "SNLI",
+  "train_examples": 549367,
+  "validation_accuracy": 0.9314163787847999
+}

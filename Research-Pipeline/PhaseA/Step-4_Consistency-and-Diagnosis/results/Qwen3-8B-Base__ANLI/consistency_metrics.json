@@ -1,0 +1,14 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "ANLI",
+  "relaxed_fooling_rate": 0.1914344845588281,
+  "strict_fooling_rate": 0.11528828285716061,
+  "paraphrastic_consistency": 0.9307638962260437,
+  "pattern_accuracy": 0.808565515441172,
+  "pattern_accuracy_50": 0.9702425715191328,
+  "pattern_accuracy_75": 0.9265448940652948,
+  "relaxed_fooling_rate_per_row": 0.060695631048305464,
+  "strict_fooling_rate_per_row": 0.035817862493420255,
+  "paraphrase_rows": 790304,
+  "hypotheses": 160901
+}

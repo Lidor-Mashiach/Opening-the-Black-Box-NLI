@@ -1,0 +1,167 @@
+# =====================================================================
+# Global defaults for every experiment.
+# Merge order (later wins, nested keys merge deep):
+#   configs/base.yaml  ->  configs/models/<MODEL>.yaml  ->  configs/datasets/<DATASET>.yaml
+# =====================================================================
+
+seed: 42
+
+labels:                    # HuggingFace convention for SNLI / MNLI / ANLI
+  0: entailment
+  1: neutral
+  2: contradiction
+
+dknn:
+  k_values: [75]
+                              # candidate K values; the winner is chosen per
+                              # (model, dataset) pair on the validation portion.
+                              #
+                              # EXTENDED FROM [5, 10, 20, 50]. In the published
+                              # study SEVEN of nine combinations chose 5 - the
+                              # FLOOR - and one (RoBERTa-large x SNLI) chose 50,
+                              # the CEILING, in all five runs. Both ends were
+                              # boundary artifacts, and the floor was the more
+                              # common one, so the grid is widened in BOTH
+                              # directions rather than only upward.
+                              #
+                              # 3 is the smallest odd value that still gives a
+                              # per-layer majority. Above 50 the grid is dense
+                              # (100, 125, 150) rather than doubling, because
+                              # the point is to LOCATE an optimum past the old
+                              # ceiling, not merely to clear it - a lone 100
+                              # would leave a selection at 100 just as
+                              # uninterpretable as the old selection at 50.
+                              #
+                              # 200 was considered and rejected: the neighbour
+                              # table is int8 [rows, L, k_max], so it would cost
+                              # 22.8GB for DeBERTa-xlarge x SNLI against 17.1GB
+                              # at 150, and no combination has yet selected a
+                              # value high enough to justify the extra. If 150
+                              # is selected, widen again.
+                              #
+                              # Cost is bounded by k_max ALONE, not by how many
+                              # candidates the grid holds: Step-2 stores k_max
+                              # neighbours once and Step-3 derives EVERY
+                              # candidate K as a CPU slice of that one table.
+                              # So 3, 125 and 150 together cost exactly what a
+                              # bare k_max=150 costs - 17.1GB on the heaviest
+                              # cell, transient, deleted when the seed is
+                              # sealed.
+  val_fraction: 0.2           # share of paraphrased pairs reserved for K selection
+  superbatch_rows: 65536      # query rows buffered in RAM before one engine pass
+                              # (65536 x 24 layers x 1024 dim x fp16 ~= 3.2GB)
+  query_tile: 4096            # query rows per GPU matmul tile - the [tile, n_bank]
+                              # similarity block is the peak VRAM consumer
+                              # (4096 x ~520k fp16 ~= 4.3GB). 8192 asks for 8.6GB,
+                              # which the largest combination cannot always get
+                              # next to a resident fp32 model - the allocator
+                              # recovers, but each retry costs time
+
+
+sampling:
+  # RESEARCH DEFAULT: null = the bank is the FULL correct-only train set.
+  # The bank streams to a layer-major fp16 memmap and the k-NN vote pass runs
+  # on the GPU, so the full set is affordable (SNLI x large ~= 24GB on disk,
+  # ~half an hour of tensor-core matmul). Set an integer only for a quick
+  # smoke test; the cap is seeded and deterministic, and the dataset's
+  # paraphrase-pool hypotheses are ALWAYS kept inside the bank.
+  max_bank_examples: null     # cap on the DkNN representation bank (null = all)
+
+training:
+  epochs: 3
+  batch_size: 32              # PER-DEVICE batch - VRAM-bound at seq 128, so it is
+                              # fixed per model and never searched. The EFFECTIVE
+                              # batch is searched through gradient_accumulation_steps,
+                              # which costs no extra VRAM.
+  gradient_accumulation_steps: 1     # effective batch = batch_size * this
+  learning_rate: 2.0e-5
+  weight_decay: 0.01          # the BERT / BART / DeBERTa published value. RoBERTa's
+                              # recipes use 0.1; the search picks between the two.
+  warmup_ratio: 0.06          # the 6% used by the fairseq BART and RoBERTa GLUE recipes
+  label_smoothing_factor: 0.0 # cheap regulariser; the search may raise it
+  adam_beta2: 0.999           # HF default. BART-large and RoBERTa-large override this
+                              # to 0.98 - the value their own fairseq NLI recipes use,
+                              # and a stabiliser for a large encoder carrying a freshly
+                              # initialised classification head.
+  adam_epsilon: 1.0e-8
+  max_grad_norm: 1.0          # gradient clipping (HF default)
+  max_seq_len: 128
+  fp16: auto                  # auto = use mixed precision only when CUDA is available
+  amp: bf16                   # mixed-precision dtype when on: bf16 (default) / fp16 / fp32.
+                              # DeBERTa-large overrides this to fp32 - its attention
+                              # masking overflows under autocast in BOTH bf16 and fp16.
+
+encoding:
+  batch_size: 256             # inference-only (no_grad) forward passes for
+                              # filtering, evaluation, and layer encoding. Short
+                              # seq (128) + no gradients means even 256 peaks at
+                              # only ~2GB on the largest model on a 24GB card, so
+                              # this is a free ~2-4x throughput gain over 64 with
+                              # huge headroom. Lower only on an unexpected OOM.
+  dtype: float16              # layer representations are stored as float16
+
+tuning:                       # Optuna hyper-parameter search (tuning/ directory)
+  n_trials: 100               # an upper BOUND on trials, not a fixed cost: the median
+                              # pruner ends weak trials after an epoch and `patience`
+                              # ends a study that has stopped improving, so a study
+                              # spends only what it needs. The overlay holds the
+                              # best-so-far at every moment, so a study can be read
+                              # (or cancelled) at any point and still be useful.
+  attempt_cap_multiplier: 5   # safety backstop. n_trials counts COMPLETED trials,
+                              # so a space where nearly everything prunes could run
+                              # forever - attempts are capped at this multiple of the
+                              # remaining budget and the study stops with a message.
+  patience: 40                # stop the study after this many finished trials with no
+                              # new best. TPE draws its first 10 trials at random, so
+                              # this allows 10 random + 20 model-guided trials before a
+                              # study gives up. null = always run the full n_trials.
+  warm_start_trials: 5        # how many proven configurations from earlier studies of
+                              # this combination are re-enqueued as the first trials of
+                              # a new study, so TPE starts on known-good ground.
+  train_subsample: 50000      # seeded train rows per trial. Only affects hyper-parameter
+                              # RANKING (final training uses the FULL train set), and the
+                              # ranking is stable well below the full data - 50k keeps the
+                              # signal while roughly halving trial time vs 80k. null = full.
+  val_subsample: 5000         # seeded validation rows for the objective; null = all
+  pruner:
+    n_startup_trials: 8       # no pruning until this many trials have finished
+    n_warmup_steps: 1         # never prune on the FIRST reported epoch. Low-LR large
+                              # models start slow and finish strong, and a decision taken
+                              # after one epoch out of four cannot tell them apart.
+  # Objective (maximize): validation accuracy of the fine-tuned NLI classifier.
+  # Search space - one entry per tuned feature:
+  search_space:
+    learning_rate:                     # log-uniform, per model class. Log scale because
+                                       # the useful values are multiplicative: 1e-5 vs
+                                       # 2e-5 matters, 3.1e-5 vs 3.2e-5 does not.
+      base_models:    {low: 1.0e-5, high: 6.0e-5, log: true}
+      large_models:   {low: 3.0e-6, high: 2.0e-5, log: true}
+      decoder_models: {low: 1.0e-6, high: 1.2e-5, log: true}
+                                       # The 8B decoders are ~20x the size of
+                                       # the large encoders, and full fine-tuning
+                                       # at that scale is done an order of
+                                       # magnitude lower. Sharing large_models'
+                                       # range would spend half the trials above
+                                       # the useful region - expensive when a
+                                       # study only reaches ~30 trials. The
+                                       # range still OVERLAPS large_models, so
+                                       # if the optimum really is higher the
+                                       # search can still find it.
+    warmup_ratio:  {low: 0.02, high: 0.20}   # uniform. The published NLI recipes sit at
+                                             # 0.06 (RoBERTa, BART) and 0.1 (BERT).
+    epochs:        {low: 2, high: 4}         # integer
+    weight_decay:  [0.01, 0.1]         # categorical - the two published conventions.
+                                       # One bit of choice instead of a continuous range
+                                       # whose extra resolution carries no signal.
+    label_smoothing_factor: [0.0, 0.05, 0.1]     # categorical
+    gradient_accumulation_steps:       # categorical, by the model's default batch
+      base_models:    [1, 2]           # effective batch 32 / 64        (per-device 32)
+      large_models:   [1, 2, 4]        # effective batch 16 / 32 / 64   (per-device 16)
+      decoder_models: [4, 8, 16]       # effective batch 16 / 32 / 64   (per-device 4)
+                                       # The SAME three effective batches the
+                                       # large encoders search, reached with a
+                                       # per-device 4 rather than 2 - fewer,
+                                       # larger forward passes for identical
+                                       # arithmetic. The accumulation counts
+                                       # differ from large_models only because
+                                       # the per-device batch differs.

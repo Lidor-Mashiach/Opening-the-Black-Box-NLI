@@ -1,0 +1,9 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "SNLI",
+  "n_layers": 32,
+  "crossing_layer": 15,
+  "region": "reasoning",
+  "n_consistent": 2430539,
+  "n_inconsistent": 77308
+}

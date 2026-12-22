@@ -1,0 +1,14 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "MNLI",
+  "relaxed_fooling_rate": 0.1958388582048257,
+  "strict_fooling_rate": 0.0828939537894528,
+  "paraphrastic_consistency": 0.9291995838800201,
+  "pattern_accuracy": 0.8041611417951743,
+  "pattern_accuracy_50": 0.9717866129318535,
+  "pattern_accuracy_75": 0.9290241075809937,
+  "relaxed_fooling_rate_per_row": 0.06117896984130085,
+  "strict_fooling_rate_per_row": 0.025503995590780974,
+  "paraphrase_rows": 1894213,
+  "hypotheses": 383116
+}

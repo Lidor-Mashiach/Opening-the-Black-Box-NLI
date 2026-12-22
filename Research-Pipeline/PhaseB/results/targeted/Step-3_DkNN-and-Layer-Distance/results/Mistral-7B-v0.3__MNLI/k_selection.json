@@ -1,0 +1,10 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "MNLI",
+  "chosen_k": 75,
+  "correlations_on_validation": {
+    "75": 0.22196399593091842
+  },
+  "n_validation_rows": 379938,
+  "n_total_rows": 1904143
+}

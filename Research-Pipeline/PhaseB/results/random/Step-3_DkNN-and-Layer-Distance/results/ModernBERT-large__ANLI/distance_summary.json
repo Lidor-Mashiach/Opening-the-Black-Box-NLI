@@ -1,0 +1,9 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "ANLI",
+  "n_layers": 28,
+  "crossing_layer": 22,
+  "region": "classifier",
+  "n_consistent": 752394,
+  "n_inconsistent": 36625
+}

@@ -1,0 +1,29 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "ANLI",
+  "k": 75,
+  "scenario": {
+    "scenario": "generalization",
+    "mean_cred_hypothesis": 0.5586959120660325,
+    "std_cred_hypothesis": 0.10602171741564459,
+    "mean_cred_paraphrase": 0.37393247860307166,
+    "measured_on": "anomalous_drop rows, held-out test portion",
+    "n_rows_measured": 45673
+  },
+  "scenario_all_rows": {
+    "scenario": "within_normal_range",
+    "mean_cred_hypothesis": 0.5588235590626639,
+    "std_cred_hypothesis": 0.10591850380498721,
+    "mean_cred_paraphrase": 0.5517197914058319
+  },
+  "n_anomalous_rows": 56997,
+  "n_anomalous_rows_test": 45673,
+  "anomalous_drop_threshold": 0.07314902253142141,
+  "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+  "mean_drop_consistent_test": 0.0027404272389377673,
+  "mean_drop_inconsistent_test": 0.07142755862027791,
+  "share_anomalous_given_inconsistent_test": 0.48204450812698696,
+  "share_anomalous_given_consistent_test": 0.04111929227535721,
+  "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.2689561580421292,
+  "n_rows": 789019
+}

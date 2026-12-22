@@ -1,0 +1,10 @@
+{
+  "model": "BERT-base",
+  "dataset": "SNLI",
+  "chosen_k": 75,
+  "correlations_on_validation": {
+    "75": 0.2632706004331364
+  },
+  "n_validation_rows": 492640,
+  "n_total_rows": 2463241
+}

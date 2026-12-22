@@ -1,0 +1,35 @@
+{
+  "dataset": "MNLI",
+  "combo": "Qwen3-8B-Base__MNLI",
+  "phase_a_run": "Qwen3-8B-Base__MNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "pool_rows": 1915955,
+  "pool_hypotheses": 388600,
+  "budgets": {
+    "Qwen3-8B-Base__MNLI": {
+      "rows_per_arm": {
+        "targeted": 634025,
+        "random": 634025,
+        "oracle": 360824
+      },
+      "primary_budget": 634025,
+      "available_rows": {
+        "targeted": 634025,
+        "random": 634912,
+        "oracle": 360824
+      },
+      "hypotheses_per_arm": {
+        "targeted": 128741,
+        "random": 128741,
+        "oracle": 73884
+      },
+      "hypotheses_targeted": 128741,
+      "hypotheses_without_augmentation": {
+        "targeted": 286,
+        "random": 311,
+        "oracle": 266
+      },
+      "oracle_over_primary": 0.5691005875162651
+    }
+  }
+}

@@ -1,0 +1,11 @@
+model: BERT-base
+dataset: MNLI
+study: BERT-base__MNLI__8035f949
+best_validation_accuracy: 0.805
+best_params:
+  learning_rate: 5.496794235413491e-05
+  warmup_ratio: 0.0353148135505427
+  epochs: 2
+  weight_decay: 0.1
+  label_smoothing_factor: 0.1
+  gradient_accumulation_steps: 1

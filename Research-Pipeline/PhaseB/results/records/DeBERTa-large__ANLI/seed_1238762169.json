@@ -1,0 +1,367 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "ANLI",
+  "seed": 1238762169,
+  "phase": "B",
+  "needs_phase_b": true,
+  "credibility_verdict": "generalization",
+  "phase_a_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem",
+  "arms": {
+    "targeted": {
+      "combo": "DeBERTa-large__ANLI",
+      "arm": "targeted",
+      "phase_a_run": "DeBERTa-large__ANLI_seed_1238762169",
+      "run_seed": 1238762169,
+      "arm_seed": 1244332180,
+      "chosen_k": 75,
+      "arm_would_choose_k": 75,
+      "epochs": 1.0,
+      "lr_scale": 0.2,
+      "hypotheses_selected": 36112,
+      "augmentation_rows": 175149,
+      "augmentation_budget": 175149,
+      "budget_is_matched": true,
+      "checkpoint_is_published": false,
+      "hypotheses_still_correct": 0.9981429664855641,
+      "consistent_share": 0.9675491643558898,
+      "tested_rows": 783647,
+      "train_rows_original": 162865,
+      "train_rows_total": 338014,
+      "validation_accuracy": 0.628125,
+      "test_accuracy": 0.6284375,
+      "relaxed_fooling_rate": 0.11317239042874888,
+      "strict_fooling_rate": 0.060297125362309745,
+      "paraphrastic_consistency": 0.960047025330662,
+      "pattern_accuracy": 0.886953084808713,
+      "pattern_accuracy_50": 0.9878916395849279,
+      "pattern_accuracy_75": 0.9660965908377982,
+      "relaxed_fooling_rate_per_row": 0.032450835644110165,
+      "strict_fooling_rate_per_row": 0.016466597843161526,
+      "paraphrase_rows": 783647,
+      "hypotheses": 159394,
+      "credibility": {
+        "model": "DeBERTa-large",
+        "dataset": "ANLI",
+        "k": 75,
+        "scenario": {
+          "scenario": "generalization",
+          "mean_cred_hypothesis": 0.6028615938866722,
+          "std_cred_hypothesis": 0.07948084138594812,
+          "mean_cred_paraphrase": 0.428335882559775,
+          "measured_on": "anomalous_drop rows, held-out test portion",
+          "n_rows_measured": 37920
+        },
+        "scenario_all_rows": {
+          "scenario": "within_normal_range",
+          "mean_cred_hypothesis": 0.6029253715112656,
+          "std_cred_hypothesis": 0.0794169775100682,
+          "mean_cred_paraphrase": 0.5952649648233055
+        },
+        "n_anomalous_rows": 47164,
+        "n_anomalous_rows_test": 37920,
+        "anomalous_drop_threshold": 0.05591869983566946,
+        "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+        "mean_drop_consistent_test": 0.006359072973103609,
+        "mean_drop_inconsistent_test": 0.06137251367105342,
+        "share_anomalous_given_inconsistent_test": 0.48227543143714047,
+        "share_anomalous_given_consistent_test": 0.046321135264108415,
+        "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.2032101576461279,
+        "n_rows": 783647
+      },
+      "layer_distance": {
+        "model": "DeBERTa-large",
+        "dataset": "ANLI",
+        "n_layers": 24,
+        "crossing_layer": 17,
+        "region": "classifier",
+        "n_consistent": 758217,
+        "n_inconsistent": 25430
+      },
+      "k_selection": {
+        "model": "DeBERTa-large",
+        "dataset": "ANLI",
+        "chosen_k": 75,
+        "correlations_on_validation": {
+          "75": 0.19700165561992963
+        },
+        "n_validation_rows": 156436,
+        "n_total_rows": 783647
+      }
+    },
+    "random": {
+      "combo": "DeBERTa-large__ANLI",
+      "arm": "random",
+      "phase_a_run": "DeBERTa-large__ANLI_seed_1238762169",
+      "run_seed": 1238762169,
+      "arm_seed": 1611783566,
+      "chosen_k": 75,
+      "arm_would_choose_k": 75,
+      "epochs": 1.0,
+      "lr_scale": 0.2,
+      "hypotheses_selected": 36112,
+      "augmentation_rows": 175149,
+      "augmentation_budget": 175149,
+      "budget_is_matched": true,
+      "checkpoint_is_published": false,
+      "hypotheses_still_correct": 0.998469202102965,
+      "consistent_share": 0.9602295421280245,
+      "tested_rows": 783647,
+      "train_rows_original": 162865,
+      "train_rows_total": 338014,
+      "validation_accuracy": 0.6090625,
+      "test_accuracy": 0.6159375,
+      "relaxed_fooling_rate": 0.130268391532931,
+      "strict_fooling_rate": 0.07939445650400893,
+      "paraphrastic_consistency": 0.9534740816955329,
+      "pattern_accuracy": 0.8697629772764345,
+      "pattern_accuracy_50": 0.9821260524235542,
+      "pattern_accuracy_75": 0.955117507559883,
+      "relaxed_fooling_rate_per_row": 0.03977045787197552,
+      "strict_fooling_rate_per_row": 0.02383471129220172,
+      "paraphrase_rows": 783647,
+      "hypotheses": 159394,
+      "credibility": {
+        "model": "DeBERTa-large",
+        "dataset": "ANLI",
+        "k": 75,
+        "scenario": {
+          "scenario": "generalization",
+          "mean_cred_hypothesis": 0.6036555147036408,
+          "std_cred_hypothesis": 0.07722586504412525,
+          "mean_cred_paraphrase": 0.43768313531905406,
+          "measured_on": "anomalous_drop rows, held-out test portion",
+          "n_rows_measured": 39840
+        },
+        "scenario_all_rows": {
+          "scenario": "within_normal_range",
+          "mean_cred_hypothesis": 0.6037233103713648,
+          "std_cred_hypothesis": 0.07720857078474497,
+          "mean_cred_paraphrase": 0.5953859234805694
+        },
+        "n_anomalous_rows": 49879,
+        "n_anomalous_rows_test": 39840,
+        "anomalous_drop_threshold": 0.05754911228482476,
+        "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+        "mean_drop_consistent_test": 0.006266453021610806,
+        "mean_drop_inconsistent_test": 0.06820286701024506,
+        "share_anomalous_given_inconsistent_test": 0.5161820075302411,
+        "share_anomalous_given_consistent_test": 0.04475421132595538,
+        "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.24785384456454357,
+        "n_rows": 783647
+      },
+      "layer_distance": {
+        "model": "DeBERTa-large",
+        "dataset": "ANLI",
+        "n_layers": 24,
+        "crossing_layer": 17,
+        "region": "classifier",
+        "n_consistent": 752481,
+        "n_inconsistent": 31166
+      },
+      "k_selection": {
+        "model": "DeBERTa-large",
+        "dataset": "ANLI",
+        "chosen_k": 75,
+        "correlations_on_validation": {
+          "75": 0.25020718638504263
+        },
+        "n_validation_rows": 156436,
+        "n_total_rows": 783647
+      }
+    },
+    "oracle": {
+      "combo": "DeBERTa-large__ANLI",
+      "arm": "oracle",
+      "phase_a_run": "DeBERTa-large__ANLI_seed_1238762169",
+      "run_seed": 1238762169,
+      "arm_seed": 1086324379,
+      "chosen_k": 75,
+      "arm_would_choose_k": 75,
+      "epochs": 1.0,
+      "lr_scale": 0.2,
+      "hypotheses_selected": 30456,
+      "augmentation_rows": 147004,
+      "augmentation_budget": 147004,
+      "budget_is_matched": false,
+      "checkpoint_is_published": false,
+      "hypotheses_still_correct": 0.9983750956748686,
+      "consistent_share": 0.9699099211762439,
+      "tested_rows": 783647,
+      "train_rows_original": 162865,
+      "train_rows_total": 309869,
+      "validation_accuracy": 0.624375,
+      "test_accuracy": 0.6284375,
+      "relaxed_fooling_rate": 0.11030528125274477,
+      "strict_fooling_rate": 0.06692221790029737,
+      "paraphrastic_consistency": 0.9611787039244473,
+      "pattern_accuracy": 0.8899707642696714,
+      "pattern_accuracy_50": 0.9908842239983939,
+      "pattern_accuracy_75": 0.970745448385761,
+      "relaxed_fooling_rate_per_row": 0.030090078823756104,
+      "strict_fooling_rate_per_row": 0.01799917564924003,
+      "paraphrase_rows": 783647,
+      "hypotheses": 159394,
+      "credibility": {
+        "model": "DeBERTa-large",
+        "dataset": "ANLI",
+        "k": 75,
+        "scenario": {
+          "scenario": "generalization",
+          "mean_cred_hypothesis": 0.6020503785117187,
+          "std_cred_hypothesis": 0.07439739963346811,
+          "mean_cred_paraphrase": 0.42930611203266555,
+          "measured_on": "anomalous_drop rows, held-out test portion",
+          "n_rows_measured": 39185
+        },
+        "scenario_all_rows": {
+          "scenario": "within_normal_range",
+          "mean_cred_hypothesis": 0.6021179732124311,
+          "std_cred_hypothesis": 0.07435330665889736,
+          "mean_cred_paraphrase": 0.5930599144484413
+        },
+        "n_anomalous_rows": 48853,
+        "n_anomalous_rows_test": 39185,
+        "anomalous_drop_threshold": 0.05766039292701151,
+        "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+        "mean_drop_consistent_test": 0.006685140866343261,
+        "mean_drop_inconsistent_test": 0.1005552309281393,
+        "share_anomalous_given_inconsistent_test": 0.5815139442231075,
+        "share_anomalous_given_consistent_test": 0.04641461177607637,
+        "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.3318526264065093,
+        "n_rows": 783647
+      },
+      "layer_distance": {
+        "model": "DeBERTa-large",
+        "dataset": "ANLI",
+        "n_layers": 24,
+        "crossing_layer": 17,
+        "region": "classifier",
+        "n_consistent": 760067,
+        "n_inconsistent": 23580
+      },
+      "k_selection": {
+        "model": "DeBERTa-large",
+        "dataset": "ANLI",
+        "chosen_k": 75,
+        "correlations_on_validation": {
+          "75": 0.33390791405503356
+        },
+        "n_validation_rows": 156436,
+        "n_total_rows": 783647
+      }
+    },
+    "baseline": {
+      "relaxed_fooling_rate": 0.19107369160696136,
+      "strict_fooling_rate": 0.11496041256258077,
+      "paraphrastic_consistency": 0.9308689717861958,
+      "pattern_accuracy": 0.8089263083930386,
+      "pattern_accuracy_50": 0.9715547636673902,
+      "pattern_accuracy_75": 0.9292068710240035,
+      "relaxed_fooling_rate_per_row": 0.060256722733577746,
+      "strict_fooling_rate_per_row": 0.03579672990517414,
+      "paraphrase_rows": 783647,
+      "hypotheses": 159394,
+      "credibility": {
+        "model": "DeBERTa-large",
+        "dataset": "ANLI",
+        "k": 75,
+        "scenario": {
+          "scenario": "generalization",
+          "mean_cred_hypothesis": 0.6035808706771227,
+          "std_cred_hypothesis": 0.07836204063431514,
+          "mean_cred_paraphrase": 0.4294193746959362,
+          "measured_on": "anomalous_drop rows, held-out test portion",
+          "n_rows_measured": 44764
+        },
+        "scenario_all_rows": {
+          "scenario": "within_normal_range",
+          "mean_cred_hypothesis": 0.6036216754290208,
+          "std_cred_hypothesis": 0.07836592535673441,
+          "mean_cred_paraphrase": 0.5932010579309873
+        },
+        "n_anomalous_rows": 55892,
+        "n_anomalous_rows_test": 44764,
+        "anomalous_drop_threshold": 0.06623505389997432,
+        "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+        "mean_drop_consistent_test": 0.0075529795600107605,
+        "mean_drop_inconsistent_test": 0.062396811553347316,
+        "share_anomalous_given_inconsistent_test": 0.4840636397272583,
+        "share_anomalous_given_consistent_test": 0.04487480763455401,
+        "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.23526950021731521,
+        "n_rows": 783647
+      },
+      "layer_distance": {
+        "model": "DeBERTa-large",
+        "dataset": "ANLI",
+        "n_layers": 24,
+        "crossing_layer": 17,
+        "region": "classifier",
+        "n_consistent": 736427,
+        "n_inconsistent": 47220
+      },
+      "k_selection": {
+        "model": "DeBERTa-large",
+        "dataset": "ANLI",
+        "chosen_k": 75,
+        "correlations_on_validation": {
+          "75": 0.22106649513499313
+        },
+        "n_validation_rows": 156436,
+        "n_total_rows": 783647
+      },
+      "validation_accuracy": 0.5984375,
+      "test_accuracy": 0.6078125
+    }
+  },
+  "arm_seeds": {
+    "targeted": 1244332180,
+    "random": 1611783566,
+    "oracle": 1086324379
+  },
+  "continued_from_run_seed": {
+    "targeted": 1238762169,
+    "random": 1238762169,
+    "oracle": 1238762169
+  },
+  "significance": {
+    "targeted_vs_random": {
+      "hypotheses": 159394,
+      "rfr_targeted": 0.11317239042874888,
+      "rfr_random": 0.130268391532931,
+      "rfr_difference": -0.017096001104182107,
+      "discordant_favoring_targeted": 7050,
+      "discordant_favoring_other": 4325,
+      "mcnemar_exact_p": 2.870537109962622e-145,
+      "bootstrap_ci_low": -0.018438586145024263,
+      "bootstrap_ci_high": -0.015797332396451563,
+      "bootstrap_mean_difference": -0.01710454910473418,
+      "bootstrap_iterations": 10000
+    },
+    "targeted_vs_baseline": {
+      "hypotheses": 159394,
+      "rfr_targeted": 0.11317239042874888,
+      "rfr_baseline": 0.19107369160696136,
+      "rfr_difference": -0.07790130117821248,
+      "discordant_favoring_targeted": 16299,
+      "discordant_favoring_other": 3882,
+      "mcnemar_exact_p": 0.0,
+      "bootstrap_ci_low": -0.07962658569331343,
+      "bootstrap_ci_high": -0.07620722862843018,
+      "bootstrap_mean_difference": -0.07791887649472377,
+      "bootstrap_iterations": 10000
+    },
+    "targeted_vs_oracle": {
+      "hypotheses": 159394,
+      "rfr_targeted": 0.11317239042874888,
+      "rfr_oracle": 0.11030528125274477,
+      "rfr_difference": 0.0028671091760041068,
+      "discordant_favoring_targeted": 4586,
+      "discordant_favoring_other": 5043,
+      "mcnemar_exact_p": 3.3541948444582808e-06,
+      "bootstrap_ci_low": 0.0016876419438623808,
+      "bootstrap_ci_high": 0.004084375823431246,
+      "bootstrap_mean_difference": 0.0028752606748058272,
+      "bootstrap_iterations": 10000
+    }
+  }
+}

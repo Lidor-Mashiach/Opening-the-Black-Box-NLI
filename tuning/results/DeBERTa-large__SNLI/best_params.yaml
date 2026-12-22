@@ -1,0 +1,11 @@
+model: DeBERTa-large
+dataset: SNLI
+study: DeBERTa-large__SNLI__121f72d0
+best_validation_accuracy: 0.9272
+best_params:
+  learning_rate: 9.788877958737822e-06
+  warmup_ratio: 0.15333747665030725
+  epochs: 2
+  weight_decay: 0.1
+  label_smoothing_factor: 0.0
+  gradient_accumulation_steps: 4

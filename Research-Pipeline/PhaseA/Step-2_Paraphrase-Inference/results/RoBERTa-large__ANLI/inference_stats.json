@@ -1,0 +1,10 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "ANLI",
+  "paraphrase_rows": 780845,
+  "hypotheses": 158784,
+  "consistent_share": 0.9303280420570024,
+  "strict_flip_share": 0.017568147327574616,
+  "k_max": 75,
+  "knn_backend": "cuda"
+}

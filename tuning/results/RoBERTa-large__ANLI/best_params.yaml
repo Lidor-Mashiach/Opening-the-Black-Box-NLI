@@ -1,0 +1,11 @@
+model: RoBERTa-large
+dataset: ANLI
+study: RoBERTa-large__ANLI__121f72d0
+best_validation_accuracy: 0.5178125
+best_params:
+  learning_rate: 1.3292169716240342e-05
+  warmup_ratio: 0.04449597219660904
+  epochs: 4
+  weight_decay: 0.01
+  label_smoothing_factor: 0.0
+  gradient_accumulation_steps: 2

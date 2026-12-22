@@ -1,0 +1,29 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "ANLI",
+  "k": 75,
+  "scenario": {
+    "scenario": "generalization",
+    "mean_cred_hypothesis": 0.5265712964492733,
+    "std_cred_hypothesis": 0.08448280017716522,
+    "mean_cred_paraphrase": 0.44101086074101364,
+    "measured_on": "anomalous_drop rows, held-out test portion",
+    "n_rows_measured": 48861
+  },
+  "scenario_all_rows": {
+    "scenario": "within_normal_range",
+    "mean_cred_hypothesis": 0.5266545152884142,
+    "std_cred_hypothesis": 0.08444457796361843,
+    "mean_cred_paraphrase": 0.522854157284025
+  },
+  "n_anomalous_rows": 60852,
+  "n_anomalous_rows_test": 48861,
+  "anomalous_drop_threshold": 0.04957212861798004,
+  "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+  "mean_drop_consistent_test": 0.0019341849746145388,
+  "mean_drop_inconsistent_test": 0.04866475047110885,
+  "share_anomalous_given_inconsistent_test": 0.4929492472845074,
+  "share_anomalous_given_consistent_test": 0.05616340282164666,
+  "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.22587467433221647,
+  "n_rows": 780845
+}

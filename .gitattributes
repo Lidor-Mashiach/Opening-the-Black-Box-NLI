@@ -1,0 +1,19 @@
+# Normalize line endings
+* text=auto eol=lf
+
+# Binary formats
+*.db      binary
+*.pdf     binary
+*.xlsx    binary
+*.npz     binary
+*.npy     binary
+*.png     binary
+*.parquet binary
+*.pt      binary
+*.safetensors binary
+
+# Keep documentation out of language statistics
+Documents/** linguist-documentation
+*.sbatch  text eol=lf
+*.sh      text eol=lf
+*.db      binary

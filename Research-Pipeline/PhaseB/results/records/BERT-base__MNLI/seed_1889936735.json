@@ -1,0 +1,367 @@
+{
+  "model": "BERT-base",
+  "dataset": "MNLI",
+  "seed": 1889936735,
+  "phase": "B",
+  "needs_phase_b": true,
+  "credibility_verdict": "generalization",
+  "phase_a_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem",
+  "arms": {
+    "targeted": {
+      "combo": "BERT-base__MNLI",
+      "arm": "targeted",
+      "phase_a_run": "BERT-base__MNLI_seed_1889936735",
+      "run_seed": 1889936735,
+      "arm_seed": 1895506746,
+      "chosen_k": 75,
+      "arm_would_choose_k": 75,
+      "epochs": 1.0,
+      "lr_scale": 0.2,
+      "hypotheses_selected": 143249,
+      "augmentation_rows": 706205,
+      "augmentation_budget": 706205,
+      "budget_is_matched": true,
+      "checkpoint_is_published": false,
+      "hypotheses_still_correct": 0.9897512682535263,
+      "consistent_share": 0.9275700411224063,
+      "tested_rows": 1830389,
+      "train_rows_original": 392702,
+      "train_rows_total": 1098907,
+      "validation_accuracy": 0.8497198166072338,
+      "test_accuracy": 0.8554719283970708,
+      "relaxed_fooling_rate": 0.20575842506831135,
+      "strict_fooling_rate": 0.1212442263045376,
+      "paraphrastic_consistency": 0.9263211893910251,
+      "pattern_accuracy": 0.7927929145371448,
+      "pattern_accuracy_50": 0.954118546907137,
+      "pattern_accuracy_75": 0.9092560209947648,
+      "relaxed_fooling_rate_per_row": 0.07242995887759378,
+      "strict_fooling_rate_per_row": 0.04303456806176174,
+      "paraphrase_rows": 1830389,
+      "hypotheses": 369997,
+      "credibility": {
+        "model": "BERT-base",
+        "dataset": "MNLI",
+        "k": 75,
+        "scenario": {
+          "scenario": "generalization",
+          "mean_cred_hypothesis": 0.6548676357084351,
+          "std_cred_hypothesis": 0.1224430875081279,
+          "mean_cred_paraphrase": 0.43189001931268994,
+          "measured_on": "anomalous_drop rows, held-out test portion",
+          "n_rows_measured": 180365
+        },
+        "scenario_all_rows": {
+          "scenario": "within_normal_range",
+          "mean_cred_hypothesis": 0.6549754907922677,
+          "std_cred_hypothesis": 0.12240672553466736,
+          "mean_cred_paraphrase": 0.6241367642494452
+        },
+        "n_anomalous_rows": 225293,
+        "n_anomalous_rows_test": 180365,
+        "anomalous_drop_threshold": 0.1453531259416851,
+        "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+        "mean_drop_consistent_test": 0.03172977041074774,
+        "mean_drop_inconsistent_test": 0.0279095624760577,
+        "share_anomalous_given_inconsistent_test": 0.31731946720925414,
+        "share_anomalous_given_consistent_test": 0.1079437199331492,
+        "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": -0.008691127555549528,
+        "n_rows": 1830389
+      },
+      "layer_distance": {
+        "model": "BERT-base",
+        "dataset": "MNLI",
+        "n_layers": 12,
+        "crossing_layer": 10,
+        "region": "classifier",
+        "n_consistent": 1697814,
+        "n_inconsistent": 132575
+      },
+      "k_selection": {
+        "model": "BERT-base",
+        "dataset": "MNLI",
+        "chosen_k": 75,
+        "correlations_on_validation": {
+          "75": -0.013774966574759188
+        },
+        "n_validation_rows": 365384,
+        "n_total_rows": 1830389
+      }
+    },
+    "random": {
+      "combo": "BERT-base__MNLI",
+      "arm": "random",
+      "phase_a_run": "BERT-base__MNLI_seed_1889936735",
+      "run_seed": 1889936735,
+      "arm_seed": 115474485,
+      "chosen_k": 75,
+      "arm_would_choose_k": 75,
+      "epochs": 1.0,
+      "lr_scale": 0.2,
+      "hypotheses_selected": 143249,
+      "augmentation_rows": 706205,
+      "augmentation_budget": 706205,
+      "budget_is_matched": true,
+      "checkpoint_is_published": false,
+      "hypotheses_still_correct": 0.9933729192398857,
+      "consistent_share": 0.9214817178206381,
+      "tested_rows": 1830389,
+      "train_rows_original": 392702,
+      "train_rows_total": 1098907,
+      "validation_accuracy": 0.8453387671930719,
+      "test_accuracy": 0.8536411716842962,
+      "relaxed_fooling_rate": 0.22710724681551472,
+      "strict_fooling_rate": 0.11736851920420976,
+      "paraphrastic_consistency": 0.9178769467500187,
+      "pattern_accuracy": 0.7722981537688144,
+      "pattern_accuracy_50": 0.9538969234885688,
+      "pattern_accuracy_75": 0.902839752754752,
+      "relaxed_fooling_rate_per_row": 0.07851828217936187,
+      "strict_fooling_rate_per_row": 0.03980465354632267,
+      "paraphrase_rows": 1830389,
+      "hypotheses": 369997,
+      "credibility": {
+        "model": "BERT-base",
+        "dataset": "MNLI",
+        "k": 75,
+        "scenario": {
+          "scenario": "generalization",
+          "mean_cred_hypothesis": 0.6567113778171008,
+          "std_cred_hypothesis": 0.11954229506706751,
+          "mean_cred_paraphrase": 0.4181983167025881,
+          "measured_on": "anomalous_drop rows, held-out test portion",
+          "n_rows_measured": 182961
+        },
+        "scenario_all_rows": {
+          "scenario": "within_normal_range",
+          "mean_cred_hypothesis": 0.6568078660097244,
+          "std_cred_hypothesis": 0.11948474174628411,
+          "mean_cred_paraphrase": 0.620711709065365
+        },
+        "n_anomalous_rows": 228300,
+        "n_anomalous_rows_test": 182961,
+        "anomalous_drop_threshold": 0.15239472190838513,
+        "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+        "mean_drop_consistent_test": 0.03265244904728863,
+        "mean_drop_inconsistent_test": 0.08398400633183241,
+        "share_anomalous_given_inconsistent_test": 0.4020761846848803,
+        "share_anomalous_given_consistent_test": 0.10124973145960041,
+        "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.11933734097819108,
+        "n_rows": 1830389
+      },
+      "layer_distance": {
+        "model": "BERT-base",
+        "dataset": "MNLI",
+        "n_layers": 12,
+        "crossing_layer": 10,
+        "region": "classifier",
+        "n_consistent": 1686670,
+        "n_inconsistent": 143719
+      },
+      "k_selection": {
+        "model": "BERT-base",
+        "dataset": "MNLI",
+        "chosen_k": 75,
+        "correlations_on_validation": {
+          "75": 0.11528056354591625
+        },
+        "n_validation_rows": 365384,
+        "n_total_rows": 1830389
+      }
+    },
+    "oracle": {
+      "combo": "BERT-base__MNLI",
+      "arm": "oracle",
+      "phase_a_run": "BERT-base__MNLI_seed_1889936735",
+      "run_seed": 1889936735,
+      "arm_seed": 1737498945,
+      "chosen_k": 75,
+      "arm_would_choose_k": 75,
+      "epochs": 1.0,
+      "lr_scale": 0.2,
+      "hypotheses_selected": 126049,
+      "augmentation_rows": 619694,
+      "augmentation_budget": 619694,
+      "budget_is_matched": false,
+      "checkpoint_is_published": false,
+      "hypotheses_still_correct": 0.9933026483998519,
+      "consistent_share": 0.9335725903073062,
+      "tested_rows": 1830389,
+      "train_rows_original": 392702,
+      "train_rows_total": 1012396,
+      "validation_accuracy": 0.8464595007641366,
+      "test_accuracy": 0.8510984540276648,
+      "relaxed_fooling_rate": 0.2116557701819204,
+      "strict_fooling_rate": 0.11892528858342094,
+      "paraphrastic_consistency": 0.9235476308666766,
+      "pattern_accuracy": 0.7886496376997651,
+      "pattern_accuracy_50": 0.9703997599980541,
+      "pattern_accuracy_75": 0.924080465517288,
+      "relaxed_fooling_rate_per_row": 0.06642740969269374,
+      "strict_fooling_rate_per_row": 0.037831302526402856,
+      "paraphrase_rows": 1830389,
+      "hypotheses": 369997,
+      "credibility": {
+        "model": "BERT-base",
+        "dataset": "MNLI",
+        "k": 75,
+        "scenario": {
+          "scenario": "generalization",
+          "mean_cred_hypothesis": 0.6556921579508815,
+          "std_cred_hypothesis": 0.11769932760122119,
+          "mean_cred_paraphrase": 0.4161429593424053,
+          "measured_on": "anomalous_drop rows, held-out test portion",
+          "n_rows_measured": 186998
+        },
+        "scenario_all_rows": {
+          "scenario": "within_normal_range",
+          "mean_cred_hypothesis": 0.6558016926863972,
+          "std_cred_hypothesis": 0.1176665224518769,
+          "mean_cred_paraphrase": 0.6157779472620908
+        },
+        "n_anomalous_rows": 233256,
+        "n_anomalous_rows_test": 186998,
+        "anomalous_drop_threshold": 0.1540540582746674,
+        "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+        "mean_drop_consistent_test": 0.03522180434969308,
+        "mean_drop_inconsistent_test": 0.11631644147224274,
+        "share_anomalous_given_inconsistent_test": 0.45474686140969883,
+        "share_anomalous_given_consistent_test": 0.10432253096688943,
+        "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.17813226127148812,
+        "n_rows": 1830389
+      },
+      "layer_distance": {
+        "model": "BERT-base",
+        "dataset": "MNLI",
+        "n_layers": 12,
+        "crossing_layer": 10,
+        "region": "classifier",
+        "n_consistent": 1708801,
+        "n_inconsistent": 121588
+      },
+      "k_selection": {
+        "model": "BERT-base",
+        "dataset": "MNLI",
+        "chosen_k": 75,
+        "correlations_on_validation": {
+          "75": 0.17421209683442357
+        },
+        "n_validation_rows": 365384,
+        "n_total_rows": 1830389
+      }
+    },
+    "baseline": {
+      "relaxed_fooling_rate": 0.34067573520866384,
+      "strict_fooling_rate": 0.1485444476576837,
+      "paraphrastic_consistency": 0.8749832220861851,
+      "pattern_accuracy": 0.6593242647913361,
+      "pattern_accuracy_50": 0.9195588072335722,
+      "pattern_accuracy_75": 0.8355446125238853,
+      "relaxed_fooling_rate_per_row": 0.1264742084879225,
+      "strict_fooling_rate_per_row": 0.04995823292207285,
+      "paraphrase_rows": 1830389,
+      "hypotheses": 369997,
+      "credibility": {
+        "model": "BERT-base",
+        "dataset": "MNLI",
+        "k": 75,
+        "scenario": {
+          "scenario": "generalization",
+          "mean_cred_hypothesis": 0.6569650111609028,
+          "std_cred_hypothesis": 0.12073973824469406,
+          "mean_cred_paraphrase": 0.4118908563631312,
+          "measured_on": "anomalous_drop rows, held-out test portion",
+          "n_rows_measured": 197546
+        },
+        "scenario_all_rows": {
+          "scenario": "within_normal_range",
+          "mean_cred_hypothesis": 0.6570843817652575,
+          "std_cred_hypothesis": 0.12071841372736809,
+          "mean_cred_paraphrase": 0.6142146523680668
+        },
+        "n_anomalous_rows": 246693,
+        "n_anomalous_rows_test": 197546,
+        "anomalous_drop_threshold": 0.17376589714656202,
+        "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+        "mean_drop_consistent_test": 0.03823031630563218,
+        "mean_drop_inconsistent_test": 0.07888812092959073,
+        "share_anomalous_given_inconsistent_test": 0.3514781716569022,
+        "share_anomalous_given_consistent_test": 0.10349505004649127,
+        "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.10363922477480061,
+        "n_rows": 1830389
+      },
+      "layer_distance": {
+        "model": "BERT-base",
+        "dataset": "MNLI",
+        "n_layers": 12,
+        "crossing_layer": 10,
+        "region": "classifier",
+        "n_consistent": 1598892,
+        "n_inconsistent": 231497
+      },
+      "k_selection": {
+        "model": "BERT-base",
+        "dataset": "MNLI",
+        "chosen_k": 75,
+        "correlations_on_validation": {
+          "75": 0.09735496492642184
+        },
+        "n_validation_rows": 365384,
+        "n_total_rows": 1830389
+      },
+      "validation_accuracy": 0.8397350993377484,
+      "test_accuracy": 0.8484540276647681
+    }
+  },
+  "arm_seeds": {
+    "targeted": 1895506746,
+    "random": 115474485,
+    "oracle": 1737498945
+  },
+  "continued_from_run_seed": {
+    "targeted": 1889936735,
+    "random": 1889936735,
+    "oracle": 1889936735
+  },
+  "significance": {
+    "targeted_vs_random": {
+      "hypotheses": 369997,
+      "rfr_targeted": 0.20575842506831135,
+      "rfr_random": 0.22710724681551472,
+      "rfr_difference": -0.021348821747203373,
+      "discordant_favoring_targeted": 24138,
+      "discordant_favoring_other": 16239,
+      "mcnemar_exact_p": 0.0,
+      "bootstrap_ci_low": -0.022411060089676398,
+      "bootstrap_ci_high": -0.02029475914669579,
+      "bootstrap_mean_difference": -0.021347874171952747,
+      "bootstrap_iterations": 10000
+    },
+    "targeted_vs_baseline": {
+      "hypotheses": 369997,
+      "rfr_targeted": 0.20575842506831135,
+      "rfr_baseline": 0.34067573520866384,
+      "rfr_difference": -0.1349173101403525,
+      "discordant_favoring_targeted": 61870,
+      "discordant_favoring_other": 11951,
+      "mcnemar_exact_p": 0.0,
+      "bootstrap_ci_low": -0.13630651059332913,
+      "bootstrap_ci_high": -0.13356588026389402,
+      "bootstrap_mean_difference": -0.13492274477901173,
+      "bootstrap_iterations": 10000
+    },
+    "targeted_vs_oracle": {
+      "hypotheses": 369997,
+      "rfr_targeted": 0.20575842506831135,
+      "rfr_oracle": 0.2116557701819204,
+      "rfr_difference": -0.005897345113609037,
+      "discordant_favoring_targeted": 21234,
+      "discordant_favoring_other": 19052,
+      "mcnemar_exact_p": 1.6222080108947826e-27,
+      "bootstrap_ci_low": -0.006986543134133522,
+      "bootstrap_ci_high": -0.004845985237718148,
+      "bootstrap_mean_difference": -0.005907569520833953,
+      "bootstrap_iterations": 10000
+    }
+  }
+}

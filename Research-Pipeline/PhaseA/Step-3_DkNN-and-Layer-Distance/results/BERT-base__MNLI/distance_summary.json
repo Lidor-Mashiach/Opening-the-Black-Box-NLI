@@ -1,0 +1,9 @@
+{
+  "model": "BERT-base",
+  "dataset": "MNLI",
+  "n_layers": 12,
+  "crossing_layer": 9,
+  "region": "classifier",
+  "n_consistent": 1603025,
+  "n_inconsistent": 226922
+}

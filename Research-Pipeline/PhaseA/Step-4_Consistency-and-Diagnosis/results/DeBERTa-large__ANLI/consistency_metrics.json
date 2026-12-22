@@ -1,0 +1,14 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "ANLI",
+  "relaxed_fooling_rate": 0.19103464287282973,
+  "strict_fooling_rate": 0.11229285494669604,
+  "paraphrastic_consistency": 0.9310530453085466,
+  "pattern_accuracy": 0.8089653571271703,
+  "pattern_accuracy_50": 0.9706153643431282,
+  "pattern_accuracy_75": 0.928474170007969,
+  "relaxed_fooling_rate_per_row": 0.060614916177377014,
+  "strict_fooling_rate_per_row": 0.03500042750367206,
+  "paraphrase_rows": 783619,
+  "hypotheses": 159369
+}

@@ -1,0 +1,29 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "SNLI",
+  "k": 75,
+  "scenario": {
+    "scenario": "generalization",
+    "mean_cred_hypothesis": 0.8812378166413017,
+    "std_cred_hypothesis": 0.09279366933382412,
+    "mean_cred_paraphrase": 0.7049693461073113,
+    "measured_on": "anomalous_drop rows, held-out test portion",
+    "n_rows_measured": 214342
+  },
+  "scenario_all_rows": {
+    "scenario": "within_normal_range",
+    "mean_cred_hypothesis": 0.8812122523045052,
+    "std_cred_hypothesis": 0.09291477931272606,
+    "mean_cred_paraphrase": 0.8584063253925247
+  },
+  "n_anomalous_rows": 268055,
+  "n_anomalous_rows_test": 214342,
+  "anomalous_drop_threshold": 0.11792009553533654,
+  "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+  "mean_drop_consistent_test": 0.02281158052329682,
+  "mean_drop_inconsistent_test": 0.10763592658521455,
+  "share_anomalous_given_inconsistent_test": 0.5012703293146695,
+  "share_anomalous_given_consistent_test": 0.0942946312545414,
+  "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.15841577503279577,
+  "n_rows": 2507847
+}

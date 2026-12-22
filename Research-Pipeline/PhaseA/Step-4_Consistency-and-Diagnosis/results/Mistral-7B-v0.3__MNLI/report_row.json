@@ -1,0 +1,23 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "MNLI",
+  "validation_accuracy": 0.9106469689251147,
+  "test_accuracy": 0.911106590724166,
+  "relaxed_fooling_rate": 0.1819861096337499,
+  "strict_fooling_rate": 0.08308794724047665,
+  "paraphrastic_consistency": 0.9342648982148577,
+  "pattern_accuracy": 0.81801389036625,
+  "paraphrase_rows": 1904143,
+  "hypotheses": 385447,
+  "chosen_k": 75,
+  "corr_drop_vs_inconsistency_test": 0.30315780938393194,
+  "credibility_scenario": "generalization",
+  "credibility_verdict": "generalization",
+  "distance_crossing_layer": 13,
+  "distance_region": "reasoning",
+  "signals_agree": false,
+  "low_cred_group_inconsistent_share": 0.1300084640324871,
+  "high_cred_group_inconsistent_share": 0.04357582133278695,
+  "low_over_high_ratio": 2.9835000249247674,
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+}

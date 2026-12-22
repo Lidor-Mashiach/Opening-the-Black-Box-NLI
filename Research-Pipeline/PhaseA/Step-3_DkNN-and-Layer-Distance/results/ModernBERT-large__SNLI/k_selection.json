@@ -1,0 +1,10 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "SNLI",
+  "chosen_k": 75,
+  "correlations_on_validation": {
+    "75": 0.17384528994977502
+  },
+  "n_validation_rows": 499089,
+  "n_total_rows": 2497169
+}

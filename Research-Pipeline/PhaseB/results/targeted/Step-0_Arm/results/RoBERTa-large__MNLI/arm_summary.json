@@ -1,0 +1,23 @@
+{
+  "combo": "RoBERTa-large__MNLI",
+  "arm": "targeted",
+  "phase_a_run": "RoBERTa-large__MNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "arm_seed": 2139901407,
+  "chosen_k": 75,
+  "arm_would_choose_k": 75,
+  "epochs": 1.0,
+  "lr_scale": 0.2,
+  "hypotheses_selected": 119164,
+  "augmentation_rows": 587054,
+  "augmentation_budget": 587054,
+  "budget_is_matched": true,
+  "checkpoint_is_published": true,
+  "hypotheses_still_correct": 0.9950768604405111,
+  "consistent_share": 0.9624135322969652,
+  "tested_rows": 1848378,
+  "train_rows_original": 392702,
+  "train_rows_total": 979756,
+  "validation_accuracy": 0.9102394294447275,
+  "test_accuracy": 0.9064279902359642
+}

@@ -1,0 +1,7 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "SNLI",
+  "total_train_rows": 549367,
+  "kept_correct_rows": 524353,
+  "train_accuracy": 0.9544675963426998
+}

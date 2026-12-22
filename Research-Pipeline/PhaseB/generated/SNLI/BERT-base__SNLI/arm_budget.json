@@ -1,0 +1,35 @@
+{
+  "dataset": "SNLI",
+  "combo": "BERT-base__SNLI",
+  "phase_a_run": "BERT-base__SNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "pool_rows": 2528991,
+  "pool_hypotheses": 526847,
+  "budgets": {
+    "BERT-base__SNLI": {
+      "rows_per_arm": {
+        "targeted": 869661,
+        "random": 869661,
+        "oracle": 664402
+      },
+      "primary_budget": 869661,
+      "available_rows": {
+        "targeted": 872888,
+        "random": 869661,
+        "oracle": 664402
+      },
+      "hypotheses_per_arm": {
+        "targeted": 181438,
+        "random": 181438,
+        "oracle": 140057
+      },
+      "hypotheses_targeted": 181438,
+      "hypotheses_without_augmentation": {
+        "targeted": 1093,
+        "random": 1510,
+        "oracle": 1337
+      },
+      "oracle_over_primary": 0.763978147807019
+    }
+  }
+}

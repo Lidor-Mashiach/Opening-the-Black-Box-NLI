@@ -1,0 +1,12 @@
+model: DeBERTa-xlarge
+dataset: SNLI
+study: DeBERTa-xlarge__SNLI__121f72d0
+best_validation_accuracy: 0.9316
+best_params:
+  learning_rate: 6.885889922986396e-06
+  warmup_ratio: 0.12740723198110038
+  epochs: 2
+  weight_decay: 0.01
+  label_smoothing_factor: 0.0
+  gradient_accumulation_steps: 4
+boundary_hits: []

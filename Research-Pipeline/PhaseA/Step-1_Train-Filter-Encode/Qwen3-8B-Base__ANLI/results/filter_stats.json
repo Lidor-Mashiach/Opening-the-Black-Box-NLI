@@ -1,0 +1,7 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "ANLI",
+  "total_train_rows": 162865,
+  "kept_correct_rows": 162265,
+  "train_accuracy": 0.9963159672121081
+}

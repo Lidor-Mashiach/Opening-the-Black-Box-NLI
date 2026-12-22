@@ -1,0 +1,102 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "SNLI",
+  "seed": 1278837504,
+  "phase": "A",
+  "report": {
+    "model": "RoBERTa-large",
+    "dataset": "SNLI",
+    "validation_accuracy": 0.9319244056086161,
+    "test_accuracy": 0.9254885993485342,
+    "relaxed_fooling_rate": 0.20174920336668378,
+    "strict_fooling_rate": 0.11575542146503046,
+    "paraphrastic_consistency": 0.9273155754861858,
+    "pattern_accuracy": 0.7982507966333162,
+    "paraphrase_rows": 2491676,
+    "hypotheses": 516235,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.29030769686132707,
+    "credibility_scenario": "generalization",
+    "credibility_verdict": "generalization",
+    "distance_crossing_layer": 21,
+    "distance_region": "classifier",
+    "signals_agree": false,
+    "low_cred_group_inconsistent_share": 0.1497151092639764,
+    "high_cred_group_inconsistent_share": 0.04706621368156563,
+    "low_over_high_ratio": 3.1809465336833576,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "RoBERTa-large",
+    "dataset": "SNLI",
+    "credibility_verdict": "generalization",
+    "credibility_scenario": "generalization",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 280900,
+    "layer_distance_region": "classifier",
+    "crossing_layer": 21,
+    "signals_agree": false,
+    "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+    "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.51831609049575,
+      "share_inconsistent_low_group": 0.1497151092639764,
+      "share_inconsistent_high_group": 0.04706621368156563,
+      "n_rows_low_group": 298360,
+      "n_rows_high_group": 1695420,
+      "low_over_high_ratio": 3.1809465336833576,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "RoBERTa-large",
+    "dataset": "SNLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.2908600132826782
+    },
+    "n_validation_rows": 497896,
+    "n_total_rows": 2491676
+  },
+  "credibility": {
+    "model": "RoBERTa-large",
+    "dataset": "SNLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "generalization",
+      "mean_cred_hypothesis": 0.5779896019855131,
+      "std_cred_hypothesis": 0.05967343925992483,
+      "mean_cred_paraphrase": 0.48557833715783766,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 225011
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.577979345108763,
+      "std_cred_hypothesis": 0.059675195016882614,
+      "mean_cred_paraphrase": 0.562590664097401
+    },
+    "n_anomalous_rows": 280900,
+    "n_anomalous_rows_test": 225011,
+    "anomalous_drop_threshold": 0.06372174312536905,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.012887922164672888,
+    "mean_drop_inconsistent_test": 0.06966677646907589,
+    "share_anomalous_given_inconsistent_test": 0.5199893946941333,
+    "share_anomalous_given_consistent_test": 0.08574803377067737,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.29030769686132707,
+    "n_rows": 2491676
+  },
+  "layer_distance": {
+    "model": "RoBERTa-large",
+    "dataset": "SNLI",
+    "n_layers": 24,
+    "crossing_layer": 21,
+    "region": "classifier",
+    "n_consistent": 2336272,
+    "n_inconsistent": 155404
+  },
+  "credibility_verdict": "generalization",
+  "needs_phase_b": true,
+  "phase_b_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

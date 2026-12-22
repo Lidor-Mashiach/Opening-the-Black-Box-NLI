@@ -1,0 +1,29 @@
+{
+  "model": "BERT-base",
+  "dataset": "SNLI",
+  "k": 75,
+  "scenario": {
+    "scenario": "generalization",
+    "mean_cred_hypothesis": 0.7722049886043656,
+    "std_cred_hypothesis": 0.09302170072668701,
+    "mean_cred_paraphrase": 0.5089244267868678,
+    "measured_on": "anomalous_drop rows, held-out test portion",
+    "n_rows_measured": 219484
+  },
+  "scenario_all_rows": {
+    "scenario": "within_normal_range",
+    "mean_cred_hypothesis": 0.7721594457008895,
+    "std_cred_hypothesis": 0.09306363770335618,
+    "mean_cred_paraphrase": 0.7399464472484287
+  },
+  "n_anomalous_rows": 273957,
+  "n_anomalous_rows_test": 219484,
+  "anomalous_drop_threshold": 0.1363938032700641,
+  "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+  "mean_drop_consistent_test": 0.025827840723026685,
+  "mean_drop_inconsistent_test": 0.11232091078294518,
+  "share_anomalous_given_inconsistent_test": 0.4553173903460436,
+  "share_anomalous_given_consistent_test": 0.0764917520950232,
+  "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.24354487697780008,
+  "n_rows": 2463241
+}

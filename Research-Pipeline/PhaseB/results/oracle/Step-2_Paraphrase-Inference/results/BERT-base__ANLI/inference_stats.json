@@ -1,0 +1,10 @@
+{
+  "model": "BERT-base",
+  "dataset": "ANLI",
+  "paraphrase_rows": 786397,
+  "hypotheses": 160100,
+  "consistent_share": 0.9329282792279218,
+  "strict_flip_share": 0.024262554409541236,
+  "k_max": 75,
+  "knn_backend": "cuda"
+}

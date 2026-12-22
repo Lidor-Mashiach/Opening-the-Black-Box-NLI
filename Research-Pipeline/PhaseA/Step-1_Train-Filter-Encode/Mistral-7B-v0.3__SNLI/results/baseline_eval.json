@@ -1,0 +1,10 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "SNLI",
+  "validation_accuracy": 0.9356838041048567,
+  "validation_examples": 9842,
+  "validation_split": "validation",
+  "test_accuracy": 0.9288477198697068,
+  "test_examples": 9824,
+  "test_split": "test"
+}

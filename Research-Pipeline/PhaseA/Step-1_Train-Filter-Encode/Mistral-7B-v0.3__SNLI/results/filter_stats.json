@@ -1,0 +1,7 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "SNLI",
+  "total_train_rows": 549367,
+  "kept_correct_rows": 530401,
+  "train_accuracy": 0.9654766303764151
+}

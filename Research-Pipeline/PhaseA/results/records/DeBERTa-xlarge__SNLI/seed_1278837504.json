@@ -1,0 +1,102 @@
+{
+  "model": "DeBERTa-xlarge",
+  "dataset": "SNLI",
+  "seed": 1278837504,
+  "phase": "A",
+  "report": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "SNLI",
+    "validation_accuracy": 0.9369030684820159,
+    "test_accuracy": 0.9323086319218241,
+    "relaxed_fooling_rate": 0.17387398249087013,
+    "strict_fooling_rate": 0.10879812385511993,
+    "paraphrastic_consistency": 0.9376941083536761,
+    "pattern_accuracy": 0.8261260175091298,
+    "paraphrase_rows": 2483873,
+    "hypotheses": 514246,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.28355741820307967,
+    "credibility_scenario": "generalization",
+    "credibility_verdict": "generalization",
+    "distance_crossing_layer": 35,
+    "distance_region": "classifier",
+    "signals_agree": false,
+    "low_cred_group_inconsistent_share": 0.1473959468293746,
+    "high_cred_group_inconsistent_share": 0.04007115255143919,
+    "low_over_high_ratio": 3.6783555611524514,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "SNLI",
+    "credibility_verdict": "generalization",
+    "credibility_scenario": "generalization",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 277348,
+    "layer_distance_region": "classifier",
+    "crossing_layer": 35,
+    "signals_agree": false,
+    "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+    "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.5868824577654119,
+      "share_inconsistent_low_group": 0.1473959468293746,
+      "share_inconsistent_high_group": 0.04007115255143919,
+      "n_rows_low_group": 252395,
+      "n_rows_high_group": 1734864,
+      "low_over_high_ratio": 3.6783555611524514,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "SNLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.28350620490408396
+    },
+    "n_validation_rows": 496614,
+    "n_total_rows": 2483873
+  },
+  "credibility": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "SNLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "generalization",
+      "mean_cred_hypothesis": 0.6593436077313661,
+      "std_cred_hypothesis": 0.07246106190749343,
+      "mean_cred_paraphrase": 0.48901936110434774,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 221782
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.6593772884097409,
+      "std_cred_hypothesis": 0.07240435978546497,
+      "mean_cred_paraphrase": 0.630734681282014
+    },
+    "n_anomalous_rows": 277348,
+    "n_anomalous_rows_test": 221782,
+    "anomalous_drop_threshold": 0.09881767297657665,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.025614699946250635,
+    "mean_drop_inconsistent_test": 0.111826779318674,
+    "share_anomalous_given_inconsistent_test": 0.5357102698650674,
+    "share_anomalous_given_consistent_test": 0.08753394638452061,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.28355741820307967,
+    "n_rows": 2483873
+  },
+  "layer_distance": {
+    "model": "DeBERTa-xlarge",
+    "dataset": "SNLI",
+    "n_layers": 48,
+    "crossing_layer": 35,
+    "region": "classifier",
+    "n_consistent": 2350648,
+    "n_inconsistent": 133225
+  },
+  "credibility_verdict": "generalization",
+  "needs_phase_b": true,
+  "phase_b_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

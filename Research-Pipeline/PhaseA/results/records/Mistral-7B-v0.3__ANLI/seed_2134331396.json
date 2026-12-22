@@ -1,0 +1,102 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "ANLI",
+  "seed": 2134331396,
+  "phase": "A",
+  "report": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "ANLI",
+    "validation_accuracy": 0.7196875,
+    "test_accuracy": 0.7115625,
+    "relaxed_fooling_rate": 0.1841459617659879,
+    "strict_fooling_rate": 0.10555451771592253,
+    "paraphrastic_consistency": 0.933517539489798,
+    "pattern_accuracy": 0.815854038234012,
+    "paraphrase_rows": 789014,
+    "hypotheses": 160590,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.26501643609169445,
+    "credibility_scenario": "generalization",
+    "credibility_verdict": "generalization",
+    "distance_crossing_layer": 15,
+    "distance_region": "reasoning",
+    "signals_agree": false,
+    "low_cred_group_inconsistent_share": 0.11538461538461538,
+    "high_cred_group_inconsistent_share": 0.047434510038062545,
+    "low_over_high_ratio": 2.4325035779230797,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "ANLI",
+    "credibility_verdict": "generalization",
+    "credibility_scenario": "generalization",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 85436,
+    "layer_distance_region": "reasoning",
+    "crossing_layer": 15,
+    "signals_agree": false,
+    "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+    "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.7495533781673962,
+      "share_inconsistent_low_group": 0.11538461538461538,
+      "share_inconsistent_high_group": 0.047434510038062545,
+      "n_rows_low_group": 95706,
+      "n_rows_high_group": 535960,
+      "low_over_high_ratio": 2.4325035779230797,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "ANLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.2669182965069745
+    },
+    "n_validation_rows": 157348,
+    "n_total_rows": 789014
+  },
+  "credibility": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "ANLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "generalization",
+      "mean_cred_hypothesis": 0.8275971871069794,
+      "std_cred_hypothesis": 0.07804350537289167,
+      "mean_cred_paraphrase": 0.6624022852178327,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 68294
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.8277929613716088,
+      "std_cred_hypothesis": 0.07810495686497974,
+      "mean_cred_paraphrase": 0.8120599175046325
+    },
+    "n_anomalous_rows": 85436,
+    "n_anomalous_rows_test": 68294,
+    "anomalous_drop_threshold": 0.10529473967886142,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.01019197468637993,
+    "mean_drop_inconsistent_test": 0.11138657699409495,
+    "share_anomalous_given_inconsistent_test": 0.4854933362584325,
+    "share_anomalous_given_consistent_test": 0.08499663978494623,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.26501643609169445,
+    "n_rows": 789014
+  },
+  "layer_distance": {
+    "model": "Mistral-7B-v0.3",
+    "dataset": "ANLI",
+    "n_layers": 32,
+    "crossing_layer": 15,
+    "region": "reasoning",
+    "n_consistent": 743456,
+    "n_inconsistent": 45558
+  },
+  "credibility_verdict": "generalization",
+  "needs_phase_b": true,
+  "phase_b_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

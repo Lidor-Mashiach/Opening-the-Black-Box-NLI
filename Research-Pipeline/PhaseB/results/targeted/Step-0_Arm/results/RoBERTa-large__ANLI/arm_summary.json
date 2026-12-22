@@ -1,0 +1,23 @@
+{
+  "combo": "RoBERTa-large__ANLI",
+  "arm": "targeted",
+  "phase_a_run": "RoBERTa-large__ANLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "arm_seed": 2139901407,
+  "chosen_k": 75,
+  "arm_would_choose_k": 75,
+  "epochs": 1.0,
+  "lr_scale": 0.2,
+  "hypotheses_selected": 35417,
+  "augmentation_rows": 172281,
+  "augmentation_budget": 172281,
+  "budget_is_matched": true,
+  "checkpoint_is_published": false,
+  "hypotheses_still_correct": 0.996340941152761,
+  "consistent_share": 0.9541791264591565,
+  "tested_rows": 780845,
+  "train_rows_original": 162865,
+  "train_rows_total": 335146,
+  "validation_accuracy": 0.561875,
+  "test_accuracy": 0.563125
+}

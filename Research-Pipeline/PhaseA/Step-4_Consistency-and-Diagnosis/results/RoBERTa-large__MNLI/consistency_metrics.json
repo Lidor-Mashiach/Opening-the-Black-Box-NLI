@@ -1,0 +1,14 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "MNLI",
+  "relaxed_fooling_rate": 0.1915390569964563,
+  "strict_fooling_rate": 0.09779583702747369,
+  "paraphrastic_consistency": 0.930571440731108,
+  "pattern_accuracy": 0.8084609430035437,
+  "pattern_accuracy_50": 0.9661835489997027,
+  "pattern_accuracy_75": 0.9240395458283223,
+  "relaxed_fooling_rate_per_row": 0.06342046918974366,
+  "strict_fooling_rate_per_row": 0.032453318531166245,
+  "paraphrase_rows": 1848378,
+  "hypotheses": 373339
+}

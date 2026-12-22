@@ -1,0 +1,69 @@
+{
+  "dataset": "SNLI",
+  "bank": "augmentation",
+  "generator_model": "humarin/chatgpt_paraphraser_on_T5_base",
+  "verifier_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "target_per_hypothesis": 5,
+  "policy": "keep partial (>=1), only 0-verified hypotheses are absent",
+  "length_ratio_bounds": [
+    0.6,
+    1.5
+  ],
+  "max_generation_rounds": 6,
+  "merged_from_shards": 5,
+  "evaluation_bank_hypotheses": 533653,
+  "evaluation_bank_rows": 2552844,
+  "hypotheses_covered": 526847,
+  "hypotheses_with_no_augmentation": 6806,
+  "coverage_share": 0.9872,
+  "augmentation_rows": 2528991,
+  "augmentation_mean": 4.8,
+  "reached_target": 482981,
+  "partial": 43866,
+  "zero_new": 6806,
+  "paraphrase_count_histogram": {
+    "0": 6806,
+    "1": 9480,
+    "2": 10752,
+    "3": 11434,
+    "4": 12200,
+    "5": 482981
+  },
+  "fill_rounds_histogram": {
+    "1": 204892,
+    "2": 157796,
+    "3": 60879,
+    "4": 30199,
+    "5": 17555,
+    "6": 11660
+  },
+  "duplicate_guard_blocked": 1299877,
+  "collisions_with_evaluation_bank": 0,
+  "leak_check": "global, against the full evaluation bank, passed",
+  "gate_rejections": {
+    "rejected_length": 3601365,
+    "rejected_equivalence": 5987696,
+    "rejected_relation": 1247406
+  },
+  "self_duplicates_dropped": 0,
+  "self_duplicates_in_final_bank": 0,
+  "length_stats": {
+    "hypothesis_mean_words": 7.44,
+    "hypothesis_std_words": 2.98,
+    "paraphrase_mean_words": 8.23,
+    "paraphrase_std_words": 3.17,
+    "mean_length_ratio": 1.131,
+    "min_length_ratio": 0.6,
+    "max_length_ratio": 1.5
+  },
+  "evaluation_length_stats": {
+    "hypothesis_mean_words": 7.42,
+    "hypothesis_std_words": 2.99,
+    "paraphrase_mean_words": 8.2,
+    "paraphrase_std_words": 3.18,
+    "mean_length_ratio": 1.128,
+    "min_length_ratio": 0.6,
+    "max_length_ratio": 1.5
+  },
+  "complexity_note": "both banks pass the SAME length-ratio gate against the SAME hypothesis, so these two profiles should sit on top of each other"
+}

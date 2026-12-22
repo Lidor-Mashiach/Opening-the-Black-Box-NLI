@@ -1,0 +1,10 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "SNLI",
+  "chosen_k": 75,
+  "correlations_on_validation": {
+    "75": 0.1528840345692985
+  },
+  "n_validation_rows": 500363,
+  "n_total_rows": 2503070
+}

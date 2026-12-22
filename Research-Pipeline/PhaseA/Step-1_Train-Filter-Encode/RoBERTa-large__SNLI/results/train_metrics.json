@@ -1,0 +1,6 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "SNLI",
+  "train_examples": 549367,
+  "validation_accuracy": 0.9317211948790897
+}

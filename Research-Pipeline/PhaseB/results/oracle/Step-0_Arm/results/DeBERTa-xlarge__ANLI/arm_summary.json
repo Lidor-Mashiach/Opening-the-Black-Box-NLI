@@ -1,0 +1,23 @@
+{
+  "combo": "DeBERTa-xlarge__ANLI",
+  "arm": "oracle",
+  "phase_a_run": "DeBERTa-xlarge__ANLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "arm_seed": 1981893606,
+  "chosen_k": 75,
+  "arm_would_choose_k": 75,
+  "epochs": 1.0,
+  "lr_scale": 0.2,
+  "hypotheses_selected": 29666,
+  "augmentation_rows": 142748,
+  "augmentation_budget": 142748,
+  "budget_is_matched": false,
+  "checkpoint_is_published": false,
+  "hypotheses_still_correct": 0.9980318045343713,
+  "consistent_share": 0.967886814726426,
+  "tested_rows": 784413,
+  "train_rows_original": 162865,
+  "train_rows_total": 305613,
+  "validation_accuracy": 0.650625,
+  "test_accuracy": 0.6615625
+}

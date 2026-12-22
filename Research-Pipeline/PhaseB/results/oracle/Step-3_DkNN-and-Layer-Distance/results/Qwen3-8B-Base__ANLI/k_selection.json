@@ -1,0 +1,10 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "ANLI",
+  "chosen_k": 75,
+  "correlations_on_validation": {
+    "75": 0.24521476382868024
+  },
+  "n_validation_rows": 157656,
+  "n_total_rows": 790304
+}

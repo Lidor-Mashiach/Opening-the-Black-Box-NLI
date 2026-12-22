@@ -1,0 +1,20 @@
+# Written by tuning/run_tuning.py (Optuna) - best so far after 95 trial(s),
+# validation accuracy 0.9356. Read automatically by load_config().
+# Updated live on every improvement, so an interrupted study always leaves the best here.
+# tuned_meta records the score this overlay achieved - a rerun study only overwrites on a strict improvement.
+training:
+  learning_rate: 1.52956804470308e-06
+  batch_size: 4
+  gradient_accumulation_steps: 8
+  epochs: 2
+  weight_decay: 0.01
+  warmup_ratio: 0.1336563079918666
+  label_smoothing_factor: 0.1
+  adam_beta2: 0.999
+  adam_epsilon: 1.0e-08
+  max_grad_norm: 1.0
+tuned_meta:
+  validation_accuracy: 0.9356
+  finished_trials: 95
+  effective_batch_size: 32
+  study: Mistral-7B-v0.3__SNLI__c9fea967

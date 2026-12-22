@@ -1,0 +1,20 @@
+# Written by tuning/run_tuning.py (Optuna) - best so far after 484 trial(s),
+# validation accuracy 0.5709. Read automatically by load_config().
+# Updated live on every improvement, so an interrupted study always leaves the best here.
+# tuned_meta records the score this overlay achieved - a rerun study only overwrites on a strict improvement.
+training:
+  learning_rate: 1.44114711846957e-05
+  batch_size: 16
+  gradient_accumulation_steps: 1
+  epochs: 3
+  weight_decay: 0.1
+  warmup_ratio: 0.13111869735694964
+  label_smoothing_factor: 0.0
+  adam_beta2: 0.999
+  adam_epsilon: 1.0e-08
+  max_grad_norm: 1.0
+tuned_meta:
+  validation_accuracy: 0.5709375
+  finished_trials: 484
+  effective_batch_size: 16
+  study: ModernBERT-large__ANLI__121f72d0

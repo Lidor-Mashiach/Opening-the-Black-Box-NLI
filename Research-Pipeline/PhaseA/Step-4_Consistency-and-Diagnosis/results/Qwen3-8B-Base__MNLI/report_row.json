@@ -1,0 +1,23 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "MNLI",
+  "validation_accuracy": 0.9141110545084055,
+  "test_accuracy": 0.9132424735557364,
+  "relaxed_fooling_rate": 0.19358337809335413,
+  "strict_fooling_rate": 0.08656020331966516,
+  "paraphrastic_consistency": 0.9298373573683727,
+  "pattern_accuracy": 0.8064166219066459,
+  "paraphrase_rows": 1887688,
+  "hypotheses": 381665,
+  "chosen_k": 75,
+  "corr_drop_vs_inconsistency_test": 0.2691142474640462,
+  "credibility_scenario": "generalization",
+  "credibility_verdict": "generalization",
+  "distance_crossing_layer": 22,
+  "distance_region": "reasoning",
+  "signals_agree": false,
+  "low_cred_group_inconsistent_share": 0.1315224602895836,
+  "high_cred_group_inconsistent_share": 0.04716271711349834,
+  "low_over_high_ratio": 2.78869557012738,
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+}

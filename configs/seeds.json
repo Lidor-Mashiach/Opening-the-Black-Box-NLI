@@ -1,0 +1,29 @@
+{
+  "_comment": [
+    "The ordered research seed registry. Every model x dataset combination is",
+    "run against these seeds IN THIS ORDER, one per pipeline submission, and",
+    "each completed (combination, seed) leaves a record behind under",
+    "Research-Pipeline/PhaseA/results/records/<combo>/seed_<seed>.json, and",
+    "Research-Pipeline/PhaseB/results/records/<combo>/seed_<seed>.json once",
+    "Phase B has closed it.",
+    "",
+    "ORDER IS MEANINGFUL. A combination that has completed two seeds has",
+    "completed the FIRST two. Reordering this list would make an already",
+    "finished seed look pending and a pending one look finished.",
+    "",
+    "APPEND ONLY. Adding a seed at the END costs exactly the runs for that",
+    "seed - nothing already recorded is invalidated, and the mean and standard",
+    "deviation are simply recomputed from a larger set of records. Removing or",
+    "editing a seed orphans every record that used it.",
+    "",
+    "The five seeds are the published study's, kept so the extended work and",
+    "the published study share a common set."
+  ],
+  "seeds": [
+    1238762169,
+    1278837504,
+    1299843651,
+    1889936735,
+    2134331396
+  ]
+}

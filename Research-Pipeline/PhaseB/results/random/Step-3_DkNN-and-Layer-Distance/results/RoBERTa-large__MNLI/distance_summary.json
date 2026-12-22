@@ -1,0 +1,9 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "MNLI",
+  "n_layers": 24,
+  "crossing_layer": 21,
+  "region": "classifier",
+  "n_consistent": 1771687,
+  "n_inconsistent": 76691
+}

@@ -1,0 +1,23 @@
+{
+  "combo": "Mistral-7B-v0.3__MNLI",
+  "arm": "oracle",
+  "phase_a_run": "Mistral-7B-v0.3__MNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "arm_seed": 1981893606,
+  "chosen_k": 75,
+  "arm_would_choose_k": 75,
+  "epochs": 1.0,
+  "lr_scale": 0.2,
+  "hypotheses_selected": 70146,
+  "augmentation_rows": 341884,
+  "augmentation_budget": 341884,
+  "budget_is_matched": false,
+  "checkpoint_is_published": false,
+  "hypotheses_still_correct": 0.9987702589461067,
+  "consistent_share": 0.9664510491071311,
+  "tested_rows": 1904143,
+  "train_rows_original": 392702,
+  "train_rows_total": 734586,
+  "validation_accuracy": 0.9155374426897606,
+  "test_accuracy": 0.9120219690805533
+}

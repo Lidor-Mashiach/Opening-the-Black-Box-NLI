@@ -1,0 +1,9 @@
+{
+  "model": "DeBERTa-xlarge",
+  "dataset": "MNLI",
+  "n_layers": 48,
+  "crossing_layer": 40,
+  "region": "classifier",
+  "n_consistent": 1756099,
+  "n_inconsistent": 99423
+}

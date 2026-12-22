@@ -1,0 +1,23 @@
+{
+  "model": "BERT-base",
+  "dataset": "SNLI",
+  "validation_accuracy": 0.9038813249339566,
+  "test_accuracy": 0.9033998371335505,
+  "relaxed_fooling_rate": 0.27448271266692537,
+  "strict_fooling_rate": 0.15757518745418983,
+  "paraphrastic_consistency": 0.9002543756731345,
+  "pattern_accuracy": 0.7255172873330746,
+  "paraphrase_rows": 2463241,
+  "hypotheses": 510258,
+  "chosen_k": 75,
+  "corr_drop_vs_inconsistency_test": 0.24354487697780008,
+  "credibility_scenario": "generalization",
+  "credibility_verdict": "generalization",
+  "distance_crossing_layer": 6,
+  "distance_region": "reasoning",
+  "signals_agree": false,
+  "low_cred_group_inconsistent_share": 0.24573972946613387,
+  "high_cred_group_inconsistent_share": 0.07048217179902755,
+  "low_over_high_ratio": 3.4865516086370705,
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+}

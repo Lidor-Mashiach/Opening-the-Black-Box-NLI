@@ -1,0 +1,110 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# ---------- Heavy, fully-reproducible artifacts ----------
+# fine-tuned checkpoints (Step-1)
+**/results/checkpoints/
+*.safetensors
+*.pt
+*.ckpt
+# numpy arrays are always run-derived (the DkNN bank, vote tables, distance
+# dumps) - rebuilt every run, never committed
+*.npy
+*.npz
+
+# ALL run-derived data (reduced copies, encodings, per-model paraphrase
+# copies) - wiped and rebuilt every run; only the README is tracked
+Runtime-Data/*
+!Runtime-Data/README.md
+
+# ---------- Models: backbones IN the project, weights kept local ----------
+# The pretrained backbones downloaded from HuggingFace live in the project,
+# but the weights are heavy - keep them local. The folder + its README are
+# tracked so a fresh clone has the structure; the tuned CONFIGS
+# (configs/tuned/, light) ARE committed so no machine needs to re-run Optuna.
+Models/raw/*
+!Models/raw/.gitkeep
+Models/finetuned/*
+!Models/finetuned/.gitkeep
+
+# raw dataset dumps (re-download with Datasets/download_datasets.py)
+Datasets/*/raw/*
+!Datasets/*/raw/.keep
+
+# paraphrase-bank working artifacts
+Datasets/*/paraphrases/paraphrase_bank.backup.csv
+Datasets/*/paraphrases/paraphrase_bank.tmp.csv
+Datasets/*/paraphrases/augmentation_bank.backup.csv
+Datasets/*/paraphrases/augmentation_bank.tmp.csv
+# sharded generation part files - heavy intermediates, merged into the bank
+# then no longer needed (the merge scripts assemble each bank from them)
+Datasets/*/paraphrases/shards/
+Datasets/*/paraphrases/augmentation_shards/
+
+# ---------- CSV files: blocked by default, small result tables allowed ----------
+# Fail-closed on purpose: every CSV is excluded unless it is named below, so a
+# new per-row dump can never slip in. What stays out is anything with one row
+# per example - the paraphrase banks (about 1 GB), Step-2's
+# paraphrase_predictions.csv and Step-3's credibility.csv (millions of rows,
+# past GitHub's 100 MB per-file limit). What comes in is the small tables that
+# ARE the findings: a few rows or one row per layer.
+*.csv
+!tuning/results/**/trials.csv
+!**/results/**/layer_profile.csv
+!**/results/consistency_metrics.csv
+!**/results/final_report.csv
+!**/results/significance/significance_tests.csv
+!**/results/runs/**/final_report.csv
+# Phase B: the arm comparison IS the result of the phase, and the pilot
+# examples are the evidence behind its quality claims - both are small
+!**/results/comparison/arms_*.csv
+!**/results/comparison/phase_b_verdict.csv
+!**/Pilot/results/pilot_examples_*.csv
+# the seed aggregation (aggregate_seeds.py): one row per seed, and the mean /
+# std per combination - the per-seed appendix and the paper's tables
+!**/results/phase_a_*.csv
+!**/results/phase_b_*.csv
+
+# ---------- Caches / tools ----------
+.cache/
+wandb/
+.huggingface/
+
+# ---------- Local helper scripts ----------
+collect_readmes*
+
+# ---------- OS / editors ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---------- Phase B run-derived data ----------
+# Its own Runtime-Data mirror: banks, neighbour tables and the augmented
+# training copies, all rebuilt by any rerun. Phase B no longer generates a
+# paraphrase pool of its own - the augmentation bank is a dataset-level static
+# asset under Datasets/, blocked by the CSV rule above like the evaluation
+# bank. All that is left here is arm_budget.json, which IS kept: it records
+# the row budget every arm was held to.
+Research-Pipeline/PhaseB/Runtime-Data/
+
+# ---------- Tuning artifacts ----------
+# The Optuna sqlite studies ARE tracked: about 250 KB each, and they are the
+# only record of the full search - every trial of every round, the provenance
+# behind the values in configs/tuned/. They cannot be reproduced without
+# re-running the search. What is excluded is the Trainer's scratch directory
+# for the trial currently running, which holds model weights.
+tuning/results/**/trial_tmp/
+
+# ---------- Research results ----------
+# Per-run archives + the cross-run summary: the PNG plots and the small
+# summary tables ARE tracked, so a GitHub push captures the findings on its
+# own. The per-row tables stay out under the CSV rule above. To keep the whole
+# run archive local instead, uncomment:
+# Research-Pipeline/PhaseA/Step-4_Consistency-and-Diagnosis/results/runs/

@@ -1,0 +1,11 @@
+model: BERT-base
+dataset: ANLI
+study: BERT-base__ANLI__8035f949
+best_validation_accuracy: 0.4609375
+best_params:
+  learning_rate: 5.631600339029408e-05
+  warmup_ratio: 0.09151572612509906
+  epochs: 4
+  weight_decay: 0.01
+  label_smoothing_factor: 0.0
+  gradient_accumulation_steps: 2

@@ -1,0 +1,14 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "MNLI",
+  "relaxed_fooling_rate": 0.19358337809335413,
+  "strict_fooling_rate": 0.08656020331966516,
+  "paraphrastic_consistency": 0.9298373573683727,
+  "pattern_accuracy": 0.8064166219066459,
+  "pattern_accuracy_50": 0.972478482438788,
+  "pattern_accuracy_75": 0.9304651985379849,
+  "relaxed_fooling_rate_per_row": 0.06000461940744445,
+  "strict_fooling_rate_per_row": 0.026567949788312475,
+  "paraphrase_rows": 1887688,
+  "hypotheses": 381665
+}

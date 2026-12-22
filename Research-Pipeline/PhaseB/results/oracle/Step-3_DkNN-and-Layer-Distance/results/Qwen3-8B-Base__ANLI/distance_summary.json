@@ -1,0 +1,9 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "ANLI",
+  "n_layers": 36,
+  "crossing_layer": null,
+  "region": null,
+  "n_consistent": 758541,
+  "n_inconsistent": 31763
+}

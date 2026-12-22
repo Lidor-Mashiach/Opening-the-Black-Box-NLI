@@ -1,0 +1,23 @@
+{
+  "combo": "BERT-base__ANLI",
+  "arm": "oracle",
+  "phase_a_run": "BERT-base__ANLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "arm_seed": 1981893606,
+  "chosen_k": 75,
+  "arm_would_choose_k": 75,
+  "epochs": 1.0,
+  "lr_scale": 0.2,
+  "hypotheses_selected": 58031,
+  "augmentation_rows": 282154,
+  "augmentation_budget": 282154,
+  "budget_is_matched": false,
+  "checkpoint_is_published": false,
+  "hypotheses_still_correct": 0.9966770768269831,
+  "consistent_share": 0.9332957780866408,
+  "tested_rows": 786397,
+  "train_rows_original": 162865,
+  "train_rows_total": 445019,
+  "validation_accuracy": 0.4909375,
+  "test_accuracy": 0.490625
+}

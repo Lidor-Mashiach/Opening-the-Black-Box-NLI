@@ -1,0 +1,23 @@
+{
+  "combo": "RoBERTa-large__ANLI",
+  "arm": "oracle",
+  "phase_a_run": "RoBERTa-large__ANLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "arm_seed": 1981893606,
+  "chosen_k": 75,
+  "arm_would_choose_k": 75,
+  "epochs": 1.0,
+  "lr_scale": 0.2,
+  "hypotheses_selected": 33817,
+  "augmentation_rows": 163335,
+  "augmentation_budget": 163335,
+  "budget_is_matched": false,
+  "checkpoint_is_published": false,
+  "hypotheses_still_correct": 0.996939238210399,
+  "consistent_share": 0.9593939898443353,
+  "tested_rows": 780845,
+  "train_rows_original": 162865,
+  "train_rows_total": 326200,
+  "validation_accuracy": 0.5728125,
+  "test_accuracy": 0.5634375
+}

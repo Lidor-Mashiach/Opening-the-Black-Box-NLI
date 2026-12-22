@@ -1,0 +1,10 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "ANLI",
+  "chosen_k": 75,
+  "correlations_on_validation": {
+    "75": 0.29689175820460534
+  },
+  "n_validation_rows": 155734,
+  "n_total_rows": 780845
+}

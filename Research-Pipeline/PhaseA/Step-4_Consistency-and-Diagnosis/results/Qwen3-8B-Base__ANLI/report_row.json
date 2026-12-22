@@ -1,0 +1,23 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "ANLI",
+  "validation_accuracy": 0.7284375,
+  "test_accuracy": 0.7184375,
+  "relaxed_fooling_rate": 0.1914344845588281,
+  "strict_fooling_rate": 0.11528828285716061,
+  "paraphrastic_consistency": 0.9307638962260437,
+  "pattern_accuracy": 0.808565515441172,
+  "paraphrase_rows": 790304,
+  "hypotheses": 160901,
+  "chosen_k": 75,
+  "corr_drop_vs_inconsistency_test": 0.24544232371780553,
+  "credibility_scenario": "generalization",
+  "credibility_verdict": "generalization",
+  "distance_crossing_layer": 23,
+  "distance_region": "reasoning",
+  "signals_agree": false,
+  "low_cred_group_inconsistent_share": 0.12240226750093589,
+  "high_cred_group_inconsistent_share": 0.04999693964421973,
+  "low_over_high_ratio": 2.4481951969851643,
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+}

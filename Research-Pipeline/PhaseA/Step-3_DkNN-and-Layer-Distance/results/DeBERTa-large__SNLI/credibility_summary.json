@@ -1,0 +1,29 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "SNLI",
+  "k": 75,
+  "scenario": {
+    "scenario": "generalization",
+    "mean_cred_hypothesis": 0.6495172142054092,
+    "std_cred_hypothesis": 0.055537501343910486,
+    "mean_cred_paraphrase": 0.48603734752894706,
+    "measured_on": "anomalous_drop rows, held-out test portion",
+    "n_rows_measured": 174514
+  },
+  "scenario_all_rows": {
+    "scenario": "within_normal_range",
+    "mean_cred_hypothesis": 0.6495315929560355,
+    "std_cred_hypothesis": 0.05544159798833798,
+    "mean_cred_paraphrase": 0.6325170988126806
+  },
+  "n_anomalous_rows": 217813,
+  "n_anomalous_rows_test": 174514,
+  "anomalous_drop_threshold": 0.07588545325329368,
+  "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+  "mean_drop_consistent_test": 0.013781652517336816,
+  "mean_drop_inconsistent_test": 0.09062650944452443,
+  "share_anomalous_given_inconsistent_test": 0.5287714121203397,
+  "share_anomalous_given_consistent_test": 0.061700851625284873,
+  "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.3047267385388952,
+  "n_rows": 2483587
+}

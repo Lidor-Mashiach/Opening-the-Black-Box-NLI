@@ -1,0 +1,23 @@
+{
+  "model": "RoBERTa-large",
+  "dataset": "MNLI",
+  "validation_accuracy": 0.9059602649006623,
+  "test_accuracy": 0.9009357200976403,
+  "relaxed_fooling_rate": 0.1915390569964563,
+  "strict_fooling_rate": 0.09779583702747369,
+  "paraphrastic_consistency": 0.930571440731108,
+  "pattern_accuracy": 0.8084609430035437,
+  "paraphrase_rows": 1848378,
+  "hypotheses": 373339,
+  "chosen_k": 75,
+  "corr_drop_vs_inconsistency_test": 0.21926711165584925,
+  "credibility_scenario": "generalization",
+  "credibility_verdict": "generalization",
+  "distance_crossing_layer": 21,
+  "distance_region": "classifier",
+  "signals_agree": false,
+  "low_cred_group_inconsistent_share": 0.1737336628807186,
+  "high_cred_group_inconsistent_share": 0.04551346181676325,
+  "low_over_high_ratio": 3.8171928907576533,
+  "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+}

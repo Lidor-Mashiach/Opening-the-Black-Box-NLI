@@ -1,0 +1,11 @@
+model: RoBERTa-large
+dataset: SNLI
+study: RoBERTa-large__SNLI__121f72d0
+best_validation_accuracy: 0.9204
+best_params:
+  learning_rate: 1.3054491604548755e-05
+  warmup_ratio: 0.18910980948155406
+  epochs: 4
+  weight_decay: 0.1
+  label_smoothing_factor: 0.05
+  gradient_accumulation_steps: 2

@@ -1,0 +1,9 @@
+{
+  "model": "Mistral-7B-v0.3",
+  "dataset": "ANLI",
+  "n_layers": 32,
+  "crossing_layer": 15,
+  "region": "reasoning",
+  "n_consistent": 757048,
+  "n_inconsistent": 31966
+}

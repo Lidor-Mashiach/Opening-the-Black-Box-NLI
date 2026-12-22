@@ -1,0 +1,11 @@
+model: BERT-base
+dataset: SNLI
+study: BERT-base__SNLI__8035f949
+best_validation_accuracy: 0.8776
+best_params:
+  learning_rate: 4.9777038124886604e-05
+  warmup_ratio: 0.07796913153849455
+  epochs: 2
+  weight_decay: 0.01
+  label_smoothing_factor: 0.05
+  gradient_accumulation_steps: 1

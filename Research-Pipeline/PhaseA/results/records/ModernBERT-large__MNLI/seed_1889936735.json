@@ -1,0 +1,102 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "MNLI",
+  "seed": 1889936735,
+  "phase": "A",
+  "report": {
+    "model": "ModernBERT-large",
+    "dataset": "MNLI",
+    "validation_accuracy": 0.9044319918492104,
+    "test_accuracy": 0.9051057770545159,
+    "relaxed_fooling_rate": 0.2008695561401311,
+    "strict_fooling_rate": 0.0852018873439392,
+    "paraphrastic_consistency": 0.9271937604098525,
+    "pattern_accuracy": 0.7991304438598689,
+    "paraphrase_rows": 1894510,
+    "hypotheses": 383184,
+    "chosen_k": 75,
+    "corr_drop_vs_inconsistency_test": 0.2137668416773542,
+    "credibility_scenario": "generalization",
+    "credibility_verdict": "generalization",
+    "distance_crossing_layer": 22,
+    "distance_region": "classifier",
+    "signals_agree": false,
+    "low_cred_group_inconsistent_share": 0.15273827287139793,
+    "high_cred_group_inconsistent_share": 0.05181142177275431,
+    "low_over_high_ratio": 2.9479652872934143,
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion"
+  },
+  "diagnosis": {
+    "model": "ModernBERT-large",
+    "dataset": "MNLI",
+    "credibility_verdict": "generalization",
+    "credibility_scenario": "generalization",
+    "scenario_measured_on": "anomalous_drop rows, held-out test portion",
+    "n_anomalous_rows": 194576,
+    "layer_distance_region": "classifier",
+    "crossing_layer": 22,
+    "signals_agree": false,
+    "note": "The two signals disagree - a valid finding: Layer Distance asks WHERE the representations split, Credibility asks WHERE the paraphrase lands relative to the training data. Disagreement means the inconsistency is multi-dimensional (representation and classifier both contribute).",
+    "phase_b_recommendation": "targeted paraphrase augmentation + fine-tuning (Phase B)",
+    "credibility_groups": {
+      "low_credibility_threshold": 0.5347339340708819,
+      "share_inconsistent_low_group": 0.15273827287139793,
+      "share_inconsistent_high_group": 0.05181142177275431,
+      "n_rows_low_group": 171568,
+      "n_rows_high_group": 1344800,
+      "low_over_high_ratio": 2.9479652872934143,
+      "measured_on": "held-out test portion"
+    }
+  },
+  "k_selection": {
+    "model": "ModernBERT-large",
+    "dataset": "MNLI",
+    "chosen_k": 75,
+    "correlations_on_validation": {
+      "75": 0.2083652356663991
+    },
+    "n_validation_rows": 378142,
+    "n_total_rows": 1894510
+  },
+  "credibility": {
+    "model": "ModernBERT-large",
+    "dataset": "MNLI",
+    "k": 75,
+    "scenario": {
+      "scenario": "generalization",
+      "mean_cred_hypothesis": 0.5887963413248072,
+      "std_cred_hypothesis": 0.05406231911360611,
+      "mean_cred_paraphrase": 0.4554486826587587,
+      "measured_on": "anomalous_drop rows, held-out test portion",
+      "n_rows_measured": 155696
+    },
+    "scenario_all_rows": {
+      "scenario": "within_normal_range",
+      "mean_cred_hypothesis": 0.5888248390925955,
+      "std_cred_hypothesis": 0.05417572590506242,
+      "mean_cred_paraphrase": 0.5759295445411063
+    },
+    "n_anomalous_rows": 194576,
+    "n_anomalous_rows_test": 155696,
+    "anomalous_drop_threshold": 0.07092484463991294,
+    "threshold_measured_on": "all rows - it defines the set an intervention would treat",
+    "mean_drop_consistent_test": 0.009988308168087356,
+    "mean_drop_inconsistent_test": 0.06068768279727698,
+    "share_anomalous_given_inconsistent_test": 0.44106757334612695,
+    "share_anomalous_given_consistent_test": 0.07983599990707413,
+    "phase_a_key_finding_corr_drop_vs_inconsistency_on_test": 0.2137668416773542,
+    "n_rows": 1894510
+  },
+  "layer_distance": {
+    "model": "ModernBERT-large",
+    "dataset": "MNLI",
+    "n_layers": 28,
+    "crossing_layer": 22,
+    "region": "classifier",
+    "n_consistent": 1774712,
+    "n_inconsistent": 119798
+  },
+  "credibility_verdict": "generalization",
+  "needs_phase_b": true,
+  "phase_b_gate_reason": "verdict 'generalization' - augmentation is a data instrument and only 'generalization' says the failure is a data problem"
+}

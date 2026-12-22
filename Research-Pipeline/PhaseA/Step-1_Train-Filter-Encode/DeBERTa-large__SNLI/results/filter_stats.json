@@ -1,0 +1,7 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "SNLI",
+  "total_train_rows": 549367,
+  "kept_correct_rows": 522193,
+  "train_accuracy": 0.9505357984735159
+}

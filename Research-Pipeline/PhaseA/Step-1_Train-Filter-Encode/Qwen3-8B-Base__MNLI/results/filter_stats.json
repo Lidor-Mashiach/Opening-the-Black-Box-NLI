@@ -1,0 +1,7 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "MNLI",
+  "total_train_rows": 392702,
+  "kept_correct_rows": 383129,
+  "train_accuracy": 0.9756227368335277
+}

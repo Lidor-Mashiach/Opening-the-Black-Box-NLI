@@ -1,0 +1,35 @@
+{
+  "dataset": "SNLI",
+  "combo": "RoBERTa-large__SNLI",
+  "phase_a_run": "RoBERTa-large__SNLI_seed_2134331396",
+  "run_seed": 2134331396,
+  "pool_rows": 2528991,
+  "pool_hypotheses": 526847,
+  "budgets": {
+    "RoBERTa-large__SNLI": {
+      "rows_per_arm": {
+        "targeted": 808088,
+        "random": 808088,
+        "oracle": 498151
+      },
+      "primary_budget": 808088,
+      "available_rows": {
+        "targeted": 810496,
+        "random": 808088,
+        "oracle": 498151
+      },
+      "hypotheses_per_arm": {
+        "targeted": 168791,
+        "random": 168791,
+        "oracle": 105640
+      },
+      "hypotheses_targeted": 168791,
+      "hypotheses_without_augmentation": {
+        "targeted": 1061,
+        "random": 1492,
+        "oracle": 1145
+      },
+      "oracle_over_primary": 0.6164563760382532
+    }
+  }
+}

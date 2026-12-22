@@ -1,0 +1,10 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "MNLI",
+  "chosen_k": 75,
+  "correlations_on_validation": {
+    "75": 0.2097148851835451
+  },
+  "n_validation_rows": 370170,
+  "n_total_rows": 1855003
+}

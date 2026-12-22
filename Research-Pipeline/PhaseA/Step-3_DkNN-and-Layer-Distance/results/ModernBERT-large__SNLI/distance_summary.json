@@ -1,0 +1,9 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "SNLI",
+  "n_layers": 28,
+  "crossing_layer": null,
+  "region": null,
+  "n_consistent": 2333938,
+  "n_inconsistent": 163231
+}

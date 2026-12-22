@@ -52,8 +52,8 @@ hypotheses that went on to flip and hypotheses that did not.
 hypotheses whose evaluation paraphrases flipped, the very events RFR then
 counts. It is a reference for selection by observed failure, not the method
 under test, and it is not a ceiling. `targeted` reads the same evaluation
-paraphrases through their Credibility and never looks at whether an answer
-changed.
+paraphrases through their Credibility and does not use the flip label, although
+a flip can itself change the drop.
 
 Each selected hypothesis contributes its paraphrases from the augmentation
 bank, `Datasets/<dataset>/paraphrases/augmentation_bank.csv`, each entering

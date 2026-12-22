@@ -1463,7 +1463,10 @@ own neighbor. Why K is 75: [K Is Fixed at 75](#-k-is-fixed-at-75).
 **The drop, and what counts as anomalous.** `drop = Credibility(hypothesis) - Credibility(paraphrase)`. A positive drop means the paraphrase landed somewhere
 less familiar to the model than its hypothesis did. A drop is anomalous when it
 exceeds the mean plus one standard deviation of all drops for that combination,
-a threshold read off the data, not set by hand.
+a threshold read off the data, not set by hand. Each Credibility counts support
+for the label predicted for that sentence, so when a paraphrase flips, its
+Credibility is computed for a different label than its hypothesis's, and the
+flip itself can change the drop.
 
 **The held-out portion.** A fixed 20 percent of the hypotheses, chosen by a hash
 of their id so that all paraphrases of a hypothesis fall on the same side, form a
@@ -1496,6 +1499,14 @@ paraphrase. Between 85.3 and 94.8 percent of paraphrase rows are consistent in
 every run, so measured over all of them the signal is buried under the
 consistent majority: over all rows the scenario reads `within_normal_range` in
 all 105 runs, whatever the anomalous rows show.
+
+**This choice favors `generalization`.** The rows are selected for a large drop,
+so a low mean credibility is partly built in. In 80 of the 105 runs the
+anomalous-drop threshold is already larger than the standard deviation the
+verdict compares against, and 79 of those 80 return `generalization`. The
+opposite reading, `representation`, is all but ruled out on these rows. The
+verdict is therefore the rule that decides where Phase B runs, not independent
+evidence of what causes the flips.
 
 **The two lenses can disagree, and that is not a failure.** Layer Distance asks
 WHERE the representations separate, Credibility asks WHERE the paraphrase lands
@@ -1742,19 +1753,21 @@ Each selected hypothesis contributes its augmentation paraphrases, each entering
 training as a triple of the original premise, the augmentation paraphrase and
 the original gold label. No new hypothesis is created.
 
-**Selection is by Credibility alone for `targeted`**, never by whether a
-paraphrase actually flipped. Choosing hypotheses that already failed and then
-reporting that they fail less afterward would be a tautology. The question is
-whether the signal identifies vulnerability BEFORE the failure is observed, so
-the targeted set deliberately contains both hypotheses that went on to flip and
-hypotheses that did not.
+**Selection is by Credibility alone for `targeted`**, and it does not use the
+flip label. Choosing hypotheses because they already failed and then reporting
+that they fail less afterward would be a tautology, so the targeted set
+deliberately contains both hypotheses whose paraphrases flipped and hypotheses
+whose paraphrases did not. The separation is not complete, because a flip can
+itself change the drop ([Phase A: Method](#-phase-a-method)). The signal is still not the
+flip under another name: in every run, 47% to 80% of the anomalous held-out rows
+did not flip.
 
 **The oracle is a reference arm that selects on the outcome itself.** It
 augments exactly the hypotheses whose evaluation paraphrases flipped, the very
 events RFR then counts. It is a reference for selection by observed failure,
 not the method under test, and it is not a ceiling. `targeted` reads the same
-evaluation paraphrases through their Credibility and never looks at whether an
-answer changed. Both arms need the trained model run on the evaluation
+evaluation paraphrases through their Credibility and does not use the flip
+label. Both arms need the trained model run on the evaluation
 paraphrases, and `targeted` also needs the representation bank, so what
 separates them is what they read, not when it becomes available.
 
@@ -2026,7 +2039,7 @@ combination that wrote it.
 | results, records, result tables | never deleted | never deleted | never deleted |
 
 **Why the two CSVs are kept.** Phase B does not rebuild them, it READS them.
-`paraphrases_used.csv` is the test set, copied verbatim into every arm so the
+`paraphrases_used.csv` is the evaluation set, copied verbatim into every arm so the
 baseline and all three arms are measured on exactly the hypotheses Phase A
 measured, and the Phase B seal reads its gold labels. `train_correct.csv` holds
 the bank hypotheses, which every arm re-encodes through its own weights. Both
@@ -2325,6 +2338,7 @@ The columns, in the method's own terms:
   mean credibility falls more than one standard deviation below the
   hypotheses', `representation` when it rises more than one standard deviation
   above, `classifier` when it stays within that band while answers still flip.
+  The paraphrases are the held-out rows that showed an anomalous drop.
 - **Low/high flip ratio**: how many times as often the paraphrases of
   low-credibility hypotheses flip as those of the rest (low = below the mean
   minus one standard deviation of hypothesis credibility), on the held-out
@@ -2362,10 +2376,15 @@ Relative depth is the mean crossing layer divided by the number of layers.
   paraphrases of low-credibility hypotheses flip 1.91 to 4.23 times as often
   as the rest (1.81 to 4.23 per run), and the correlation between the
   credibility drop and inconsistency is positive in all 105 runs (0.104 to
-  0.340 per run).
-- **The verdict is `generalization` in 99 of 105 runs.** The other six are
-  `classifier`: all five seeds of DeBERTa-xlarge x MNLI and one seed of
-  ModernBERT-large x SNLI. No run returned `representation`.
+  0.340 per run). The ratio is the cleaner of the two: it groups hypotheses by
+  their own Credibility alone, while a flip can itself change the drop that the
+  correlation uses.
+- **99 of 105 runs qualify for Phase B, with the verdict `generalization`.** The
+  other six are `classifier`: all five seeds of DeBERTa-xlarge x MNLI and one
+  seed of ModernBERT-large x SNLI. The verdict is measured on rows selected for
+  a large drop, which favors `generalization` and all but rules out
+  `representation` ([Phase A: Method](#-phase-a-method)), so this count
+  says where Phase B applies and is not evidence of the cause.
 - **Encoders split in the classifier region, decoders in the reasoning
   region.** 13 of the 15 encoder combinations cross in the upper third. The
   other two, BERT-base x SNLI (layer 6 of 12) and DeBERTa-large x SNLI (16 of
@@ -2380,8 +2399,8 @@ Relative depth is the mean crossing layer divided by the number of layers.
 ## 🔨 Phase B: The Intervention
 
 Three arms continue training each eligible seed's Phase A model on added
-paraphrases of the hypotheses they select, and all are measured on Phase A's
-own test set:
+paraphrases of the hypotheses they select, and all are measured on the same
+evaluation paraphrases as Phase A, which reword training hypotheses:
 
 - **targeted**: hypotheses whose paraphrases showed an anomalous credibility
   drop. The claim.
@@ -2440,7 +2459,7 @@ as a share of random's RFR. Differences are computed before rounding.
 flipped, the very events RFR counts. It is therefore a reference for selection
 by observed failure, not the method under test, and it is not a ceiling
 either. Targeted reads the same paraphrases through Credibility alone and
-never looks at whether an answer changed.
+does not use the flip label.
 
 **Its size is not matched.** Targeted and random are held to the same row
 count, while the oracle keeps the rows its own selection yields, which is fewer in
@@ -2538,7 +2557,8 @@ Yes. At an equal number of added rows, augmenting the hypotheses Credibility
 flags beats augmenting random ones in all 20 eligible combinations (sign test
 p = 1.9e-06) and in all 99 seeds, by 0.51 to 2.07 points of RFR (4.6% to 13.0%
 relative to random), with test accuracy within -0.008 to +0.017 of the
-baseline.
+baseline. Selection and evaluation use the same training hypotheses, so gains on
+unseen hypotheses were not tested ([Limitations](#-limitations)).
 
 ---
 
@@ -2561,8 +2581,8 @@ The finding is not a residue of 2019-era pretraining.
 
 **Architecture: encoders to decoders.** The decoders cross in the middle
 third in all six combinations, the encoders in the upper third in 13 of 15.
-Credibility predicts inconsistency in both, the verdict is `generalization` in
-every decoder run, and targeted beats random in all six decoder combinations.
+Credibility predicts inconsistency in both, every decoder run qualifies for
+Phase B, and targeted beats random in all six decoder combinations.
 The decoders reach the highest ANLI accuracy in the study, 0.715 and 0.712.
 
 **Family: Qwen3-8B-Base against Mistral-7B-v0.3.** Both cross in the middle
@@ -2661,6 +2681,23 @@ same (0.188 to 0.194 against 0.185 to 0.194).
   chosen by it lowers the fooling rate more than random data of the same size.
   Neither shows that the neighborhoods Credibility reads are what makes a
   paraphrase flip.
+- **Gains on unseen hypotheses were not tested.** Selection and evaluation use
+  the same training hypotheses, and targeted is chosen from the evaluation
+  paraphrases that RFR is then measured on. The added paraphrases never repeat
+  an evaluation paraphrase of the same hypothesis, and the comparison with
+  random is even: the same number of hypotheses, the same number of added rows
+  and the same evaluation set. RFR covers every evaluated hypothesis, of which
+  each run's targeted selection takes 19% to 41%. Whether the advantage carries
+  over to hypotheses outside this set is not known.
+- **The verdict favors `generalization` by construction.** It is measured on
+  rows selected for a large drop, and over all rows the scenario reads
+  `within_normal_range` in all 105 runs ([Phase A: Method](#-phase-a-method)). It
+  decides which runs enter Phase B and does not enter the comparison between
+  the arms.
+- **The drop is not fully independent of the flip.** A paraphrase's Credibility
+  is computed for its own predicted label, so a flip can change the drop. This
+  touches the correlation and the targeted selection. It does not touch the
+  low/high flip ratio, whose groups depend on the hypothesis alone.
 - **One remedy, one schedule.** Phase B tests one data-side remedy, trained with
   one fixed schedule, one epoch at 0.2 of the tuned learning rate, so whether
   other schedules would widen or narrow the gaps is not known. Where the verdict

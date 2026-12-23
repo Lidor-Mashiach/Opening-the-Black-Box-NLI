@@ -215,7 +215,7 @@ predictions survive paraphrasing, do not locate across layers where a
 paraphrase separates from its hypothesis, and do not change training. [Sitawarin and
 Wagner (2019)](https://doi.org/10.1109/SPW.2019.00014) and [AdvKnn](https://arxiv.org/abs/1911.06591)
 (Li et al., 2019) reuse K = 75 in their own DkNN work, and [Xiong et al.
-(2023)](https://proceedings.neurips.cc/paper_files/paper/2023/file/d826f5aadb26db488b8686097ceea2d1-Paper-Conference.pdf) report that performance first improves with the
+(2023)](https://proceedings.neurips.cc/paper_files/paper/2023/hash/d826f5aadb26db488b8686097ceea2d1-Abstract-Conference.html) report that performance first improves with the
 neighbor count and then deteriorates once the neighborhood stops being local.
 [Ulanovski, Blyachman and Bechler-Speicher
 (2026)](https://neurips.cc/virtual/2026/poster/150649) show that adding the
@@ -296,7 +296,7 @@ two decoders, Adafactor ([Shazeer and Stern,
 Optuna ([Akiba, Sano, Yanase, Ohta and Koyama,
 2019](https://arxiv.org/abs/1907.10902)), with the TPE sampler ([Bergstra,
 Bardenet, Bengio and Kégl,
-2011](https://proceedings.nips.cc/paper_files/paper/2011/file/86e8f7ab32cfd12577bc2619bc635690-Paper.pdf))
+2011](https://proceedings.nips.cc/paper_files/paper/2011/hash/86e8f7ab32cfd12577bc2619bc635690-Abstract.html))
 and a median stopping rule ([Golovin, Solnik, Moitra, Kochanski, Karro and
 Sculley, 2017](https://research.google/pubs/pub46180/))
 ([Part VII](#-part-vii-tuning-as-run)).
@@ -2861,7 +2861,7 @@ CUDA 13.0 build. The minimum versions the code requires are in
 
 **Large language models and NLI**
 
-- Brown et al. (2020). *Language Models are Few-Shot Learners.* NeurIPS 2020, 1877-1901. [proceedings.neurips.cc](https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf) (GPT-3)
+- Brown et al. (2020). *Language Models are Few-Shot Learners.* NeurIPS 2020, 1877-1901. [proceedings.neurips.cc](https://proceedings.neurips.cc/paper_files/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html) (GPT-3)
 - Madaan, Esiobu, Stenetorp, Plank and Hupkes (2025). *Lost in Inference: Rediscovering the Role of Natural Language Inference for Large Language Models.* NAACL 2025, 9229-9242. [aclanthology.org/2025.naacl-long.466](https://aclanthology.org/2025.naacl-long.466/)
 - Yousefiramandi and Cooney (2026). *Fine-Tuning Causal LLMs for Text Classification: Embedding-Based vs. Instruction-Based Approaches.* arXiv preprint. [arXiv:2512.12677](https://arxiv.org/abs/2512.12677)
 

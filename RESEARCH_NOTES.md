@@ -2759,6 +2759,21 @@ same (0.188 to 0.194 against 0.185 to 0.194).
   flip ratio over all the hypotheses differs from the reported one by less than
   0.03
   ([`diagnosis_80_and_100.csv`](Research-Pipeline/Flip-Analysis/results/diagnosis_80_and_100.csv)).
+- **The threshold of one standard deviation.** Phase A uses it in three places,
+  and each was repeated with 0.5 to 2 standard deviations, from the saved
+  results
+  ([`check_thresholds.py`](Research-Pipeline/Flip-Analysis/check_thresholds.py)).
+  The low/high flip ratio is above 1 in all 21 combinations at every value,
+  from 1.81 to 6.12, and in each of them it grows as the threshold becomes
+  stricter
+  ([`threshold_flip_ratio.csv`](Research-Pipeline/Flip-Analysis/results/threshold_flip_ratio.csv)).
+  From 0.75 to 2, no combination crosses in the lower third of the network. At
+  0.5, three do
+  ([`threshold_crossing_layer.csv`](Research-Pipeline/Flip-Analysis/results/threshold_crossing_layer.csv)).
+  Both are on seed 2134331396. The rule that decides which runs enter Phase B is
+  the part that does depend on the value: 105 of the 105 runs enter at 0.75, 99
+  at 1 and 57 at 2
+  ([`threshold_phase_b_rule.csv`](Research-Pipeline/Flip-Analysis/results/threshold_phase_b_rule.csv)).
 - **Hypotheses with fewer than five paraphrases.** RFR counts a hypothesis with
   any flip, so it can depend on how many paraphrases a hypothesis has. On seed
   2134331396, counting only the hypotheses with exactly five lowers RFR by 0.14

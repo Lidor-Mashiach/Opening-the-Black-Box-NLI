@@ -6,7 +6,8 @@ flips. It runs after Phase A, trains nothing and uses no GPU. The findings are
 in [What the Flips Look Like](../../RESEARCH_NOTES.md#-what-the-flips-look-like).
 
 Everything here is on seed 2134331396, the fifth and last of each combination,
-since a run keeps its row-level files only until the next seed starts.
+since a run keeps its row-level files only until the next seed starts. The one
+exception is `threshold_phase_b_rule.csv`, which covers all 105 runs.
 
 ---
 
@@ -17,6 +18,7 @@ since a run keeps its row-level files only until the next seed starts.
 | [`export_predictions.py`](export_predictions.py) | Collects the predictions, the anomalous drops and the Credibility of all 21 combinations into one file. It checks each combination against its seed record and writes nothing if one value does not match |
 | [`Predictions-Export.zip`](Predictions-Export.zip) | That file. It holds IDs and numbers, without sentences |
 | [`analyze_flips.py`](analyze_flips.py) | Builds the eight tables of `results/` from the export and the evaluation banks |
+| [`check_thresholds.py`](check_thresholds.py) | Repeats the three uses of the one-standard-deviation threshold in Phase A with 0.5 to 2 standard deviations |
 | [`count_truncation.py`](count_truncation.py) | Counts the training pairs that are longer than the maximum input length of each model |
 | [`results/`](results) | The tables |
 
@@ -26,6 +28,7 @@ since a run keeps its row-level files only until the next seed starts.
 
 ```bash
 python Research-Pipeline/Flip-Analysis/analyze_flips.py       # the eight tables, about a minute
+python Research-Pipeline/Flip-Analysis/check_thresholds.py    # the three threshold tables, seconds
 python Research-Pipeline/Flip-Analysis/count_truncation.py    # truncation.csv, several minutes
 python Research-Pipeline/Flip-Analysis/export_predictions.py  # rebuilds the export, a few minutes
 ```
@@ -33,6 +36,7 @@ python Research-Pipeline/Flip-Analysis/export_predictions.py  # rebuilds the exp
 | Script | What it needs |
 |--------|---------------|
 | `analyze_flips.py` | The export, which is here, and the three evaluation banks in their place in [`Datasets/`](../../Datasets/README.md) |
+| `check_thresholds.py` | The export, the layer profiles of Phase A Step-3 and the seed records, all in git |
 | `count_truncation.py` | The evaluation banks, and the tokenizers of the seven models in `Models/raw/` |
 | `export_predictions.py` | The evaluation banks, and `paraphrase_predictions.csv` and `credibility.csv` of a finished Phase A on seed 2134331396. Both have a row per paraphrase and are not in git, so the export makes the analysis possible without them |
 
@@ -50,6 +54,9 @@ python Research-Pipeline/Flip-Analysis/export_predictions.py  # rebuilds the exp
 | [`diagnosis_80_and_100.csv`](results/diagnosis_80_and_100.csv) | combination | The flip ratio and the correlation of the drop with flips, on the reported 80% of the hypotheses and on all of them |
 | [`arm_overlap.csv`](results/arm_overlap.csv) | combination | The hypotheses that targeted and oracle select, and how many are in both |
 | [`examples.csv`](results/examples.csv) | paraphrase | Six hypotheses, two from each corpus, each with one paraphrase from the evaluation bank that flips and one that does not, and the predictions of the seven models |
+| [`threshold_flip_ratio.csv`](results/threshold_flip_ratio.csv) | combination and threshold | The flip ratio, and the share of hypotheses that count as low Credibility |
+| [`threshold_crossing_layer.csv`](results/threshold_crossing_layer.csv) | combination and threshold | The crossing layer, and its third of the network |
+| [`threshold_phase_b_rule.csv`](results/threshold_phase_b_rule.csv) | threshold | How many of the 105 runs enter Phase B |
 | [`truncation.csv`](results/truncation.csv) | combination | The pairs that are longer than the maximum input length |
 
 ---

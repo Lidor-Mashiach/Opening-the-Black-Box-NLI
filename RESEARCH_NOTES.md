@@ -91,6 +91,7 @@ The full answers are in
 - [🧭 How to Read This Part](#-how-to-read-this-part)
 - [🎨 The Study in One Figure](#-the-study-in-one-figure)
 - [🔬 Phase A: The Diagnosis](#-phase-a-the-diagnosis)
+- [🔄 What the Flips Look Like](#-what-the-flips-look-like)
 - [🔨 Phase B: The Intervention](#-phase-b-the-intervention)
 - [❓ Answers to the Research Questions](#-answers-to-the-research-questions)
 - [🧭 Answers by Axis](#-answers-by-axis)
@@ -123,14 +124,14 @@ Every study of semantic inconsistency in NLI reviewed for this project measures
 the SIZE of the problem, at the model's output. Where a source is named, it is
 named broadly, as biased training data or the model's opaque internal
 procedures (Arakelyan, 2025).
-**None of them looks inside the model's layers to find where the inconsistency
-arises.** Does the inconsistency already
+**None of them looks inside the layers of a model fine-tuned for NLI to find
+where the inconsistency arises.** Does the inconsistency already
 exist inside the model's representations, or does the model represent the
-paraphrase and the hypothesis alike and only the final decision differs? That
-distinction matters practically: a representation problem calls for better
-pretraining or richer training data, while a decision-boundary problem calls
-for calibration or regularization instead. Conflating the two means guessing at
-the fix.
+paraphrase and the hypothesis alike and only the final decision differs? The
+answer tells what kind of failure this is: if the two representations separate
+early, the model already treats two sentences with the same meaning as
+different, and if they separate late, they part only close to the decision. The
+output alone does not show which of the two happens.
 
 This study answers that question by adapting **Deep k-Nearest Neighbors**
 (Papernot and McDaniel, 2018) to semantic inconsistency in Natural Language
@@ -186,7 +187,11 @@ sensitive to minor, meaning-preserving surface variations: they generate
 rewordings under the condition that the original and the reworded hypothesis
 entail each other, and report average performance degradations of 12.92% and
 23.71% in- and out-of-domain. Their Relaxed and Strict Fooling Rates are this
-study's headline metrics. [Srikanth, Carpuat and Rudinger
+study's headline metrics. [Verma, Lal, Sinha, Van Durme and Poliak
+(2023)](https://aclanthology.org/2023.acl-short.76/) find that models change their
+predictions on 8% to 16% of manually verified paraphrased examples. [Jang, Kwon
+and Lukasiewicz (2021)](https://arxiv.org/abs/2108.06665) show that training on
+paraphrase identification as a second task makes predictions more consistent. [Srikanth, Carpuat and Rudinger
 (2024)](https://aclanthology.org/2024.tacl-1.63/) ask how often errors in natural
 language reasoning are due to paraphrastic variability and define
 Paraphrastic Consistency. [SpaceNLI](https://aclanthology.org/2023.naloma-1.2/)
@@ -197,8 +202,11 @@ Last (2025)](https://aclanthology.org/2025.emnlp-main.1152/) test transitive
 self-consistency without gold labels, at the output. Credibility shares the
 property of needing no gold label, but reads the model's layers. All of
 these measure HOW OFTEN a model is inconsistent. None of them looks inside the
-model to ask where the inconsistency comes from, which is the question this
-study adds.
+model to ask where the inconsistency comes from. [Han, Rizk and Santosh
+(2026)](https://arxiv.org/abs/2604.01639) do look inside the model, but at large
+language models that solve math word problems, and find that answers that flip
+diverge at earlier layers than answers that do not. Where in a model fine-tuned
+for NLI the inconsistency arises is the question this study adds.
 
 **Deep k-Nearest Neighbors.** [Papernot and McDaniel
 (2018)](https://arxiv.org/abs/1803.04765) introduced DkNN to make deep networks
@@ -212,7 +220,12 @@ belonging to the predicted class. Their use is interpretation: the drop in
 conformity when a word is removed ranks that word's importance, and on SNLI
 they read only the two fully connected layers. They do not measure whether NLI
 predictions survive paraphrasing, do not locate across layers where a
-paraphrase separates from its hypothesis, and do not change training. [Sitawarin and
+paraphrase separates from its hypothesis, and do not change training. [Rajani,
+Krause, Yin, Niu, Socher and Xiong (2020)](https://arxiv.org/abs/2010.09030) search
+for the neighbors of NLI examples in the last layer alone. They use them to find
+spurious associations and mislabeled training examples, and to replace
+predictions that have low confidence. They do not measure consistency under
+paraphrasing or compare layers either. [Sitawarin and
 Wagner (2019)](https://doi.org/10.1109/SPW.2019.00014) and [AdvKnn](https://arxiv.org/abs/1911.06591)
 (Li et al., 2019) reuse K = 75 in their own DkNN work, and [Xiong et al.
 (2023)](https://proceedings.neurips.cc/paper_files/paper/2023/hash/d826f5aadb26db488b8686097ceea2d1-Abstract-Conference.html) report that performance first improves with the
@@ -227,8 +240,11 @@ inconsistency in deep models, among them opaque internal procedures and biases
 in the training data, and proposes ways to detect and mitigate it. Phase B is a
 mitigation of that kind, through training data. The data-side repairs in the
 reviewed work choose what to add by the phenomenon under study or by the data
-itself. Phase B chooses which hypotheses to augment by a signal read inside the
-model. No work reviewed here applies DkNN to NLI inconsistency. This study adapts it, with one stated change to the credibility
+itself. [Swayamdipta et al. (2020)](https://aclanthology.org/2020.emnlp-main.746/)
+read a signal from the model during training, its confidence in the true class
+and how much it varies, to tell which training examples contribute most to
+generalization. Phase B chooses which hypotheses to augment by a signal read from
+the layers of the trained model. No work reviewed here applies DkNN to NLI inconsistency. This study adapts it, with one stated change to the credibility
 definition ([Evaluation Metrics](#-evaluation-metrics)).
 
 **The NLI corpora.** [SNLI](https://aclanthology.org/D15-1075/) (Bowman,
@@ -318,6 +334,10 @@ Sculley, 2017](https://research.google/pubs/pub46180/))
 | Yousefiramandi and Cooney (2026) | Last-token pooling with a linear head, for classification with a causal LLM |
 | Dror, Baumer, Shlomov and Reichart (2018) | Matching each statistical test to the measure and the data design |
 | McCoy et al. (2019), Glockner et al. (2018), Naik et al. (2018), Richardson et al. (2020) | Context only. They establish that benchmark accuracy hides brittle behavior, and no method or metric is taken from them |
+| Verma et al. (2023), Jang, Kwon and Lukasiewicz (2021) | Context only. The size of paraphrase inconsistency in NLI, and a repair by a second training task. Not used |
+| Han, Rizk and Santosh (2026) | Context only. A look inside the layers at flips under rewording, in LLMs on math problems |
+| Rajani et al. (2020) | Context only. Nearest neighbors for NLI models, in the last layer alone |
+| Swayamdipta et al. (2020) | Context only. Judging training examples by a signal from the model, during training |
 | Wu and Last (2025) | Context only. A consistency measure without gold labels, read at the output. Not used |
 | Arakelyan (2025) | Context only. The framing of reasoning inconsistency and its mitigation, which Phase B pursues through training data |
 | Gururangan et al. (2018), Poliak et al. (2018), Rudinger, May and Van Durme (2017) | Context only. Known biases of the corpora, cited in [Ethics and Intended Use](#-ethics-and-intended-use) |
@@ -888,7 +908,10 @@ toward the expected answer? It does neither, for these reasons.
 - **Train split only.** Both banks paraphrase train hypotheses and nothing
   else. No validation or test sentence is ever paraphrased, so the banks carry
   no information from the held-out splits, and training on them in Phase B is
-  ordinary data augmentation of the training set.
+  ordinary data augmentation of the training set. Phase B needs this as well: it
+  selects hypotheses by their evaluation paraphrases and adds their augmentation
+  paraphrases to the training data. The cost is that consistency is measured on
+  examples that the model was trained on.
 - **Independent of the models under study.** The generator and the verifier
   are fixed public models, and neither is one of the seven. The banks are built
   once, and their construction reads no study model, so no study model's
@@ -1470,7 +1493,8 @@ validation portion, and it is simply left out of the reported numbers.
 paraphrase's representation, at every layer. The consistent group's mean plus
 one standard deviation, per layer, is the threshold, and the first layer
 (counted from 1) where the INCONSISTENT group's mean distance crosses it is the
-crossing layer. It is mapped to a region by relative depth: up to L/3
+crossing layer. Layer 1 is the first transformer block, and the embedding layer
+is not counted, here and in Credibility. It is mapped to a region by relative depth: up to L/3
 `representation`, up to 2L/3 `reasoning`, above that `classifier`.
 
 **The verdict.** Credibility decides it, from the mean credibility of the
@@ -1851,6 +1875,8 @@ exactly zero casts no vote. This is the REPLICABILITY check. It asks whether the
 direction holds independently of any one combination, and it is reported
 beside the per-seed tests rather than instead of them, since on its own it
 discards both the effect sizes and the paired structure of the data.
+Combinations that share a model are not independent, so the test is repeated
+with one vote per model, the mean gain over its corpora.
 
 Method, inputs and functions:
 [`PhaseB/Step-4_Significance/README.md`](Research-Pipeline/PhaseB/Step-4_Significance/README.md).
@@ -2243,7 +2269,10 @@ few trials that failed or were interrupted (0 to 9 per cell).
 | Mistral-7B-v0.3 x ANLI | 0.6944 | 77 | 34 | 37 |
 
 - **No cell reached the budget of 100 completed trials.** The searches ended
-  between 30 and 91 completed trials.
+  between 30 and 91 completed trials. For DeBERTa-xlarge, ModernBERT-large,
+  Qwen3-8B-Base and Mistral-7B-v0.3 they were stopped by hand before the budget
+  was used, once the best validation accuracy changed little from trial to
+  trial.
 - The two added encoders prune far more than the decoders: DeBERTa-xlarge and
   ModernBERT-large completed 7.5% to 16.3% of their attempts, the decoders
   44.2% to 48.2%.
@@ -2387,6 +2416,103 @@ Relative depth is the mean crossing layer divided by the number of layers.
 
 ---
 
+## 🔄 What the Flips Look Like
+
+RFR says how many hypotheses have a flip. This section looks at the flips
+themselves, over all seven models and three corpora. It is on seed 2134331396,
+the last of each combination, whose predictions are kept row by row. The
+tables and the code are in
+[`Flip-Analysis/`](Research-Pipeline/Flip-Analysis/README.md). Every number in
+the tables is a mean over the seven models.
+
+**From which label to which label.** The share of all the flips of a corpus
+([`label_transitions.csv`](Research-Pipeline/Flip-Analysis/results/label_transitions.csv)):
+
+| From | To | SNLI | MNLI | ANLI |
+|---|---|---:|---:|---:|
+| entailment | neutral | 28.2% | 34.0% | 22.2% |
+| entailment | contradiction | 7.5% | 6.3% | 11.7% |
+| neutral | entailment | 25.3% | 17.6% | 19.1% |
+| neutral | contradiction | 19.4% | 15.4% | 11.9% |
+| contradiction | entailment | 7.9% | 5.8% | 15.0% |
+| contradiction | neutral | 11.7% | 21.0% | 20.2% |
+
+- **Most flips go to or from `neutral`.** Direct changes between `entailment`
+  and `contradiction` are 15.4% of the flips on SNLI, 12.0% on MNLI and 26.7%
+  on ANLI.
+- **The largest group on every corpus is from `entailment` to `neutral`.**
+
+**After which rewording.** Each paraphrase is classified by fixed rules on its
+words, with no language model, and it can be of several kinds. The ratio
+compares paraphrases of the same hypothesis only: how often those of this kind
+flip, divided by how often the others do (the Mantel-Haenszel risk ratio of
+Mantel and Haenszel, 1959, with each hypothesis as a stratum). So it does not
+depend on some hypotheses being harder than others. The last column counts the
+combinations in which the ratio is above 1
+([`rewording_types.csv`](Research-Pipeline/Flip-Analysis/results/rewording_types.csv), and
+[`rewording_types_by_model.csv`](Research-Pipeline/Flip-Analysis/results/rewording_types_by_model.csv)
+for each model).
+
+| Rewording | Share in SNLI | MNLI | ANLI | Ratio in SNLI | MNLI | ANLI | Above 1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| At most a third of the content words kept | 25.7% | 28.9% | 13.1% | 1.60 | 1.41 | 1.42 | 21 of 21 |
+| At least two thirds of the content words kept | 43.0% | 28.3% | 53.8% | 0.61 | 0.65 | 0.67 | 0 of 21 |
+| The kept content words in another order | 25.5% | 33.9% | 44.5% | 1.12 | 1.09 | 1.25 | 21 of 21 |
+| A negation word where the hypothesis has none | 0.6% | 2.7% | 1.7% | 1.37 | 1.29 | 1.34 | 21 of 21 |
+| No negation word where the hypothesis has one | 0.6% | 6.4% | 3.4% | 1.26 | 1.30 | 1.31 | 21 of 21 |
+| Quantity words changed | 5.2% | 18.7% | 13.5% | 1.13 | 1.21 | 1.26 | 21 of 21 |
+| More than 1.25 times as long, in words | 26.5% | 20.8% | 28.2% | 1.10 | 1.20 | 1.17 | 21 of 21 |
+| Less than 0.8 times as long, in words | 6.7% | 8.0% | 5.4% | 1.14 | 0.97 | 1.03 | 13 of 21 |
+
+- **The amount of wording that changes matters most.** A paraphrase that keeps
+  at most a third of the content words flips 1.41 to 1.60 times as often as the
+  other paraphrases of the same hypothesis. One that keeps at least two thirds
+  flips 0.61 to 0.67 times as often. Both hold in all 21 combinations.
+- **Adding or removing a negation word raises flips**, by 1.26 to 1.37 times,
+  also in all 21. A change of word order or of quantity words has a smaller
+  effect, 1.09 to 1.26 times.
+- **This does not separate the model from the paraphrase.** A paraphrase that
+  changes more words may also move further from the meaning. The analysis shows
+  where flips are common, not whether the model or the paraphrase is at fault.
+
+**How many models the same paraphrase flips.** Among the paraphrases that were
+tested on all seven models and flipped at least one
+([`flips_shared_by_models.csv`](Research-Pipeline/Flip-Analysis/results/flips_shared_by_models.csv)):
+
+| Models that flip | SNLI | MNLI | ANLI |
+|---:|---:|---:|---:|
+| 1 | 48.1% | 55.8% | 55.0% |
+| 2 | 18.7% | 19.8% | 19.8% |
+| 3 | 11.0% | 10.7% | 10.9% |
+| 4 | 7.8% | 6.4% | 6.6% |
+| 5 | 5.9% | 3.9% | 4.2% |
+| 6 | 4.9% | 2.3% | 2.4% |
+| 7 | 3.6% | 1.1% | 1.1% |
+
+- **About half of these paraphrases flip a single model**, and 1.1% to 3.6%
+  flip all seven. Many flips are therefore specific to one model, and a small
+  part is common to all of them.
+
+**Examples.** Six hypotheses, two from each corpus, each with one paraphrase
+that flips some of the seven models and one that flips none. The premises and
+the hypotheses are from the training splits of the corpora, and all the
+paraphrases are from the evaluation banks. No sentence was edited. The examples
+were chosen by hand among paraphrases that keep the meaning, and all seven models
+classify the hypotheses correctly. In parentheses are the gold label and the
+predictions of the seven models
+([`examples.csv`](Research-Pipeline/Flip-Analysis/results/examples.csv), with the `pair_id` of each):
+
+| Corpus | Premise | Hypothesis | A paraphrase that flips | A paraphrase that does not |
+|---|---|---|---|---|
+| SNLI | A girl suns herself on a red blanket. | A girl is outdoors in the sunshine. (entailment) | Outside in the sunshine, a girl is spotted. (4 neutral, 3 entailment) | In the sun, a girl is outside. (7 entailment) |
+| SNLI | Little girl brushing her teeth. | A little girl is brushing her teeth in the bathroom. (neutral) | In the bathroom, a little girl is seen brushing her teeth. (5 neutral, 2 entailment) | A little girl is in the bathroom brushing her teeth. (7 neutral) |
+| MNLI | I am a nonsmoker and allergic to cigarette smoke. | I can not smoke due to an allergy to cigarette smoke. (entailment) | My allergy to cigarette smoke prevents me from smoking. (5 entailment, 2 neutral) | I am unable to smoke due to my cigarette smoke allergy. (7 entailment) |
+| MNLI | On the other hand, they don't want to make it too easy. | They want this to be as hard as possible. (contradiction) | They are focused on making this as challenging as possible. (4 contradiction, 2 neutral, 1 entailment) | The objective is to make this as difficult as possible. (7 contradiction) |
+| ANLI | U.S. light crude was trading erratically on the New York Mercantile Exchange, hitting \$44.50 a barrel before easing back a bit to \$44.10, still a gain of \$1.27. | The price of US light crude isn't static (entailment) | The worth of US light crude is not fixed. (5 entailment, 2 neutral) | The value of US light crude is not stagnant. (7 entailment) |
+| ANLI | Ahern, who was travelling to Tokyo for an EU-Japan summit yesterday, will consult with other EU leaders about the election of the EU commission president. | The EU commission has no president. (contradiction) | The EU commission lacks a president. (5 contradiction, 1 neutral, 1 entailment) | The EU commission does not have a president. (7 contradiction) |
+
+---
+
 ## 🔨 Phase B: The Intervention
 
 Three arms continue training each eligible seed's Phase A model on added
@@ -2441,6 +2567,14 @@ as a share of random's RFR. Differences are computed before rounding.
 - **And in every seed.** In all 99 seeds targeted ends below random, by 0.43
   to 2.30 points, with an exact McNemar p of at most 3.8e-10 and a 95%
   bootstrap interval (10,000 resamples) entirely below zero.
+- **With one vote per model**, targeted is better in all seven models,
+  p = 0.016. The mean gain of a model is 0.70 to 1.77 points.
+- **Most of the improvement comes from adding paraphrases at all.** Random
+  itself removes 7.7 points on average. What Credibility adds is the choice of
+  hypotheses, with the same amount of data.
+- **The depth of the separation is not linked to the repair.** Targeted removes
+  41.8% of the baseline RFR on average in the 40 runs that cross in the middle
+  third, and 41.2% in the 59 that cross in the upper third.
 - **Against the untouched baseline**, targeted is lower in all 99 seeds,
   significant in every one.
 
@@ -2479,7 +2613,10 @@ every combination, 46% to 97% of targeted's:
 | Mistral-7B-v0.3 x MNLI | 559,189 | 347,704 | 0.62 | -0.74 pts |
 | Mistral-7B-v0.3 x ANLI | 236,049 | 143,905 | 0.61 | -0.75 pts |
 
-Row counts are five-seed means (four for ModernBERT-large x SNLI).
+Row counts are five-seed means (four for ModernBERT-large x SNLI). The size
+follows from the definition of each arm: in 97 of the 99 runs, fewer hypotheses
+have a flip than an anomalous drop. The number of hypotheses that flipped is
+given, so the oracle cannot be matched to the other two.
 
 - **Targeted ends below the oracle in 16 of 20 combinations.** The oracle is
   lower in four, all on ANLI: RoBERTa-large, DeBERTa-large, DeBERTa-xlarge and
@@ -2494,6 +2631,10 @@ Row counts are five-seed means (four for ModernBERT-large x SNLI).
   outperforming knowledge of the outcome. What it does show is that the arm
   selected by Credibility, with no access to the outcome, ends at most 1.14
   points above the outcome-selected arm, and below it in 16 combinations.
+- **The two selections overlap.** On seed 2134331396, in the 19 combinations
+  that ran Phase B on it, targeted includes 59% to 78% of the hypotheses that
+  the oracle selects, while it takes 21% to 39% of all the evaluated
+  hypotheses ([`arm_overlap.csv`](Research-Pipeline/Flip-Analysis/results/arm_overlap.csv)).
 
 ### 📏 Secondary metrics and the accuracy guardrail
 
@@ -2612,6 +2753,27 @@ same (0.188 to 0.194 against 0.185 to 0.194).
   flipping pairs never cross the distance threshold, so it has no crossing
   layer and no region. That combination's crossing layer and Phase B results
   are over its other four seeds.
+- **The 20 percent that is left out gives the same picture.** In all 105 runs,
+  the correlation between the drop and flips on the validation portion differs
+  from the reported one by less than 0.025. On seed 2134331396, the low/high
+  flip ratio over all the hypotheses differs from the reported one by less than
+  0.03
+  ([`diagnosis_80_and_100.csv`](Research-Pipeline/Flip-Analysis/results/diagnosis_80_and_100.csv)).
+- **Hypotheses with fewer than five paraphrases.** RFR counts a hypothesis with
+  any flip, so it can depend on how many paraphrases a hypothesis has. On seed
+  2134331396, counting only the hypotheses with exactly five lowers RFR by 0.14
+  to 0.50 points
+  ([`rfr_by_paraphrase_count.csv`](Research-Pipeline/Flip-Analysis/results/rfr_by_paraphrase_count.csv)).
+- **Inputs longer than the limit.** The encoders read at most 128 tokens and
+  the decoders 256. These limits cut no training pair on SNLI and fewer than
+  0.3% on MNLI. On ANLI, whose premises are longer, they cut 5.3% to 6.3% of
+  the pairs in the encoders and 0.03% in the decoders. In nearly all of these
+  pairs the encoders lose only the end of the premise. The counts are over the
+  training pairs in the evaluation banks
+  ([`truncation.csv`](Research-Pipeline/Flip-Analysis/results/truncation.csv)).
+- **105 runs, 97 distinct Phase A models.** 19 combinations are trained with
+  five seeds each, 95 models, and the two published checkpoints are one model
+  each.
 - **Zero spread on the published checkpoints.** RoBERTa-large x MNLI and
   DeBERTa-large x MNLI load the same published weights on every seed, and
   every Phase A number for them is identical across the five seeds (standard
@@ -2793,10 +2955,13 @@ CUDA 13.0 build. The minimum versions the code requires are in
 - Arakelyan (2025). *Reasoning Inconsistencies and How to Mitigate Them in Deep Learning.* PhD thesis, University of Copenhagen. [arXiv:2504.02577](https://arxiv.org/abs/2504.02577)
 - Arakelyan, Liu and Augenstein (2024). *Semantic Sensitivities and Inconsistent Predictions: Measuring the Fragility of NLI Models.* EACL 2024, 432-444. [aclanthology.org/2024.eacl-long.27](https://aclanthology.org/2024.eacl-long.27/)
 - Glockner, Shwartz and Goldberg (2018). *Breaking NLI Systems with Sentences that Require Simple Lexical Inferences.* ACL 2018, 650-655. [aclanthology.org/P18-2103](https://aclanthology.org/P18-2103/)
+- Han, Rizk and Santosh (2026). *Fragile Reasoning: A Mechanistic Analysis of LLM Sensitivity to Meaning-Preserving Perturbations.* arXiv preprint. [arXiv:2604.01639](https://arxiv.org/abs/2604.01639)
+- Jang, Kwon and Lukasiewicz (2021). *Accurate, yet Inconsistent? Consistency Analysis on Language Understanding Models.* arXiv preprint. [arXiv:2108.06665](https://arxiv.org/abs/2108.06665)
 - McCoy, Pavlick and Linzen (2019). *Right for the Wrong Reasons: Diagnosing Syntactic Heuristics in Natural Language Inference.* ACL 2019, 3428-3448. [aclanthology.org/P19-1334](https://aclanthology.org/P19-1334/)
 - Naik, Ravichander, Sadeh, Rose and Neubig (2018). *Stress Test Evaluation for Natural Language Inference.* COLING 2018, 2340-2353. [aclanthology.org/C18-1198](https://aclanthology.org/C18-1198/)
 - Richardson, Hu, Moss and Sabharwal (2020). *Probing Natural Language Inference Models through Semantic Fragments.* AAAI 2020, 8713-8721. [doi.org/10.1609/aaai.v34i05.6397](https://doi.org/10.1609/aaai.v34i05.6397)
 - Srikanth, Carpuat and Rudinger (2024). *How Often Are Errors in Natural Language Reasoning Due to Paraphrastic Variability?* Transactions of the Association for Computational Linguistics 12, 1143-1162. [aclanthology.org/2024.tacl-1.63](https://aclanthology.org/2024.tacl-1.63/)
+- Verma, Lal, Sinha, Van Durme and Poliak (2023). *Evaluating Paraphrastic Robustness in Textual Entailment Models.* ACL 2023, Short Papers, 880-892. [aclanthology.org/2023.acl-short.76](https://aclanthology.org/2023.acl-short.76/)
 - Wu and Last (2025). *Transitive Self-Consistency Evaluation of NLI Models without Gold Labels.* EMNLP 2025, 22626-22642. [aclanthology.org/2025.emnlp-main.1152](https://aclanthology.org/2025.emnlp-main.1152/)
 - Zgreabăn, Deoskar and Abzianidze (2025). *MERGE: Minimal Expression-Replacement GEneralization Test for Natural Language Inference.* arXiv preprint, the version that sets the 90 percent quality threshold. [arXiv:2510.24295](https://arxiv.org/abs/2510.24295)
 - Zgreabăn, Deoskar and Abzianidze (2026). *MERGE: Minimal Expression-Replacement GEneralization Test for Natural Language Inference.* Proceedings of the 9th BlackboxNLP Workshop, 937-964. [aclanthology.org/2026.blackboxnlp-1.53](https://aclanthology.org/2026.blackboxnlp-1.53/)
@@ -2811,8 +2976,10 @@ CUDA 13.0 build. The minimum versions the code requires are in
 
 - Li, Chen, He and Xue (2019). *AdvKnn: Adversarial Attacks On K-Nearest Neighbor Classifiers With Approximate Gradients.* arXiv preprint. [arXiv:1911.06591](https://arxiv.org/abs/1911.06591)
 - Papernot and McDaniel (2018). *Deep k-Nearest Neighbors: Towards Confident, Interpretable and Robust Deep Learning.* arXiv preprint. [arXiv:1803.04765](https://arxiv.org/abs/1803.04765)
+- Rajani, Krause, Yin, Niu, Socher and Xiong (2020). *Explaining and Improving Model Behavior with k Nearest Neighbor Representations.* arXiv preprint. [arXiv:2010.09030](https://arxiv.org/abs/2010.09030)
 - Shafer and Vovk (2008). *A Tutorial on Conformal Prediction.* Journal of Machine Learning Research 9, 371-421. [jmlr.org/papers/v9/shafer08a](https://jmlr.org/papers/v9/shafer08a.html)
 - Sitawarin and Wagner (2019). *On the Robustness of Deep K-Nearest Neighbors.* 2019 IEEE Security and Privacy Workshops (SPW), 1-7. [doi.org/10.1109/SPW.2019.00014](https://doi.org/10.1109/SPW.2019.00014)
+- Swayamdipta, Schwartz, Lourie, Wang, Hajishirzi, Smith and Choi (2020). *Dataset Cartography: Mapping and Diagnosing Datasets with Training Dynamics.* EMNLP 2020, 9275-9293. [aclanthology.org/2020.emnlp-main.746](https://aclanthology.org/2020.emnlp-main.746/)
 - Ulanovski, Blyachman and Bechler-Speicher (2026). *Improving LLM Final Representations with Inter-Layer Geometry.* NeurIPS 2026. [neurips.cc/virtual/2026/poster/150649](https://neurips.cc/virtual/2026/poster/150649), [arXiv:2603.22665](https://arxiv.org/abs/2603.22665)
 - Wallace, Feng and Boyd-Graber (2018). *Interpreting Neural Networks with Nearest Neighbors.* Proceedings of the 2018 EMNLP Workshop BlackboxNLP, 136-144. [aclanthology.org/W18-5416](https://aclanthology.org/W18-5416/)
 - Xiong, Deng, Koh, Wu, Li, Xu and Hooi (2023). *Proximity-Informed Calibration for Deep Neural Networks.* NeurIPS 2023, 68511-68538. [proceedings.neurips.cc](https://proceedings.neurips.cc/paper_files/paper/2023/file/d826f5aadb26db488b8686097ceea2d1-Paper-Conference.pdf)
@@ -2882,4 +3049,5 @@ CUDA 13.0 build. The minimum versions the code requires are in
 - Dror, Baumer, Shlomov and Reichart (2018). *The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing.* ACL 2018, 1383-1392. [aclanthology.org/P18-1128](https://aclanthology.org/P18-1128/)
 - Efron (1979). *Bootstrap Methods: Another Look at the Jackknife.* The Annals of Statistics 7(1), 1-26. [doi.org/10.1214/aos/1176344552](https://doi.org/10.1214/aos/1176344552)
 - Koehn (2004). *Statistical Significance Tests for Machine Translation Evaluation.* EMNLP 2004, 388-395. [aclanthology.org/W04-3250](https://aclanthology.org/W04-3250/) (paired bootstrap resampling)
+- Mantel and Haenszel (1959). *Statistical Aspects of the Analysis of Data from Retrospective Studies of Disease.* Journal of the National Cancer Institute 22(4), 719-748. [doi.org/10.1093/jnci/22.4.719](https://doi.org/10.1093/jnci/22.4.719) (the ratio within a hypothesis)
 - McNemar (1947). *Note on the sampling error of the difference between correlated proportions or percentages.* Psychometrika 12(2), 153-157. [doi.org/10.1007/BF02295996](https://doi.org/10.1007/BF02295996)

@@ -120,6 +120,15 @@ holding its logical relation to the premise fixed, and a model that scored 90+
 percent accuracy on the original pairs answers differently on a
 meaning-preserving reword of the same claim.
 
+**Why it matters.** NLI models are used as components of other systems. They
+check claims against evidence ([Nie, Chen and Bansal,
+2019](https://doi.org/10.1609/aaai.v33i01.33016859)), detect summaries that are
+inconsistent with their source ([Laban, Schnabel, Bennett and Hearst,
+2022](https://aclanthology.org/2022.tacl-1.10/)), and classify text when few
+labeled examples are available ([Laurer, van Atteveldt, Casas and Welbers,
+2024](https://doi.org/10.1017/pan.2023.20)). If a prediction depends on the
+wording of a sentence, the output of such a system can depend on it too.
+
 Every study of semantic inconsistency in NLI reviewed for this project measures
 the SIZE of the problem, at the model's output. Where a source is named, it is
 named broadly, as biased training data or the model's opaque internal
@@ -335,6 +344,7 @@ Sculley, 2017](https://research.google/pubs/pub46180/))
 | Dror, Baumer, Shlomov and Reichart (2018) | Matching each statistical test to the measure and the data design |
 | McCoy et al. (2019), Glockner et al. (2018), Naik et al. (2018), Richardson et al. (2020) | Context only. They establish that benchmark accuracy hides brittle behavior, and no method or metric is taken from them |
 | Verma et al. (2023), Jang, Kwon and Lukasiewicz (2021) | Context only. The size of paraphrase inconsistency in NLI, and a repair by a second training task. Not used |
+| Laban, Schnabel, Bennett and Hearst (2022) | Context only. An example of a system that uses NLI models, to find inconsistent summaries |
 | Han, Rizk and Santosh (2026) | Context only. A look inside the layers at flips under rewording, in LLMs on math problems |
 | Rajani et al. (2020) | Context only. Nearest neighbors for NLI models, in the last layer alone |
 | Swayamdipta et al. (2020) | Context only. Judging training examples by a signal from the model, during training |
@@ -3018,6 +3028,7 @@ CUDA 13.0 build. The minimum versions the code requires are in
 - Glockner, Shwartz and Goldberg (2018). *Breaking NLI Systems with Sentences that Require Simple Lexical Inferences.* ACL 2018, 650-655. [aclanthology.org/P18-2103](https://aclanthology.org/P18-2103/)
 - Han, Rizk and Santosh (2026). *Fragile Reasoning: A Mechanistic Analysis of LLM Sensitivity to Meaning-Preserving Perturbations.* arXiv preprint. [arXiv:2604.01639](https://arxiv.org/abs/2604.01639)
 - Jang, Kwon and Lukasiewicz (2021). *Accurate, yet Inconsistent? Consistency Analysis on Language Understanding Models.* arXiv preprint. [arXiv:2108.06665](https://arxiv.org/abs/2108.06665)
+- Laban, Schnabel, Bennett and Hearst (2022). *SummaC: Re-Visiting NLI-based Models for Inconsistency Detection in Summarization.* Transactions of the Association for Computational Linguistics 10, 163-177. [aclanthology.org/2022.tacl-1.10](https://aclanthology.org/2022.tacl-1.10/)
 - McCoy, Pavlick and Linzen (2019). *Right for the Wrong Reasons: Diagnosing Syntactic Heuristics in Natural Language Inference.* ACL 2019, 3428-3448. [aclanthology.org/P19-1334](https://aclanthology.org/P19-1334/)
 - Naik, Ravichander, Sadeh, Rose and Neubig (2018). *Stress Test Evaluation for Natural Language Inference.* COLING 2018, 2340-2353. [aclanthology.org/C18-1198](https://aclanthology.org/C18-1198/)
 - Richardson, Hu, Moss and Sabharwal (2020). *Probing Natural Language Inference Models through Semantic Fragments.* AAAI 2020, 8713-8721. [doi.org/10.1609/aaai.v34i05.6397](https://doi.org/10.1609/aaai.v34i05.6397)

@@ -20,6 +20,7 @@ exception is `threshold_phase_b_rule.csv`, which covers all 105 runs.
 | [`analyze_flips.py`](analyze_flips.py) | Builds the eight tables of `results/` from the export and the evaluation banks |
 | [`check_thresholds.py`](check_thresholds.py) | Repeats the three uses of the one-standard-deviation threshold in Phase A with 0.5 to 2 standard deviations |
 | [`count_truncation.py`](count_truncation.py) | Counts the training pairs that are longer than the maximum input length of each model |
+| [`compare_banks.py`](compare_banks.py) | Measures how many words the augmentation paraphrases share with the evaluation paraphrases of the same hypothesis |
 | [`results/`](results) | The tables |
 
 ---
@@ -30,6 +31,7 @@ exception is `threshold_phase_b_rule.csv`, which covers all 105 runs.
 python Research-Pipeline/Flip-Analysis/analyze_flips.py       # the eight tables, about a minute
 python Research-Pipeline/Flip-Analysis/check_thresholds.py    # the three threshold tables, seconds
 python Research-Pipeline/Flip-Analysis/count_truncation.py    # truncation.csv, several minutes
+python Research-Pipeline/Flip-Analysis/compare_banks.py       # bank_similarity.csv, about two minutes
 python Research-Pipeline/Flip-Analysis/export_predictions.py  # rebuilds the export, a few minutes
 ```
 
@@ -38,6 +40,7 @@ python Research-Pipeline/Flip-Analysis/export_predictions.py  # rebuilds the exp
 | `analyze_flips.py` | The export, which is here, and the three evaluation banks in their place in [`Datasets/`](../../Datasets/README.md) |
 | `check_thresholds.py` | The export, the layer profiles of Phase A Step-3 and the seed records, all in git |
 | `count_truncation.py` | The evaluation banks, and the tokenizers of the seven models in `Models/raw/` |
+| `compare_banks.py` | The three evaluation banks and the three augmentation banks |
 | `export_predictions.py` | The evaluation banks, and `paraphrase_predictions.csv` and `credibility.csv` of a finished Phase A on seed 2134331396. Both have a row per paraphrase and are not in git, so the export makes the analysis possible without them |
 
 ---
@@ -58,6 +61,7 @@ python Research-Pipeline/Flip-Analysis/export_predictions.py  # rebuilds the exp
 | [`threshold_crossing_layer.csv`](results/threshold_crossing_layer.csv) | combination and threshold | The crossing layer, and its third of the network |
 | [`threshold_phase_b_rule.csv`](results/threshold_phase_b_rule.csv) | threshold | How many of the 105 runs enter Phase B |
 | [`truncation.csv`](results/truncation.csv) | combination | The pairs that are longer than the maximum input length |
+| [`bank_similarity.csv`](results/bank_similarity.csv) | corpus and bank | The similarity in words of each paraphrase to the evaluation paraphrases of its hypothesis |
 
 ---
 

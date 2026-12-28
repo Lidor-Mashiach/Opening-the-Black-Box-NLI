@@ -899,6 +899,34 @@ drifted hypothesis and an unmatched pair_id. All twelve were caught, and the
 inverse case (the same wording under a DIFFERENT hypothesis, which is
 legitimate) was correctly passed.
 
+#### 🧵 Similar wording is expected
+
+Every paraphrase has to entail its hypothesis and be entailed by it, so it must
+keep the same details and the same story. Up to ten such sentences for one
+hypothesis naturally share words. The question is therefore not whether the two
+banks share words, but whether the augmentation paraphrases are closer to the
+evaluation paraphrases than these are to each other. They are not.
+
+The similarity of two sentences is the number of distinct words in both of them,
+divided by the number of distinct words in either. Each paraphrase is compared
+with the evaluation paraphrases of its hypothesis, over both banks in full
+([`bank_similarity.csv`](Research-Pipeline/Flip-Analysis/results/bank_similarity.csv)):
+
+| | SNLI | MNLI | ANLI |
+|---|---:|---:|---:|
+| Mean similarity, augmentation to evaluation | 0.36 | 0.35 | 0.42 |
+| Mean similarity, evaluation to evaluation | 0.37 | 0.35 | 0.43 |
+| The closest is at 0.8 or more, augmentation to evaluation | 8.6% | 7.4% | 13.9% |
+| The closest is at 0.8 or more, evaluation to evaluation | 8.2% | 6.9% | 13.5% |
+| Same words in the same order, augmentation to evaluation | 0.17% | 0.16% | 0.30% |
+| Same words in the same order, evaluation to evaluation | 0.16% | 0.16% | 0.29% |
+
+In the last two rows the two sentences differ only in punctuation inside the
+sentence, such as a comma, which the uniqueness check counts as a difference.
+The rows on the closest paraphrase compare an augmentation paraphrase with up to
+five sentences and an evaluation paraphrase with up to four, which is why the
+first is slightly higher.
+
 ### 🦺 Why the Banks Are Sound and Do Not Bias the Study
 
 Adding generated sentences to an experiment invites two fair questions: does
@@ -946,6 +974,14 @@ toward the expected answer? It does neither, for these reasons.
   ([General Notes](#-general-notes)). The results match the models' strength:
   the two DeBERTa models are the two most accurate encoders on every corpus,
   and also the two least fooled.
+- **What the verifier may still favor.** Its training data includes MNLI and
+  ANLI, so on these corpora its check of the gold label may partly rest on pairs
+  it has seen. The check of mutual entailment is on new pairs and is not
+  affected. SNLI is not in its training data, and the findings on Credibility
+  and on targeted augmentation hold there as well. The verifier may also favor
+  paraphrases that are easy for models similar to it. The two DeBERTa models
+  have the lowest RFR on SNLI and MNLI, but they are also the two most accurate
+  encoders, so this study cannot tell which of the two is the reason.
 - **What is measured is never trained on.** Evaluation paraphrases never enter
   training, and augmentation paraphrases never enter measurement. No wording
   appears in both banks for the same hypothesis, as verified above across
@@ -1378,7 +1414,9 @@ calibration set. The uncalibrated form has precedent on text: Wallace, Feng and
 Boyd-Graber (2018) use an uncalibrated score they call conformity, the
 percentage of nearest neighbors belonging to the predicted class, and report
 that calibrating it as Papernot and McDaniel do did not improve
-interpretability.
+interpretability. This study keeps the name Credibility, because the measure
+answers the same question as in DkNN: how well the training examples support a
+prediction.
 
 This is a considered choice, not an omission. The study never asks whether a
 single credibility value is high or low in absolute terms. Every threshold it
@@ -1491,7 +1529,8 @@ validation portion, and it is simply left out of the reported numbers.
 
 **Layer Distance.** The cosine distance between a hypothesis's and its
 paraphrase's representation, at every layer. The consistent group's mean plus
-one standard deviation, per layer, is the threshold, and the first layer
+one standard deviation, per layer, is the threshold, so each layer is judged
+on its own scale of distances. The first layer
 (counted from 1) where the INCONSISTENT group's mean distance crosses it is the
 crossing layer. Layer 1 is the first transformer block, and the embedding layer
 is not counted, here and in Credibility. It is mapped to a region by relative depth: up to L/3
@@ -2408,8 +2447,9 @@ Relative depth is the mean crossing layer divided by the number of layers.
 - **Encoders split in the classifier region, decoders in the reasoning
   region.** 13 of the 15 encoder combinations cross in the upper third. The
   other two, BERT-base x SNLI (layer 6 of 12) and DeBERTa-large x SNLI (16 of
-  24), cross in the middle third. All six decoder combinations cross in the
-  middle third. No combination crosses in the lower third.
+  24, the last layer of the middle third), cross in the middle third. All six
+  decoder combinations cross in the middle third. No combination crosses in the
+  lower third.
 - **The diagnosis is stable across seeds.** Within a combination the crossing
   layer varies by at most two layers, and 20 of the 21 combinations return the
   same verdict on all five seeds.
@@ -2634,7 +2674,8 @@ given, so the oracle cannot be matched to the other two.
 - **The two selections overlap.** On seed 2134331396, in the 19 combinations
   that ran Phase B on it, targeted includes 59% to 78% of the hypotheses that
   the oracle selects, while it takes 21% to 39% of all the evaluated
-  hypotheses ([`arm_overlap.csv`](Research-Pipeline/Flip-Analysis/results/arm_overlap.csv)).
+  hypotheses. Of the hypotheses in targeted, 34% to 64% have a flip
+  ([`arm_overlap.csv`](Research-Pipeline/Flip-Analysis/results/arm_overlap.csv)).
 
 ### 📏 Secondary metrics and the accuracy guardrail
 
@@ -2738,6 +2779,11 @@ same (0.188 to 0.194 against 0.185 to 0.194).
   arms it holds to within 0.0021, because the retrained arm misclassifies 0.02%
   to 1.02% of the evaluated hypotheses. PA is reported for comparability with
   the literature, and here it carries no information beyond RFR.
+- **Wrong but consistent answers.** RFR compares an arm with its own prediction,
+  so it counts an answer that is wrong but stays the same as consistent. This
+  cannot explain the gain of targeted: PA counts only correct answers and
+  favors targeted over random in all 20 combinations, and every arm still
+  classifies at least 98.97% of the evaluated hypotheses correctly.
 - **Region labels near a boundary.** The region is read from the crossing
   layer with `<=` at L/3 and 2L/3, so a label is only as decisive as the
   distance from the boundary. DeBERTa-large x SNLI crosses at layer 16 of 24,

@@ -1,0 +1,135 @@
+{
+  "BERT-base__SNLI": {
+    "revision": "6424fa1becc84137b123f623f164a852cd778c28",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 437961700,
+    "sha256": "5482927587d9d2f2bed990f95d15cfd70bb3d0ed773b44bff20b80d2792c407e"
+  },
+  "BERT-base__MNLI": {
+    "revision": "0293a472770568feff0761c152ba0d3a81562d5b",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 437961700,
+    "sha256": "34cc90e6df94aa087bf2e5b44b80d7f7d65526b0e221c12d0e103a9ce13b1d14"
+  },
+  "BERT-base__ANLI": {
+    "revision": "18d617fa91863150bb340ae6c2a3d266ff393b5a",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 437961700,
+    "sha256": "f821148d597bd93d70f7f3a00494a170f18682aa054da5ef894a2311acdd75ca"
+  },
+  "RoBERTa-large__SNLI": {
+    "revision": "0e8cd4b8ceb0ce7f7158be9600a8290a957c64d3",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 1421499516,
+    "sha256": "421d21fd5b7299063cba1ecad4ef61c80f328cb8532bba01eb1200533d9eb064"
+  },
+  "RoBERTa-large__ANLI": {
+    "revision": "b6bf2ac96ed8272f8a8522f68a3efd93094b4d22",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 1421499516,
+    "sha256": "5dedf740785ee084894e7e52ad1d7fa3f2e07fb36830f22e5f092da10aa1ca17"
+  },
+  "DeBERTa-large__SNLI": {
+    "revision": "697fcb4852c6c0615b82ab2014eabb572a388d9d",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 1624911148,
+    "sha256": "69c3d69787c481710097088a41ce5a736c9bee5303f7fe3d726e431183448a02"
+  },
+  "DeBERTa-large__ANLI": {
+    "revision": "d5d6c793beb3f0882315e454a338ec0ab694588f",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 1624911148,
+    "sha256": "8ef58f68e45293621e54d5f43fcbec8fe8e0f6b4e8d28a5ff2732a467c952590"
+  },
+  "DeBERTa-xlarge__SNLI": {
+    "revision": "ba8cb7c826c3a5d52d24d1aee5d97146c8fe3bec",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 3035523460,
+    "sha256": "cba1073febf167e28df59d16a3714b59e04a8aaf85fe89d7f2a136daefb338de"
+  },
+  "DeBERTa-xlarge__MNLI": {
+    "revision": "249fe851d0b58f15ae7f30fd16b5e972ca8ee53b",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 3035523460,
+    "sha256": "1cd30d06e0bab22a6c891e41ff09920e5ee85fb08d7e14eed97b7ef87c4fcea4"
+  },
+  "DeBERTa-xlarge__ANLI": {
+    "revision": "c186602ef8df1b0a50de79249e4f0e955be22983",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 3035523460,
+    "sha256": "904de3f850dabe741882dfd7cfdd838fbdd3eb583191dc460e4d80a666940c89"
+  },
+  "ModernBERT-large__SNLI": {
+    "revision": "cf0ee54265de98fbbcbe44fa134e737ea82bddf1",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 1583355740,
+    "sha256": "c9989ae052998d6cc9064c8c2524bddb5dc47061750419cff5eb65d226ee132f"
+  },
+  "ModernBERT-large__MNLI": {
+    "revision": "628348d38520fb261db23f5c58a15a25d1cb9b53",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 1583355740,
+    "sha256": "90cf11a629b9c186b0534a893ee0d8ad1f3916ab3c416739583abfff16f4830c"
+  },
+  "ModernBERT-large__ANLI": {
+    "revision": "2ff01c755579e34cf65f3441296429fe9ae4419e",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 1583355740,
+    "sha256": "d4f3f049f8eadca0c34d0f7f0665ada6d7a6eceb5fcea38a069f9395671eef94"
+  },
+  "Mistral-7B-v0.3__SNLI": {
+    "revision": "9d705db1f0164ece41a039e8141120c2afe1210c",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 14227670240,
+    "sha256": "318c923a6f561cd39e3a7d251c81eb861cb153f4fe945467160057140aca50c8"
+  },
+  "Mistral-7B-v0.3__MNLI": {
+    "revision": "a5631c453738be6f232bf44527138b25703e2837",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 14227670240,
+    "sha256": "927eb2c20a32c1e39a8b9956ddb05cb556fd8c816249701a8826144fb4326164"
+  },
+  "Mistral-7B-v0.3__ANLI": {
+    "revision": "b8cb8be694d369ab2e20d453ad3eee71123c4018",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 14227670240,
+    "sha256": "0053fcc82aedeedbf32a0452007a19d4f1ba71cd26bf984ecf8ece6db8f8fb26"
+  },
+  "Qwen3-8B-Base__SNLI": {
+    "revision": "203f42d276baefad0ebfe300e7d4602754396742",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 15136882000,
+    "sha256": "162fcd69c6139266d4b544208bee462d408924e702125148660a6db314bd9ef3"
+  },
+  "Qwen3-8B-Base__MNLI": {
+    "revision": "864b7bbc9dc1c88db05223922dff3f2028c45918",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 15136882000,
+    "sha256": "f187c2881b1bea730b9854013b8c57a321dc54f9c2502f788c16ed4ad26a2c51"
+  },
+  "Qwen3-8B-Base__ANLI": {
+    "revision": "b263c0a7eaddac46b199926eca4ccace96356deb",
+    "seed": 2134331396,
+    "file": "model.safetensors",
+    "bytes": 15136882000,
+    "sha256": "39e222e94f0e8b3750f7f75d3a01fc6163e13cc8ec5d1d0ce1f0be99c8fecd87"
+  }
+}

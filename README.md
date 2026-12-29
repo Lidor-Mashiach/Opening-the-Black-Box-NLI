@@ -141,7 +141,10 @@ adaptation Credibility makes to its source:
 | [`Runtime-Data/`](Runtime-Data/README.md) | The working data of a run, none of it in git |
 | [`eval_metrics/`](eval_metrics/README.md) | One file per metric, shared by both phases |
 | [`Research-Pipeline/`](Research-Pipeline/README.md) | Phase A, Phase B and their shared logic, with the per-seed records and the tables across seeds |
-| [`Research-Pipeline/Flip-Analysis/`](Research-Pipeline/Flip-Analysis/README.md) | What the flips of Phase A look like, by label and by kind of rewording |
+| [`Research-Pipeline/Flip-Analysis/`](Research-Pipeline/Flip-Analysis/README.md) | What the flips of Phase A look like, by label and by kind of rewording 
+| [`Research-Pipeline/Held-Out-Evaluation/`](Research-Pipeline/Held-Out-Evaluation/README.md) | The metrics of Phase A on the test splits, which no model was trained on |
+| [`Research-Pipeline/Signal-Comparison/`](Research-Pipeline/Signal-Comparison/README.md) | Credibility next to the confidence of the model, on training and on test hypotheses |
+| [`Research-Pipeline/Control-Arms/`](Research-Pipeline/Control-Arms/README.md) | More training arms on the last seed: without new data, with repeated data, and with a selection by low Credibility |
 | [`tuning/`](tuning/README.md) | The Optuna search and its studies |
 
 ---

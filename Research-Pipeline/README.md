@@ -15,7 +15,10 @@ results are in [`RESEARCH_NOTES.md`](../RESEARCH_NOTES.md).
 | [`common/`](common/README.md) | The shared logic: configuration and paths, seeds and records, data, models, the k-NN engine, and the code behind each step |
 | [`PhaseA/`](PhaseA/README.md) | The diagnosis, in four steps, from fine-tuning to the verdict and the seed's record |
 | [`PhaseB/`](PhaseB/README.md) | The intervention: three arms on every seed whose verdict is `generalization`, compared with McNemar's test and a sign test |
-| [`Flip-Analysis/`](Flip-Analysis/README.md) | An analysis of the flips of Phase A, by label and by kind of rewording, without a GPU |
+| [`Flip-Analysis/`](Flip-Analysis/README.md) | An analysis of the flips of Phase A, by label and by kind of rewording, without a GPU 
+| [`Held-Out-Evaluation/`](Held-Out-Evaluation/README.md) | The metrics of Phase A on the test splits, which no model was trained on |
+| [`Signal-Comparison/`](Signal-Comparison/README.md) | Credibility next to the confidence of the model, on training and on test hypotheses |
+| [`Control-Arms/`](Control-Arms/README.md) | More training arms on the last seed: without new data, with repeated data, and with a selection by low Credibility |
 | [`run_pipeline.py`](run_pipeline.py) | Runs Phase A for one combination and seals the seed |
 
 ---

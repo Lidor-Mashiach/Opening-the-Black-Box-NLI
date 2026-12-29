@@ -2382,7 +2382,7 @@ line at 1× marks equal rates, where Credibility would say nothing. At 3×, the
 low-Credibility group flips three times as often. Every seed lies above 1×, from
 1.81× to 4.23×.
 
-**(c) RFR reduction.** The relaxed fooling rate after `random` augmentation minus
+**(c) Targeted gain.** The relaxed fooling rate after `random` augmentation minus
 the rate after `targeted` augmentation, in percentage points, at an equal number
 of added rows. The dashed line at 0 marks no difference between the two arms,
 and right of it `targeted` leaves fewer hypotheses fooled. The means range from

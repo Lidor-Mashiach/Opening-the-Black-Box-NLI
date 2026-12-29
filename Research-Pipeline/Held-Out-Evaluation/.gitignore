@@ -1,0 +1,7 @@
+# The small tables and the exports are part of the study, so they are kept in git.
+!results/*.csv
+!results/*/*layer_profile.csv
+# These belong to one machine.
+DONE
+smoke/
+*.tmp

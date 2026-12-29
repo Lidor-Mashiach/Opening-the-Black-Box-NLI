@@ -1,0 +1,10 @@
+# The small tables and the exports are part of the study, so they are kept in git.
+!expected_selections.csv
+!results/*.csv
+!results/gates/gate_4/selections.csv
+# These belong to one machine.
+DONE
+smoke/
+work/
+results/tests/
+*.tmp

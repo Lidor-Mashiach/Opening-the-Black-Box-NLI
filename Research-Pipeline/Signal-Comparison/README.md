@@ -13,6 +13,9 @@ them on the same hypotheses, and answers four questions:
 It trains nothing. Everything here is on seed 2134331396, the fifth and last of
 each combination, because only the weights of the last seed were kept.
 
+The results are in
+[Credibility Next to Confidence](../../RESEARCH_NOTES.md#-credibility-next-to-confidence).
+
 ---
 
 ## 📂 Structure
@@ -74,8 +77,10 @@ have the label which the model predicted for the hypothesis.
   a 95% bootstrap interval over the hypotheses (1,000 resamples, the same ones for
   both signals).
 - **Logistic regression** on the confidence alone, on Credibility alone and on
-  both, standardized, in 5-fold cross-validation. The value is the mean AUROC over
-  the five held-out folds.
+  both, in 5-fold cross-validation. Each signal enters as its rank among the
+  hypotheses of the fitted folds, because the confidence is very skewed and a fit on
+  the values themselves follows mostly its few low ones. The value is the mean AUROC
+  over the five held-out folds.
 
 **The label probe** needs no training. It is the most common label among the 75
 neighbors at one layer, and in a tie the label of the nearest neighbor among the

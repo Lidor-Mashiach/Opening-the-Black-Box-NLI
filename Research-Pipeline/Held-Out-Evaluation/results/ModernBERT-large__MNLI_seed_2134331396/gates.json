@@ -1,0 +1,22 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "MNLI",
+  "seed": 2134331396,
+  "weights_verified_by": "model_card.json, seed 2134331396",
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.14.1",
+  "gate_1": {
+    "test_accuracy": 0.9059194467046379,
+    "recorded_test_accuracy": 0.9059194467046379,
+    "test_hypotheses": 9832,
+    "passed": true
+  },
+  "gate_1b": {
+    "rows": 20224,
+    "identical": 20224,
+    "identical_share": 1.0,
+    "needed_share": 0.995,
+    "passed": true
+  }
+}

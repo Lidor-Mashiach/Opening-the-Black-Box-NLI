@@ -14,6 +14,9 @@ trained on:
 It trains nothing. Everything here is on seed 2134331396, the fifth and last of
 each combination, because only the weights of the last seed were kept.
 
+The results are in
+[Phase A on the Test Splits](../../RESEARCH_NOTES.md#-phase-a-on-the-test-splits).
+
 ---
 
 ## 📂 Structure

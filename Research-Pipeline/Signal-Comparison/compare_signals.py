@@ -2,9 +2,9 @@
 
     auroc_difference   the AUROC of one signal minus the AUROC of another, with a 95%
                        bootstrap interval. Both signals see the same resampled hypotheses
-    logistic_auroc     the AUROC of a logistic regression on one or more signals, in 5-fold
-                       cross-validation. The mean over the folds, so that scores of
-                       different fits are never compared with each other
+    logistic_auroc     the AUROC of a logistic regression on the ranks of one or more signals,
+                       in 5-fold cross-validation. The mean over the folds, so that scores
+                       of different fits are never compared with each other
 
 The AUROC itself is the one of signal_metrics.py in Held-Out-Evaluation.
 """
@@ -68,16 +68,28 @@ def fit_logistic(features, outcome):
     return weights
 
 
+def rank_among(fitted, values):
+    """The share of `fitted` below each value. A tie counts as half, as in the AUROC."""
+    ordered = np.sort(fitted)
+    return (np.searchsorted(ordered, values, "left") + np.searchsorted(ordered, values, "right")) / (2 * len(ordered))
+
+
 def logistic_auroc(signals, has_flip):
-    """Mean AUROC over the held-out folds. `signals` is a list, one array for each feature."""
+    """Mean AUROC over the held-out folds. `signals` is a list, one array for each feature.
+
+    A signal enters as its rank among the fitted hypotheses. The confidence is very
+    skewed, and a fit on the values themselves follows mostly its few low ones. The
+    AUROC reads the order alone, so ranks lose nothing.
+    """
     has_flip = np.asarray(has_flip, dtype=bool)
     features = np.column_stack([np.asarray(signal, dtype=np.float64) for signal in signals])
     fold = np.random.default_rng(SEED).permutation(len(has_flip)) % FOLDS
     values = []
     for i in range(FOLDS):
         held_out, fitted = fold == i, fold != i
-        mean, std = features[fitted].mean(axis=0), features[fitted].std(axis=0)
-        standardized = (features - mean) / np.where(std > 0, std, 1.0)      # from the fitted folds only
+        ranks = np.column_stack([rank_among(column[fitted], column) for column in features.T])
+        mean, std = ranks[fitted].mean(axis=0), ranks[fitted].std(axis=0)
+        standardized = (ranks - mean) / np.where(std > 0, std, 1.0)         # from the fitted folds only
         if has_flip[fitted].any() and not has_flip[fitted].all():
             weights = fit_logistic(standardized[fitted], has_flip[fitted])
             score = weights[0] + standardized[held_out] @ weights[1:]

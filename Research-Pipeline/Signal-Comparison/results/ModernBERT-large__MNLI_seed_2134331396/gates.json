@@ -1,0 +1,57 @@
+{
+  "model": "ModernBERT-large",
+  "dataset": "MNLI",
+  "seed": 2134331396,
+  "weights_verified_by": "model_card.json, seed 2134331396",
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.14.1",
+  "gate_1": {
+    "test_accuracy": 0.9059194467046379,
+    "recorded_test_accuracy": 0.9059194467046379,
+    "test_hypotheses": 9832,
+    "passed": true
+  },
+  "gate_1b": {
+    "rows": 20224,
+    "identical": 20224,
+    "identical_share": 1.0,
+    "needed_share": 0.995,
+    "passed": true
+  },
+  "filter": {
+    "kept_correct_rows": 384700,
+    "recorded_kept_correct_rows": 384700,
+    "passed": true
+  },
+  "train_group": {
+    "population_of_phase_a": 383116,
+    "measured": 383116,
+    "left_out_not_classified_correctly_now": 0,
+    "left_out_percent": 0.0
+  },
+  "gate_3": {
+    "mean_absolute_difference": 0.0,
+    "correlation": 1.0,
+    "identical_share": 1.0,
+    "flip_ratio": 2.901829272305604,
+    "recorded_flip_ratio": 2.901829272305604,
+    "passed": true
+  },
+  "probabilities": {
+    "train": {
+      "hypotheses": 383116,
+      "largest_probability_is_another_label": 0,
+      "distinct_confidence_values": 211498
+    },
+    "test": {
+      "hypotheses": 9832,
+      "largest_probability_is_another_label": 0,
+      "distinct_confidence_values": 9586
+    }
+  },
+  "layers": 28,
+  "k": 75,
+  "bank_rows": 384700,
+  "minutes": 58.7
+}

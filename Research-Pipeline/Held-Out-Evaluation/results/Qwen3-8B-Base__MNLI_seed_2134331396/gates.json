@@ -1,0 +1,22 @@
+{
+  "model": "Qwen3-8B-Base",
+  "dataset": "MNLI",
+  "seed": 2134331396,
+  "weights_verified_by": "sha256 of the released weights, seed 2134331396",
+  "device": "NVIDIA RTX 6000 Ada Generation",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.14.1",
+  "gate_1": {
+    "test_accuracy": 0.9132424735557364,
+    "recorded_test_accuracy": 0.9132424735557364,
+    "test_hypotheses": 9832,
+    "passed": true
+  },
+  "gate_1b": {
+    "rows": 20032,
+    "identical": 20032,
+    "identical_share": 1.0,
+    "needed_share": 0.995,
+    "passed": true
+  }
+}

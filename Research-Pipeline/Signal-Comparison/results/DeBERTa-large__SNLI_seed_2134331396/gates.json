@@ -1,0 +1,57 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "SNLI",
+  "seed": 2134331396,
+  "weights_verified_by": "model_card.json, seed 2134331396",
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.14.1",
+  "gate_1": {
+    "test_accuracy": 0.9296620521172638,
+    "recorded_test_accuracy": 0.9296620521172638,
+    "test_hypotheses": 9824,
+    "passed": true
+  },
+  "gate_1b": {
+    "rows": 20224,
+    "identical": 20224,
+    "identical_share": 1.0,
+    "needed_share": 0.995,
+    "passed": true
+  },
+  "filter": {
+    "kept_correct_rows": 522193,
+    "recorded_kept_correct_rows": 522193,
+    "passed": true
+  },
+  "train_group": {
+    "population_of_phase_a": 514218,
+    "measured": 514218,
+    "left_out_not_classified_correctly_now": 0,
+    "left_out_percent": 0.0
+  },
+  "gate_3": {
+    "mean_absolute_difference": 0.0,
+    "correlation": 1.0,
+    "identical_share": 1.0,
+    "flip_ratio": 3.912555323317438,
+    "recorded_flip_ratio": 3.9125553233174384,
+    "passed": true
+  },
+  "probabilities": {
+    "train": {
+      "hypotheses": 514218,
+      "largest_probability_is_another_label": 0,
+      "distinct_confidence_values": 343180
+    },
+    "test": {
+      "hypotheses": 9824,
+      "largest_probability_is_another_label": 0,
+      "distinct_confidence_values": 9681
+    }
+  },
+  "layers": 24,
+  "k": 75,
+  "bank_rows": 522193,
+  "minutes": 58.6
+}

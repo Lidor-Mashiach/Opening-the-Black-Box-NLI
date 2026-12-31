@@ -1,0 +1,78 @@
+{
+  "model": "DeBERTa-large",
+  "dataset": "SNLI",
+  "seed": 2134331396,
+  "weights_verified_by": "model_card.json, seed 2134331396",
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.14.1",
+  "split": "test",
+  "correct_hypotheses": 9133,
+  "population": {
+    "hypotheses": 9040,
+    "largest_probability_is_another_label": 0,
+    "distinct_confidence_values": 8900
+  },
+  "all_hypotheses": {
+    "hypotheses": 9824,
+    "largest_probability_is_another_label": 0,
+    "distinct_confidence_values": 9681,
+    "label_differs_in_the_mixed_precision_pass": 0
+  },
+  "main": {
+    "consistency": {
+      "relaxed_fooling_rate": 0.18440265486725663,
+      "strict_fooling_rate": 0.10409292035398231,
+      "paraphrastic_consistency": 0.9327408431661751,
+      "pattern_accuracy": 0.8155973451327434,
+      "pattern_accuracy_50": 0.9745575221238938,
+      "pattern_accuracy_75": 0.9316371681415929,
+      "relaxed_fooling_rate_per_row": 0.05718831685418797,
+      "strict_fooling_rate_per_row": 0.03368564609614729,
+      "paraphrase_rows": 43995,
+      "hypotheses": 9040,
+      "paraphrases_per_hypothesis": 4.866703539823009,
+      "relaxed_fooling_rate_ci95": [
+        0.1765486725663717,
+        0.19247787610619468
+      ],
+      "hypotheses_with_five": 8534,
+      "relaxed_fooling_rate_with_five": 0.18115772205296463
+    },
+    "layer_distance": {
+      "n_layers": 24,
+      "crossing_layer": 16,
+      "region": "reasoning",
+      "n_consistent": 41479,
+      "n_inconsistent": 2516
+    }
+  },
+  "no_label_gate": {
+    "consistency": {
+      "relaxed_fooling_rate": 0.4810126582278481,
+      "strict_fooling_rate": 0.27848101265822783,
+      "paraphrastic_consistency": 0.8281856540084389,
+      "pattern_accuracy": 0.5189873417721519,
+      "pattern_accuracy_50": 0.759493670886076,
+      "pattern_accuracy_75": 0.5822784810126582,
+      "relaxed_fooling_rate_per_row": 0.33440514469453375,
+      "strict_fooling_rate_per_row": 0.1864951768488746,
+      "paraphrase_rows": 311,
+      "hypotheses": 79,
+      "paraphrases_per_hypothesis": 3.9367088607594938,
+      "relaxed_fooling_rate_ci95": [
+        0.3670886075949367,
+        0.5949367088607594
+      ],
+      "hypotheses_with_five": 52,
+      "relaxed_fooling_rate_with_five": 0.5961538461538461
+    }
+  },
+  "control": {
+    "n_layers": 24,
+    "crossing_layer": 15,
+    "region": "reasoning",
+    "pairs_different_label": 10000,
+    "pairs_same_label": 10000
+  }
+}

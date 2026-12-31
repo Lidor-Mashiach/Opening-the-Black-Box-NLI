@@ -1,0 +1,48 @@
+{
+  "dataset": "ANLI",
+  "split": "test",
+  "generator_model": "humarin/chatgpt_paraphraser_on_T5_base",
+  "verifier_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "target_paraphrases_per_hypothesis": 5,
+  "policy": "keep partial (at least 1), only hypotheses with 0 verified are dropped",
+  "length_ratio_bounds": [
+    0.6,
+    1.5
+  ],
+  "pool_size": 3200,
+  "max_generation_rounds": 6,
+  "hypotheses_kept": 3024,
+  "hypotheses_at_full_quota": 2582,
+  "hypotheses_partial": 442,
+  "paraphrase_count_histogram": {
+    "0": 176,
+    "1": 128,
+    "2": 113,
+    "3": 107,
+    "4": 94,
+    "5": 2582
+  },
+  "fill_rounds_histogram": {
+    "1": 1285,
+    "2": 660,
+    "3": 285,
+    "4": 171,
+    "5": 102,
+    "6": 79
+  },
+  "hypotheses_dropped_zero_verified": 176,
+  "paraphrase_rows": 13961,
+  "gate_rejections": {
+    "rejected_length": 21182,
+    "rejected_equivalence": 30165,
+    "rejected_relation": 25273
+  },
+  "length_stats": {
+    "hypothesis_mean_words": 10.24,
+    "hypothesis_std_words": 4.88,
+    "paraphrase_mean_words": 11.16,
+    "paraphrase_std_words": 4.76,
+    "mean_length_ratio": 1.122
+  },
+  "shard": null
+}

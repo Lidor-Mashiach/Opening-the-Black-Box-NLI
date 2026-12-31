@@ -1,0 +1,6 @@
+{
+  "dataset": "ANLI",
+  "test_pairs": 3200,
+  "also_in_training": 0,
+  "share": 0.0
+}

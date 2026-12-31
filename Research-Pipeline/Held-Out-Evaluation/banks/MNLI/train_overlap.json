@@ -1,0 +1,6 @@
+{
+  "dataset": "MNLI",
+  "test_pairs": 9832,
+  "also_in_training": 0,
+  "share": 0.0
+}

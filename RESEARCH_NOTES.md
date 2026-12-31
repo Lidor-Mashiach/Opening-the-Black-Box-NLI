@@ -25,6 +25,18 @@ run on SNLI, MultiNLI and ANLI with five seeds each, 105 runs in all.
   all 20 eligible combinations (sign test p = 1.9e-06) and all 99 seeds, by
   0.51 to 2.07 points of the relaxed fooling rate (4.6% to 13.0% relative to
   random), with test accuracy within -0.008 to +0.017 of the baseline.
+- **On unseen hypotheses.** On one seed and the test splits, the fooling rate on
+  SNLI and MNLI is within 2 points of the training one, and on ANLI it is 1.5
+  to 2.1 times as high. Two unrelated hypotheses with different predicted labels
+  separate at almost the same layers as a hypothesis and its flipping paraphrase,
+  so the crossing layer mostly shows where a model separates its labels
+  ([Phase A on the Test Splits](#-phase-a-on-the-test-splits)).
+- **Next to the confidence of the model.** On the same seed, Credibility finds
+  unstable hypotheses among ones the model never saw about as well as in training. The
+  confidence of the model finds them better in 18 of the 21 combinations on training
+  hypotheses and in 20 on test ones, and in the decoders the two together do better
+  than either one alone
+  ([Credibility Next to Confidence](#-credibility-next-to-confidence)).
 - **Released resources.** The evaluation and augmentation paraphrase banks,
   5,268,551 and 5,232,386 verified paraphrases, and the fine-tuned models.
 
@@ -92,6 +104,8 @@ The full answers are in
 - [🎨 The Study in One Figure](#-the-study-in-one-figure)
 - [🔬 Phase A: The Diagnosis](#-phase-a-the-diagnosis)
 - [🔄 What the Flips Look Like](#-what-the-flips-look-like)
+- [🔭 Phase A on the Test Splits](#-phase-a-on-the-test-splits)
+- [📡 Credibility Next to Confidence](#-credibility-next-to-confidence)
 - [🔨 Phase B: The Intervention](#-phase-b-the-intervention)
 - [❓ Answers to the Research Questions](#-answers-to-the-research-questions)
 - [🧭 Answers by Axis](#-answers-by-axis)
@@ -559,15 +573,15 @@ beat.
 
 ## 🧾 The Role of Each Data Split
 
-Every number this research rests on comes from the TRAIN split. Validation and
-test each have one narrow job, and neither feeds any decision the measurements
-depend on.
+Every number of Phase A and Phase B, accuracy aside, comes from the TRAIN split.
+Validation and test each have a narrow job, and neither feeds any decision the
+measurements depend on.
 
 | Split | Used for | Never used for |
 |---|---|---|
 | **Train** | fine-tuning, the filter (only correctly classified rows enter the bank), the DkNN bank, every paraphrase measurement (RFR, SFR, PC, PA, Credibility, layer distance), the diagnosis, the Phase B augmentation | - |
 | **Validation** | the Optuna objective (accuracy on the tuning proxy, Part VII) and the reported validation accuracy | any consistency measurement, the bank, the diagnosis |
-| **Test** | reported test accuracy only, once in Phase A and again for every Phase B arm | training, filtering, K, the diagnosis, any decision |
+| **Test** | reported test accuracy, once in Phase A and again for every Phase B arm, and the repeat of the consistency and layer distance measurements on unseen hypotheses ([Phase A on the Test Splits](#-phase-a-on-the-test-splits)), and of Credibility on them ([Credibility Next to Confidence](#-credibility-next-to-confidence)) | training, filtering, K, the diagnosis, any decision |
 
 The size and source of every split are in [Datasets](#-datasets).
 
@@ -2563,6 +2577,259 @@ predictions of the seven models
 
 ---
 
+## 🔭 Phase A on the Test Splits
+
+Phase A measures training hypotheses, because the neighbor bank of Credibility
+needs a large set of labeled hypotheses that the model classifies correctly
+([The Role of Each Data Split](#-the-role-of-each-data-split)). This section
+repeats its two other measurements, consistency and layer distance, on the test
+splits, which no model was trained on. For MNLI this is the mismatched development
+set, whose genres are new as well. The section covers all 21 combinations on seed
+2134331396, the only one whose weights were kept, and the training columns are of
+the same seed. The code, the gates and every table are in
+[`Held-Out-Evaluation`](Research-Pipeline/Held-Out-Evaluation/README.md).
+
+- **The paraphrases.** A new bank for each test split, built by the generator, the
+  verifier, the settings and the gates of the evaluation banks: 46,325
+  paraphrases on SNLI, 47,701 on MNLI and 13,961 on ANLI. At least one paraphrase
+  passes for 97.9%, 98.8% and 94.5% of the test hypotheses, against 97.1%, 99.3%
+  and 99.1% in training
+  ([`coverage.csv`](Research-Pipeline/Held-Out-Evaluation/results/coverage.csv)).
+- **The hypotheses.** The rule of Phase A: the model classifies the hypothesis
+  correctly, and it has at least one paraphrase. No test pair appears word for
+  word in the training split of its corpus.
+- **The control for the crossing layer.** For each combination, 10,000 random pairs
+  of these hypotheses with different predicted labels, against 10,000 random pairs
+  with the same one. The two hypotheses of a pair have different premises and
+  nothing to do with each other. The first layer where the mean distance of the
+  first group exceeds the mean plus one standard deviation of the second is the
+  control crossing layer.
+- **Confidence.** The largest class probability of the model on the hypothesis.
+  AUROC says how well a low value finds the hypotheses with a flipping paraphrase
+  (0.5 is chance), and the flip ratio is the one of Phase A, with confidence in
+  place of Credibility.
+- **The checks.** In all 21 combinations the loaded weights gave the test accuracy
+  that Phase A recorded, and the same prediction on each of 20,000 evaluation
+  paraphrases. On the training hypotheses of BERT-base x ANLI, the code gave the
+  numbers of Phase A again.
+
+The interval is a 95% bootstrap interval over the hypotheses (10,000 resamples).
+
+| Combination | Test acc. | Test hypotheses | RFR, test | 95% interval | RFR, training | Layers | Crossing layer, test | Crossing layer, training | Crossing layer, control | Confidence AUROC | Confidence flip ratio |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| BERT-base x SNLI | 0.9034 | 8,784 | 0.2762 | 0.2668-0.2856 | 0.2745 | 12 | 6 | 6 | 6 | 0.7214 | 3.6 |
+| BERT-base x MNLI | 0.8470 | 8,280 | 0.3214 | 0.3114-0.3315 | 0.3356 | 12 | 10 | 9 | 9 | 0.7394 | 3.6 |
+| BERT-base x ANLI | 0.4941 | 1,533 | 0.5473 | 0.5225-0.5727 | 0.3625 | 12 | 11 | 9 | 11 | 0.7120 | 2.0 |
+| RoBERTa-large x SNLI | 0.9265 | 9,006 | 0.1985 | 0.1903-0.2069 | 0.2047 | 24 | 20 | 20 | 19 | 0.7615 | 5.3 |
+| RoBERTa-large x MNLI | 0.9009 | 8,828 | 0.1768 | 0.1690-0.1849 | 0.1915 | 24 | 21 | 21 | 20 | 0.7675 | 5.9 |
+| RoBERTa-large x ANLI | 0.5550 | 1,747 | 0.4253 | 0.4018-0.4482 | 0.2130 | 24 | 21 | 21 | 21 | 0.6863 | 2.3 |
+| DeBERTa-large x SNLI | 0.9297 | 9,040 | 0.1844 | 0.1765-0.1925 | 0.1831 | 24 | 16 | 16 | 15 | 0.7580 | 5.0 |
+| DeBERTa-large x MNLI | 0.9090 | 8,905 | 0.1611 | 0.1536-0.1688 | 0.1793 | 24 | 17 | 17 | 16 | 0.7635 | 5.3 |
+| DeBERTa-large x ANLI | 0.6047 | 1,901 | 0.3956 | 0.3735-0.4171 | 0.1910 | 24 | 18 | 17 | 18 | 0.6956 | 2.6 |
+| DeBERTa-xlarge x SNLI | 0.9312 | 9,059 | 0.1788 | 0.1711-0.1868 | 0.1808 | 48 | 35 | 35 | 35 | 0.7603 | 5.7 |
+| DeBERTa-xlarge x MNLI | 0.9099 | 8,913 | 0.1640 | 0.1564-0.1718 | 0.1725 | 48 | 40 | 40 | 40 | 0.7482 | 5.8 |
+| DeBERTa-xlarge x ANLI | 0.6516 | 2,049 | 0.3753 | 0.3543-0.3963 | 0.1860 | 48 | 41 | 40 | 41 | 0.6766 | 2.6 |
+| ModernBERT-large x SNLI | 0.9257 | 9,003 | 0.2108 | 0.2025-0.2194 | 0.2114 | 28 | none | none | none | 0.7393 | 4.8 |
+| ModernBERT-large x MNLI | 0.9059 | 8,876 | 0.1949 | 0.1868-0.2032 | 0.1958 | 28 | 23 | 23 | 21 | 0.7606 | 5.8 |
+| ModernBERT-large x ANLI | 0.5991 | 1,877 | 0.4246 | 0.4022-0.4470 | 0.2192 | 28 | 22 | 22 | 25 | 0.7225 | 2.3 |
+| Qwen3-8B-Base x SNLI | 0.9306 | 9,040 | 0.1951 | 0.1872-0.2033 | 0.1988 | 36 | 23 | 23 | 22 | 0.6645 | 5.2 |
+| Qwen3-8B-Base x MNLI | 0.9132 | 8,942 | 0.1828 | 0.1750-0.1909 | 0.1936 | 36 | 23 | 22 | 20 | 0.6538 | 5.8 |
+| Qwen3-8B-Base x ANLI | 0.7184 | 2,245 | 0.3804 | 0.3604-0.4004 | 0.1914 | 36 | none | 23 | none | 0.6978 | 3.0 |
+| Mistral-7B-v0.3 x SNLI | 0.9288 | 9,034 | 0.1980 | 0.1898-0.2063 | 0.1974 | 32 | 16 | 15 | 13 | 0.7016 | 5.0 |
+| Mistral-7B-v0.3 x MNLI | 0.9111 | 8,921 | 0.1790 | 0.1712-0.1870 | 0.1820 | 32 | 14 | 13 | 12 | 0.7052 | 6.0 |
+| Mistral-7B-v0.3 x ANLI | 0.7116 | 2,227 | 0.3619 | 0.3422-0.3817 | 0.1841 | 32 | 16 | 15 | 15 | 0.6368 | 2.9 |
+
+The unrounded values:
+[`held_out_summary.csv`](Research-Pipeline/Held-Out-Evaluation/results/held_out_summary.csv).
+"none" means that no layer crosses the threshold.
+
+- **On SNLI and MNLI the models are as inconsistent on unseen hypotheses as on
+  training ones.** RFR on the test hypotheses minus RFR on the training ones is
+  -0.62 to +0.17 points on SNLI and -1.82 to -0.09 points on MNLI. The training
+  value is inside the interval in all seven combinations of SNLI and in two of the
+  seven of MNLI. In the other five, the test value is slightly lower.
+- **On ANLI they are far more inconsistent on unseen ones.** RFR is 0.362 to 0.547
+  on the test hypotheses, 17.8 to 21.2 points above the training one: 1.5 times as
+  high for BERT-base and 1.9 to 2.1 times for the other six models. The ANLI rates
+  of Phase A therefore understate what happens on new hypotheses. The number of
+  paraphrases does not explain it. A test hypothesis has fewer of them, a mean of
+  4.62 for each hypothesis with a paraphrase, against 4.91 in training, and fewer
+  paraphrases give fewer chances to flip. ANLI is also the corpus with the largest
+  gap between training and test accuracy, but whether that is the reason was not
+  tested.
+- **The order of the models is almost the same.** The Spearman correlation between
+  the RFR of the seven models on the two splits is 0.96 on SNLI and 0.93 on MNLI
+  and on ANLI.
+- **The crossing layer stays in the same third.** 19 combinations have one on both
+  splits. In 11 it is the same layer, in seven it is one layer later on the test
+  hypotheses, and on BERT-base x ANLI two layers later. The region is the same in
+  all 19. ModernBERT-large x SNLI has no crossing layer on either split, and
+  Qwen3-8B-Base x ANLI has one on the training hypotheses only.
+- **Unrelated hypotheses cross at almost the same layers.** The control crosses at
+  the same layer as the paraphrases in seven of these 19 combinations, one to
+  three layers earlier in 11, and three layers later in ModernBERT-large x ANLI.
+  The region is the same in 18. The exception, DeBERTa-large x MNLI, crosses at 17
+  and its control at 16, the last layer of the middle third. The two combinations
+  with no crossing layer on the test hypotheses have none in the control either.
+  So the crossing layer mostly shows the depth at which a model separates its
+  labels, for any two hypotheses, and not a place where a rewording in particular
+  goes wrong. A flipping paraphrase separates from its hypothesis about where a
+  hypothesis with another label does.
+- **Low confidence finds the inconsistent hypotheses too.** The AUROC is 0.64 to
+  0.77, and the paraphrases of low-confidence hypotheses flip 2.0 to 6.0 times as
+  often as the rest. Confidence costs one forward pass and needs no bank. The next
+  section, [Credibility Next to Confidence](#-credibility-next-to-confidence),
+  compares it with Credibility on the same hypotheses.
+- **What the verifier rejects.** On the ANLI test split, the gold label gate rejects
+  7.9 candidates per hypothesis, against 1.5 in training. A likely reason is that
+  the data the verifier was trained on includes the ANLI training split. The
+  hypotheses that lose all their paraphrases to this gate alone, 194 on SNLI, 111
+  on MNLI and 169 on ANLI, are measured apart, in columns of their own in
+  `held_out_summary.csv`, and are not in the table above.
+
+---
+
+## 📡 Credibility Next to Confidence
+
+Credibility needs a bank of the whole training set and a neighbor search at every
+layer. The confidence of a model, its largest class probability, needs one forward
+pass. This section compares how well a low value of each finds the hypotheses with a
+flipping paraphrase, on the same hypotheses. It also measures Credibility on
+hypotheses that no model was trained on, and in each part of the network. Nothing is
+trained here. The section covers all 21 combinations on seed 2134331396, like
+[Phase A on the Test Splits](#-phase-a-on-the-test-splits). The code, the gates and
+every table are in
+[`Signal-Comparison`](Research-Pipeline/Signal-Comparison/README.md).
+
+- **The hypotheses.** Two groups, each with its own flips: the training hypotheses
+  that Phase A evaluated, and the test hypotheses of the previous section. The
+  neighbors of both come from the bank of Phase A, the training hypotheses that the
+  model classifies correctly, with K = 75. A training hypothesis is never its own
+  neighbor, and the test hypotheses are not in the bank.
+- **The parts of the network.** Credibility is the mean agreement of the neighbors
+  with the predicted label over all layers. The same mean is also taken over the
+  lower, the middle and the upper third of the layers, and at the last layer alone.
+- **The measure.** AUROC, as in the previous section (0.5 is chance). The difference
+  is Credibility minus confidence, with a 95% bootstrap interval over the hypotheses
+  (1,000 resamples, the same ones for both signals). A negative difference means that
+  the confidence finds the flips better.
+- **The checks.** Every gate passed in all 21 combinations. In 20 of them the
+  Credibility of the training hypotheses is the one that Phase A recorded, with a mean
+  difference below 0.0001. In Qwen3-8B-Base x SNLI the mean difference is 0.0015, and
+  79 of the 519,382 training hypotheses and three of the 9,040 test ones got another
+  prediction in this run and are left out.
+
+| Combination | Credibility, training | Confidence, training | Difference, training (95% interval) | Credibility, test | Confidence, test | Difference, test (95% interval) |
+|---|---:|---:|---:|---:|---:|---:|
+| BERT-base x SNLI | 0.6711 | 0.7212 | -0.0501 (-0.0520 to -0.0483) | 0.6786 | 0.7214 | -0.0428 (-0.0560 to -0.0294) |
+| BERT-base x MNLI | 0.6764 | 0.7319 | -0.0555 (-0.0573 to -0.0536) | 0.6824 | 0.7394 | -0.0570 (-0.0688 to -0.0446) |
+| BERT-base x ANLI | 0.7062 | 0.7139 | -0.0077 (-0.0102 to -0.0051) | 0.6684 | 0.7120 | -0.0436 (-0.0680 to -0.0175) |
+| RoBERTa-large x SNLI | 0.6547 | 0.7410 | -0.0863 (-0.0884 to -0.0842) | 0.6523 | 0.7615 | -0.1091 (-0.1249 to -0.0934) |
+| RoBERTa-large x MNLI | 0.6864 | 0.7696 | -0.0832 (-0.0852 to -0.0811) | 0.6921 | 0.7675 | -0.0754 (-0.0889 to -0.0616) |
+| RoBERTa-large x ANLI | 0.6144 | 0.7301 | -0.1156 (-0.1195 to -0.1117) | 0.5846 | 0.6863 | -0.1017 (-0.1309 to -0.0724) |
+| DeBERTa-large x SNLI | 0.6665 | 0.7490 | -0.0824 (-0.0844 to -0.0802) | 0.6693 | 0.7580 | -0.0887 (-0.1024 to -0.0735) |
+| DeBERTa-large x MNLI | 0.6635 | 0.7738 | -0.1103 (-0.1124 to -0.1082) | 0.6497 | 0.7635 | -0.1138 (-0.1286 to -0.0981) |
+| DeBERTa-large x ANLI | 0.6293 | 0.6676 | -0.0383 (-0.0430 to -0.0333) | 0.6401 | 0.6956 | -0.0556 (-0.0852 to -0.0251) |
+| DeBERTa-xlarge x SNLI | 0.6437 | 0.7420 | -0.0983 (-0.1005 to -0.0962) | 0.6475 | 0.7603 | -0.1127 (-0.1294 to -0.0975) |
+| DeBERTa-xlarge x MNLI | 0.6195 | 0.7554 | -0.1359 (-0.1384 to -0.1334) | 0.6039 | 0.7482 | -0.1443 (-0.1608 to -0.1275) |
+| DeBERTa-xlarge x ANLI | 0.6293 | 0.7153 | -0.0860 (-0.0900 to -0.0818) | 0.6025 | 0.6766 | -0.0741 (-0.1043 to -0.0468) |
+| ModernBERT-large x SNLI | 0.6219 | 0.7269 | -0.1050 (-0.1071 to -0.1030) | 0.6179 | 0.7393 | -0.1214 (-0.1383 to -0.1053) |
+| ModernBERT-large x MNLI | 0.6319 | 0.7376 | -0.1058 (-0.1081 to -0.1032) | 0.6499 | 0.7606 | -0.1108 (-0.1250 to -0.0956) |
+| ModernBERT-large x ANLI | 0.6216 | 0.6865 | -0.0649 (-0.0693 to -0.0611) | 0.6027 | 0.7225 | -0.1198 (-0.1530 to -0.0891) |
+| Qwen3-8B-Base x SNLI | 0.6227 | 0.6486 | -0.0260 (-0.0284 to -0.0235) | 0.6365 | 0.6629 | -0.0264 (-0.0447 to -0.0090) |
+| Qwen3-8B-Base x MNLI | 0.6343 | 0.6183 | +0.0160 (+0.0130 to +0.0189) | 0.6342 | 0.6538 | -0.0196 (-0.0412 to -0.0005) |
+| Qwen3-8B-Base x ANLI | 0.6407 | 0.5907 | +0.0500 (+0.0455 to +0.0544) | 0.6354 | 0.6978 | -0.0624 (-0.0868 to -0.0385) |
+| Mistral-7B-v0.3 x SNLI | 0.6400 | 0.6881 | -0.0481 (-0.0504 to -0.0458) | 0.6561 | 0.7016 | -0.0455 (-0.0627 to -0.0278) |
+| Mistral-7B-v0.3 x MNLI | 0.6364 | 0.6547 | -0.0183 (-0.0218 to -0.0150) | 0.6566 | 0.7052 | -0.0486 (-0.0676 to -0.0290) |
+| Mistral-7B-v0.3 x ANLI | 0.6393 | 0.5446 | +0.0947 (+0.0902 to +0.0995) | 0.6371 | 0.6368 | +0.0003 (-0.0278 to +0.0265) |
+
+The unrounded values:
+[`credibility_vs_confidence.csv`](Research-Pipeline/Signal-Comparison/results/credibility_vs_confidence.csv).
+
+- **Credibility also works on hypotheses that the model never saw.** Its AUROC is 0.585
+  to 0.692 on the test hypotheses, against 0.614 to 0.706 on the training ones, and
+  the change within a combination is -0.038 to +0.020. By the rule of Phase A, the
+  paraphrases of low-credibility test hypotheses flip 1.86 to 4.16 times as often as
+  the rest, against 1.93 to 4.23 in training. The link between low Credibility and
+  flips is therefore not limited to hypotheses that the model was trained on.
+- **The confidence finds the flips better in most combinations.** On the training
+  hypotheses this holds in 18 of the 21, and the interval excludes zero in all 21. On
+  the test hypotheses it holds in 20, and the interval excludes zero in these 20. In
+  the encoders it holds in all 15 combinations on both splits, by 0.008 to 0.136 in
+  training and 0.043 to 0.144 on test. In the decoders the two are closer: on the test
+  hypotheses the confidence is ahead by 0.020 to 0.062 in five combinations, and in
+  Mistral-7B-v0.3 x ANLI there is no measurable difference.
+- **The three exceptions are decoders on training hypotheses.** Credibility is ahead in
+  Mistral-7B-v0.3 x ANLI, Qwen3-8B-Base x ANLI and Qwen3-8B-Base x MNLI, by 0.095, 0.050
+  and 0.016. This comes from a weaker confidence and not from a stronger Credibility,
+  whose AUROC there is 0.634 to 0.641, about the same as in the other three decoder
+  combinations. In all six decoder combinations the AUROC of the confidence is lower on
+  the training hypotheses than on the test ones, by 0.01 to 0.11. Why was not tested.
+- **Groups of the same size give the same picture.** Among the 10% of the hypotheses
+  with the lowest value, the flip ratio of the confidence is the higher one in 18 of
+  the 21 combinations on each split. It is 2.0 to 6.2 in training and 2.1 to 5.9 on
+  test, against 2.0 to 4.5 and 1.9 to 4.5 for Credibility
+  ([`signal_comparison.csv`](Research-Pipeline/Signal-Comparison/results/signal_comparison.csv)).
+- **Credibility adds to the confidence in the decoders, and little in the encoders.** A
+  logistic regression on both signals, each as its rank, in 5-fold cross-validation, is
+  compared with one on the confidence alone. In the six decoder combinations the AUROC
+  rises by 0.014 to 0.098 in training and by 0.003 to 0.026 on test, and the two
+  together are better than either one alone in all six on both splits. In the encoders
+  the change is -0.001 to +0.033 in training and -0.001 to +0.010 on test, so there the
+  confidence already holds most of what Credibility tells about a flip. The change has
+  no interval, so the smallest ones say little.
+
+The AUROC of each part of the network, on the training hypotheses and then on the test
+ones:
+
+| Combination | All layers | Lower third | Middle third | Upper third | Last layer |
+|---|---:|---:|---:|---:|---:|
+| BERT-base x SNLI | 0.6711 / 0.6786 | 0.6345 / 0.6423 | 0.6732 / 0.6768 | 0.5848 / 0.5982 | 0.5263 / 0.5365 |
+| BERT-base x MNLI | 0.6764 / 0.6824 | 0.6126 / 0.6163 | 0.6502 / 0.6539 | 0.6738 / 0.6875 | 0.5393 / 0.5629 |
+| BERT-base x ANLI | 0.7062 / 0.6684 | 0.6855 / 0.6270 | 0.6661 / 0.6356 | 0.5964 / 0.6181 | 0.5224 / 0.5993 |
+| RoBERTa-large x SNLI | 0.6547 / 0.6523 | 0.6028 / 0.6038 | 0.6182 / 0.6110 | 0.6728 / 0.6666 | 0.5059 / 0.5116 |
+| RoBERTa-large x MNLI | 0.6864 / 0.6921 | 0.5454 / 0.5398 | 0.6110 / 0.6148 | 0.7123 / 0.7071 | 0.5235 / 0.5326 |
+| RoBERTa-large x ANLI | 0.6144 / 0.5846 | 0.5823 / 0.5452 | 0.5928 / 0.5290 | 0.6542 / 0.6413 | 0.5112 / 0.5550 |
+| DeBERTa-large x SNLI | 0.6665 / 0.6693 | 0.6005 / 0.6051 | 0.6522 / 0.6519 | 0.6193 / 0.6242 | 0.5370 / 0.5487 |
+| DeBERTa-large x MNLI | 0.6635 / 0.6497 | 0.5535 / 0.5568 | 0.6480 / 0.6242 | 0.6860 / 0.6745 | 0.5584 / 0.5649 |
+| DeBERTa-large x ANLI | 0.6293 / 0.6401 | 0.5755 / 0.5626 | 0.6304 / 0.5940 | 0.6303 / 0.6917 | 0.5049 / 0.5378 |
+| DeBERTa-xlarge x SNLI | 0.6437 / 0.6475 | 0.6252 / 0.6239 | 0.6304 / 0.6318 | 0.6226 / 0.6324 | 0.5152 / 0.5240 |
+| DeBERTa-xlarge x MNLI | 0.6195 / 0.6039 | 0.5678 / 0.5549 | 0.5858 / 0.5741 | 0.6339 / 0.6174 | 0.5306 / 0.5397 |
+| DeBERTa-xlarge x ANLI | 0.6293 / 0.6025 | 0.5907 / 0.5524 | 0.6161 / 0.5708 | 0.6540 / 0.6489 | 0.5086 / 0.5457 |
+| ModernBERT-large x SNLI | 0.6219 / 0.6179 | 0.5979 / 0.5952 | 0.6129 / 0.6046 | 0.5535 / 0.5574 | 0.5584 / 0.5687 |
+| ModernBERT-large x MNLI | 0.6319 / 0.6499 | 0.5789 / 0.5612 | 0.5715 / 0.5752 | 0.6459 / 0.6774 | 0.5144 / 0.5427 |
+| ModernBERT-large x ANLI | 0.6216 / 0.6027 | 0.5990 / 0.5356 | 0.6085 / 0.5673 | 0.6024 / 0.6424 | 0.5061 / 0.5701 |
+| Qwen3-8B-Base x SNLI | 0.6227 / 0.6365 | 0.6050 / 0.6153 | 0.6355 / 0.6482 | 0.5308 / 0.5450 | 0.5096 / 0.5166 |
+| Qwen3-8B-Base x MNLI | 0.6343 / 0.6342 | 0.6079 / 0.5986 | 0.6372 / 0.6408 | 0.5218 / 0.5508 | 0.5071 / 0.5197 |
+| Qwen3-8B-Base x ANLI | 0.6407 / 0.6354 | 0.6069 / 0.5496 | 0.6483 / 0.6378 | 0.5699 / 0.6675 | 0.5355 / 0.6178 |
+| Mistral-7B-v0.3 x SNLI | 0.6400 / 0.6561 | 0.6229 / 0.6337 | 0.6672 / 0.6792 | 0.5660 / 0.5879 | 0.5189 / 0.5313 |
+| Mistral-7B-v0.3 x MNLI | 0.6364 / 0.6566 | 0.6209 / 0.6341 | 0.6515 / 0.6759 | 0.5217 / 0.5555 | 0.5125 / 0.5412 |
+| Mistral-7B-v0.3 x ANLI | 0.6393 / 0.6371 | 0.6219 / 0.5813 | 0.6487 / 0.6590 | 0.5102 / 0.5884 | 0.5048 / 0.5554 |
+
+The single layers:
+[`per_layer.csv`](Research-Pipeline/Signal-Comparison/results/per_layer.csv).
+
+- **The last layer alone is not enough.** Its AUROC is 0.505 to 0.558 on the training
+  hypotheses and 0.512 to 0.618 on the test ones, and it is below the one of all layers
+  together in every combination on both splits. Most of the information is in
+  the layers before it.
+- **The most informative third is mostly the one where the model separates its
+  labels.** The third with the highest AUROC is the region of the crossing layer in 16
+  of the 20 combinations that have one on the training hypotheses, and in 18 of the 19
+  that have one on the test ones. In the decoders the highest is the middle third,
+  except for Qwen3-8B-Base x ANLI on the test hypotheses, and the middle third alone is
+  above all layers together in all six combinations on both splits. In the encoders it
+  is most often the upper third, in 8 of the 15 combinations in training and in 11 on
+  test.
+- **What this means for the study.** To find unstable hypotheses, the confidence is
+  usually the better and cheaper signal, and in the decoders Credibility improves it.
+  What the confidence cannot show is where inside the network the support is missing,
+  because it is one number at the output. The selection of Phase B uses a third
+  quantity, the drop of Credibility from a hypothesis to its paraphrases, which is not
+  compared here.
+
+---
+
 ## 🔨 Phase B: The Intervention
 
 Three arms continue training each eligible seed's Phase A model on added
@@ -2717,7 +2984,11 @@ the hypothesis and its flipping paraphrase are represented alike through most
 of the network and separate in the upper third, at the decision layers, in 13
 of 15 combinations. In the decoders they separate in the middle third, in all
 six combinations. In 104 of the 105 runs the separation sits at an identifiable
-layer. And the inconsistency is foreseeable from inside the model: in all 105
+layer. Two unrelated hypotheses with different predicted labels separate at almost
+the same layers, so the layer says where a model separates its labels more than
+it says something special about rewording
+([Phase A on the Test Splits](#-phase-a-on-the-test-splits)). And the
+inconsistency is foreseeable from inside the model: in all 105
 runs Credibility, read from the internal layers' neighborhoods in the training
 data, predicts which hypotheses' paraphrases flip (Q1).
 
@@ -2725,6 +2996,11 @@ data, predicts which hypotheses' paraphrases flip (Q1).
 all 21 combinations and all 105 runs. Low-credibility hypotheses' paraphrases
 flip 1.81 to 4.23 times as often per run, and the correlation between the
 credibility drop and inconsistency is positive in every run (0.104 to 0.340).
+On one seed, low Credibility goes with flips on the test hypotheses as well. It is
+not the strongest signal for finding them: the confidence of the model does it better
+in most combinations, and in the decoders the two together do better than either one
+alone
+([Credibility Next to Confidence](#-credibility-next-to-confidence)).
 
 **Q2: In which layer region is the problem most pronounced, and what does it
 imply?** In the encoders, mostly the upper third: 13 of 15 combinations cross
@@ -2733,7 +3009,16 @@ are represented alike until late and the final decision is what differs. In
 the decoders, the middle third: all six combinations cross in the `reasoning`
 region, where by the same reading the inference goes wrong mid-model. No
 combination crosses in the lower third, so by that reading in no model are a
-hypothesis and its flipping paraphrase encoded apart from the start.
+hypothesis and its flipping paraphrase encoded apart from the start. On the test
+hypotheses the region is the same in all 19 combinations that have one on both
+splits. The control limits the reading: pairs of unrelated hypotheses with
+different predicted labels cross in the same region in 18 of the 19, so the region
+is where the model separates its labels in general
+([Phase A on the Test Splits](#-phase-a-on-the-test-splits)). Credibility points to
+the same place: the third of the network where low agreement goes most with flips is
+the region of the crossing layer in 16 of 20 combinations on training hypotheses and
+in 18 of 19 on test ones
+([Credibility Next to Confidence](#-credibility-next-to-confidence)).
 
 **Q3: Can Credibility serve as a signal for targeted model improvement?**
 Yes. At an equal number of added rows, augmenting the hypotheses Credibility
@@ -2905,6 +3190,23 @@ same (0.188 to 0.194 against 0.185 to 0.194).
   chosen by it lowers the fooling rate more than random data of the same size.
   Neither shows that the neighborhoods Credibility reads are what makes a
   paraphrase flip.
+- **Credibility is not the strongest signal for finding unstable hypotheses.** On one
+  seed, the confidence of the model finds them better in 18 of the 21 combinations on
+  training hypotheses and in 20 on test ones, at the cost of one forward pass
+  ([Credibility Next to Confidence](#-credibility-next-to-confidence)). Phase B
+  selects by the drop of Credibility, and no arm selects by confidence, so whether such
+  a selection would repair as much is not known.
+- **The crossing layer is not specific to paraphrases.** On the test hypotheses,
+  random pairs of unrelated hypotheses with different predicted labels cross at
+  the same layer as the flipping paraphrases or up to three layers away. The layer
+  shows where a model separates its labels, and does not by itself locate a cause
+  of the inconsistency
+  ([Phase A on the Test Splits](#-phase-a-on-the-test-splits)).
+- **On ANLI, training hypotheses understate the inconsistency.** Phase A and Phase B
+  measure RFR on training hypotheses. On the test hypotheses of ANLI it is 1.5 to
+  2.1 times as high, and on SNLI and MNLI it is about the same. The test splits
+  were measured on one seed
+  ([Phase A on the Test Splits](#-phase-a-on-the-test-splits)).
 - **Gains on unseen hypotheses were not tested.** Selection and evaluation use
   the same training hypotheses, and targeted is chosen from the evaluation
   paraphrases that RFR is then measured on. The added paraphrases never repeat

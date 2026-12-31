@@ -1,0 +1,93 @@
+{
+  "model": "BERT-base",
+  "dataset": "ANLI",
+  "seed": 2134331396,
+  "weights_verified_by": "model_card.json, seed 2134331396",
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.14.1",
+  "gate_1": {
+    "test_accuracy": 0.4940625,
+    "recorded_test_accuracy": 0.4940625,
+    "test_hypotheses": 3200,
+    "passed": true
+  },
+  "gate_1b": {
+    "rows": 20224,
+    "identical": 20224,
+    "identical_share": 1.0,
+    "needed_share": 0.995,
+    "passed": true
+  },
+  "gate_2": {
+    "quantities": [
+      {
+        "name": "relaxed_fooling_rate",
+        "now": 0.36246720799500315,
+        "recorded": 0.36246720799500315,
+        "ok": true
+      },
+      {
+        "name": "strict_fooling_rate",
+        "now": 0.2264459712679575,
+        "recorded": 0.2264459712679575,
+        "ok": true
+      },
+      {
+        "name": "paraphrastic_consistency",
+        "now": 0.8680013325005206,
+        "recorded": 0.8680013325005206,
+        "ok": true
+      },
+      {
+        "name": "pattern_accuracy",
+        "now": 0.6375327920049969,
+        "recorded": 0.6375327920049969,
+        "ok": true
+      },
+      {
+        "name": "relaxed_fooling_rate_per_row",
+        "now": 0.14451225017389435,
+        "recorded": 0.14451225017389435,
+        "ok": true
+      },
+      {
+        "name": "hypotheses",
+        "now": 160100,
+        "recorded": 160100,
+        "ok": true
+      },
+      {
+        "name": "paraphrase_rows",
+        "now": 786397,
+        "recorded": 786397,
+        "ok": true
+      },
+      {
+        "name": "n_consistent",
+        "now": 672753,
+        "recorded": 672753,
+        "ok": true
+      },
+      {
+        "name": "n_inconsistent",
+        "now": 113644,
+        "recorded": 113644,
+        "ok": true
+      },
+      {
+        "name": "n_layers",
+        "now": 12,
+        "recorded": 12,
+        "ok": true
+      },
+      {
+        "name": "crossing_layer",
+        "now": 9,
+        "recorded": 9,
+        "ok": true
+      }
+    ],
+    "passed": true
+  }
+}
